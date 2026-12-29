@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="#primeros-pasos">Empezar</a> ·
+  <a href="https://github.com/JorgeEdQuispe/rkrecomp/releases/latest"><strong>Descargar</strong></a> ·
   <a href="docs/guia-cliente-local.md">Guía de juego</a> ·
   <a href="docs/campana-cinco-clases-v292.mp4">Vídeo</a> ·
   <a href="#compilar">Compilar</a>
@@ -21,11 +21,17 @@
 
 ## Primeros pasos
 
-Necesitas **Linux o Windows de 64 bits**, una GPU compatible con **OpenGL 3.3** y tu propia instalación de **Rakion Internacional v292** de enero de 2008. Los paquetes originales del juego se leen desde tu equipo.
+Necesitas **Linux o Windows x64**, una GPU compatible con **OpenGL 3.3** y tu propia instalación de **Rakion Internacional v292** de enero de 2008. Los paquetes originales del juego se leen desde tu equipo.
 
-1. Descarga el cliente de [Windows](bin/rakion.exe?raw=1) o [Linux](bin/rakion?raw=1). En Linux dale permiso de ejecución con `chmod +x rakion`.
-2. Abre el ejecutable. Elige la **carpeta** que contiene `ModelsSV.xfs`, `LevelsSV.xfs` y `TexturesSV.xfs`. Pulsa **Usar esta carpeta y jugar**.
-3. Elige un héroe y entra en **Jugar → Práctica → Tutorial de clase**. Pulsa **Intro** para jugar o **G** para ver la demostración.
+| Sistema | RKRecomp v1.0.0 | Cómo iniciar |
+| --- | --- | --- |
+| Windows x64 | [Descargar ZIP](https://github.com/JorgeEdQuispe/rkrecomp/releases/download/v1.0.0/RKRecomp-Windows-x64-v1.0.0.zip) | Extrae el ZIP y abre `rakion.exe`. |
+| Linux x64 | [Descargar tar.gz](https://github.com/JorgeEdQuispe/rkrecomp/releases/download/v1.0.0/RKRecomp-Linux-x64-v1.0.0.tar.gz) | Extrae el archivo y ejecuta `./rakion` desde la carpeta extraída. |
+
+También puedes descargar el ejecutable sin comprimir para [Windows](bin/rakion.exe?raw=1) o [Linux](bin/rakion?raw=1). En Linux, usa `chmod +x rakion` si faltan permisos de ejecución.
+
+1. Al abrir el cliente, elige la **carpeta** que contiene `ModelsSV.xfs`, `LevelsSV.xfs` y `TexturesSV.xfs`. Pulsa **Usar esta carpeta y jugar**.
+2. Elige un héroe y entra en **Jugar → Práctica → Tutorial de clase**. Pulsa **Intro** para jugar o **G** para ver la demostración.
 
 Para la campaña y el equipo necesitas también `DataSetup.xfs`. El sonido se lee de `SoundsSV.xfs`. Si cambias de carpeta, puedes [volver a elegir la instalación](docs/guia-cliente-local.md).
 
