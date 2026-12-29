@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/brand/rkrecomp.png" alt="RKRecomp" width="545">
+  <a href="docs/brand/README.md"><img src="docs/brand/rkrecomp.png" alt="RKRecomp" width="545"></a>
 </p>
 
 <p align="center">
