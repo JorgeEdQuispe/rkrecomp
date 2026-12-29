@@ -1,0 +1,668 @@
+# v292: directory, then material and texture basenames (.tex).
+[modelssv/objects/altar/altar2_dr_p]
+stone altar2_dr_p
+[modelssv/objects/altar/altar2_dr_up]
+stone altar2_dr_up altar2_dr_up1 altar2_dr_up2
+[modelssv/objects/altar/altar2_light]
+metal altar2_light
+[modelssv/objects/altar/altar2_light2]
+metal altar2_light2
+[modelssv/objects/altar/altar2_ob]
+stone altar2_ob
+[modelssv/objects/altar/altar2_pillar1]
+metal altar_pillar2
+stone altar_pillar1
+[modelssv/objects/altar/altar3_door]
+stone altar3_door altar3_door_1 altar3_door_2
+[modelssv/objects/altar/altar3_dr_p]
+stone altar3_dr_p
+[modelssv/objects/altar/altar3_p_light_ani]
+metal altar3_light altar3_light1
+[modelssv/objects/altar/altar3_p_up]
+metal altar3_p_up altar3_pillar2
+[modelssv/objects/altar/altar3_pillar]
+metal altar3_pillar altar3_pillar2
+[modelssv/objects/altar/altar3_pillar1]
+stone altar3_p2
+[modelssv/objects/altar/altar3_wall_ob1]
+metal altar3_wall_ob1
+[modelssv/objects/altar/altar_box]
+stone altar2_wall
+[modelssv/objects/altar/altar_cap]
+metal red1_cap
+stone red1_cap1
+[modelssv/objects/altar/altar_door_pillar]
+metal red1_door_pillar
+stone red1_door_pillar1
+[modelssv/objects/altar/altar_door_up]
+metal red1_door_up
+stone red1_door_up1
+[modelssv/objects/altar/altar_line]
+metal red1_line
+rock red1_line1
+[modelssv/objects/altar/altar_p]
+stone altar_wall2
+[modelssv/objects/altar/altar_pillar]
+stone red1_pilla
+[modelssv/objects/altar/altar_under]
+metal red1_line red1_under1
+stone red1_under
+[modelssv/objects/altar/alter2_pillar]
+stone altar_pillar
+[modelssv/objects/anothertomb/bucket]
+metal refin001
+[modelssv/objects/anothertomb/refin]
+metal refin01
+stone refin02
+[modelssv/objects/anothertomb/refindoor]
+stone refin002
+[modelssv/objects/cage/w_airpipe]
+metal w_airpipe w_airpipe_b
+[modelssv/objects/cage/w_box01]
+wood w_box01
+[modelssv/objects/cage/w_pool01]
+metal w_pool01
+[modelssv/objects/cage/w_topwindow]
+emission w_toplight
+[modelssv/objects/cage/w_watch]
+metal w_watch01 w_watch01c
+[modelssv/objects/castle/c_c_light]
+metal c_c_light
+[modelssv/objects/castle/c_c_w]
+wood c_c_w
+[modelssv/objects/castle/c_dr]
+wood c_dr
+[modelssv/objects/castle/c_dr_p]
+wood c_dr_p
+[modelssv/objects/castle/c_dragon]
+cloth c_dragon
+[modelssv/objects/castle/c_hurdle]
+wood c_hudle
+[modelssv/objects/castle/c_ironbars]
+metal c_prison
+[modelssv/objects/castle/c_m_box]
+stone c_m_box
+[modelssv/objects/castle/c_m_dr]
+stone c_m_dr
+[modelssv/objects/castle/c_m_dr1]
+wood c_m_dr1
+[modelssv/objects/castle/c_m_p]
+stone c_m_p
+[modelssv/objects/castle/c_m_p1]
+stone c_m_p1
+[modelssv/objects/castle/c_m_p2]
+stone c_m_p2
+[modelssv/objects/castle/c_m_p3]
+stone c_m_p3
+[modelssv/objects/castle/c_night]
+metal c_knight
+[modelssv/objects/castle/c_wall]
+stone c_wall
+[modelssv/objects/castle/c_wall_hore]
+cloth c_wall_hore
+[modelssv/objects/castle/c_wall_p]
+stone c_wall_p
+[modelssv/objects/castle/c_wallob]
+metal c_wallob
+[modelssv/objects/covolt/covolt_ani]
+metal covolt_ob1
+wood covolt_ob
+[modelssv/objects/covolt/covolt_cil]
+metal covolt_young covolt_young1
+[modelssv/objects/covolt/covolt_door]
+metal covolt_door covolt_door1 covolt_door2
+[modelssv/objects/covolt/covolt_line]
+metal covolt_metal covolt_sasul
+[modelssv/objects/covolt/covolt_women]
+cloth covolt_women
+rock covolt_women1
+[modelssv/objects/dice]
+stone dice
+[modelssv/objects/gravity/g_bridge]
+stone g_bridge1
+wood g_bridge
+[modelssv/objects/gravity/g_pillar]
+metal g_pillar
+stone g_pillar1 g_pillar2
+[modelssv/objects/icefield/build_1a]
+snow build_01
+stone build_02
+[modelssv/objects/icefield/build_1b]
+snow build_03
+stone build_01
+[modelssv/objects/icefield/build_2a]
+metal build_07
+rock build_04
+stone build_05 build_06
+[modelssv/objects/icefield/build_deco01]
+rock build_05 build_06
+stone build_04
+[modelssv/objects/icefield/build_deco02]
+rock build_06
+stone build_04
+[modelssv/objects/icefield/center_p]
+metal center_p
+[modelssv/objects/icefield/cobweb01]
+cloth cobweb
+[modelssv/objects/icefield/cobweb02]
+cloth cobweb2
+[modelssv/objects/icefield/cozy_door1]
+stone cozy_door1_1 cozy_door1_p1 cozy_door1_top
+wood cozy_door1
+[modelssv/objects/icefield/door_deco01]
+stone main_edge01
+wood door_edge01
+[modelssv/objects/icefield/grass/green_grass01]
+foliage green_grass01
+[modelssv/objects/icefield/grass/green_grass02]
+foliage green_grass02
+[modelssv/objects/icefield/grass/semi_grass01a]
+foliage semi_grass01
+[modelssv/objects/icefield/grass/snow_grass01a]
+snow snow_grass01a
+[modelssv/objects/icefield/grass/snow_grass02a]
+snow snow_grass02a
+[modelssv/objects/icefield/green_build01]
+stone green_build01
+[modelssv/objects/icefield/green_build01b]
+stone green_build01
+[modelssv/objects/icefield/green_build01c]
+stone green_build01
+[modelssv/objects/icefield/green_build01d]
+stone green_build01
+[modelssv/objects/icefield/green_buildpool]
+rock green_buildpool
+stone green_buildpool2
+[modelssv/objects/icefield/ice_door03]
+stone ice_door01b wall03 wall05
+[modelssv/objects/icefield/ice_door06]
+cloth wall11b
+stone roof wall10 wall10b wall11
+[modelssv/objects/icefield/icicle]
+ice icicle
+[modelssv/objects/icefield/lightbeam]
+emission lightbeam
+[modelssv/objects/icefield/main_deco01]
+metal main_deco01
+overlay main_deco01op
+[modelssv/objects/icefield/main_decobox01]
+metal box_deco01
+[modelssv/objects/icefield/main_decobox02]
+metal box_deco01
+[modelssv/objects/icefield/main_decoport01]
+metal sin_deco01op
+stone sin_deco01
+[modelssv/objects/icefield/main_decoport02]
+stone sin_deco02
+[modelssv/objects/icefield/main_decoprison01]
+metal main_decoprison01 main_decoprison02 main_torch03 ring
+overlay main_deco01op
+[modelssv/objects/icefield/main_decoprison02]
+metal main_decoprison01 main_decoprison02 main_torch03 ring
+overlay main_deco01op
+[modelssv/objects/icefield/main_torch02]
+metal main_torch main_torch02 main_torch03 ring
+[modelssv/objects/icefield/rock01]
+rock rock_k1
+[modelssv/objects/icefield/rock02]
+rock rock_k1
+[modelssv/objects/icefield/sin_decobox01]
+wood box_deco01
+[modelssv/objects/icefield/sin_walldeco]
+ice sin_walldeco2
+stone sin_walldeco
+[modelssv/objects/icefield/tree/green_tree02b]
+foliage tree_01d2
+wood tree_01e
+[modelssv/objects/icefield/tree/green_tree03b]
+foliage tree_01e2
+wood tree_01m
+[modelssv/objects/icefield/tree/green_tree04b]
+foliage tree_01f2
+wood tree_01n
+[modelssv/objects/icefield/tree/snow_tree01a]
+foliage tree_01h2
+snow tree_01p
+[modelssv/objects/icefield/tree/snow_tree03a]
+snow tree_01p
+wood tree_01j2
+[modelssv/objects/ko/bigpole]
+wood dragon_pole02
+[modelssv/objects/ko/bigrock]
+rock rock15
+[modelssv/objects/ko/cave_torch01]
+metal cave_torch01
+[modelssv/objects/ko/circle_torch01]
+metal circle_torch01
+[modelssv/objects/ko/circle_torch02]
+metal circle_torch01
+[modelssv/objects/ko/deco01]
+metal deco01
+[modelssv/objects/ko/dungeon_torch02]
+metal dragon_torch01 dragon_torch02
+[modelssv/objects/ko/fotal_deco]
+stone fotal_deco01 fotal_deco02
+[modelssv/objects/ko/gate01]
+rock gate_deco01
+[modelssv/objects/ko/gate01_b]
+rock gate_deco01
+[modelssv/objects/ko/gate02]
+rock gate_deco03
+[modelssv/objects/ko/grass01]
+foliage grass01
+[modelssv/objects/ko/grass02]
+foliage grass02
+[modelssv/objects/ko/pole_deco01]
+metal pole_deco02
+stone wall_deco01
+[modelssv/objects/ko/pole_deco03]
+metal pole_deco03
+[modelssv/objects/ko/poleside_01]
+stone poleside01 wall_deco01
+[modelssv/objects/ko/rock01]
+rock rock_k1
+[modelssv/objects/ko/smallpole]
+wood dragon_pole02
+[modelssv/objects/ko/torch01]
+metal dragon_torch01 dragon_torch02
+[modelssv/objects/ko/tree02]
+foliage ko_tree04
+wood ko_tree02
+[modelssv/objects/ko/tree03]
+foliage leaves03
+wood ko_tree05
+[modelssv/objects/lava/lava_center]
+metal lava_center lava_center1 lava_center1_1
+[modelssv/objects/lava/lava_lamp]
+metal lava_lamp lava_lamp1
+[modelssv/objects/lava/lava_ob_w]
+metal lava_ob_w
+stone lava_ob_w1
+[modelssv/objects/lava/lava_sasul]
+metal covolt_sasul
+[modelssv/objects/mammoth/ice_berg]
+ice ice_1
+[modelssv/objects/mammoth/ice_crystal01]
+ice snow_crystal02
+[modelssv/objects/mammoth/ice_mam]
+ice ice_mam
+[modelssv/objects/mammoth/ice_mam2]
+ice ice_mam_a1 ice_mam_a2
+[modelssv/objects/mammoth/ice_pool01]
+ice ice_pool02
+[modelssv/objects/snake/bg_deco]
+stone bg_deco
+[modelssv/objects/snake/cm_deco01]
+metal cm_ring
+[modelssv/objects/snake/cm_wood]
+wood cm_wood01
+[modelssv/objects/snake/g_torch]
+metal g_torch g_torch2
+[modelssv/objects/snake/lightbeam]
+emission lightbeam
+[modelssv/objects/snake/lightbeam_2]
+emission lightbeam
+[modelssv/objects/snake/rg_deco]
+stone rg_deco
+[modelssv/objects/snake/rg_torch]
+stone rg_torch
+[modelssv/objects/snake/snake_deco]
+rock snake_deco
+[modelssv/objects/snake/snake_doordeco]
+stone sin_doordeco01
+[modelssv/objects/snake/snake_roompool]
+stone snake_roompool
+[modelssv/objects/snake/snake_tocch]
+metal torch
+[modelssv/objects/stagea/stagea_dr1]
+stone sa2_dr2
+[modelssv/objects/stagea/stagea_dr2]
+stone sa2_dr2_1 sa2_dr2_2
+[modelssv/objects/stagea/stagea_drob]
+stone dr_ob
+[modelssv/objects/stagea/stagea_r1_p]
+overlay stagea_r1_pt
+stone stagea_r1_p
+[modelssv/objects/stagea/stagea_r1_p2]
+stone stagea_r1_p
+[modelssv/objects/stagea/stagea_rock]
+rock rock
+[modelssv/objects/stagea/stagea_stair]
+rock dr_ob
+[modelssv/objects/stagea/warpzone]
+emission warpzone
+[modelssv/objects/stageb/sb_drum]
+wood castle_wood1 castle_wood2
+[modelssv/objects/stageb/sb_fire]
+stone sb_brick
+[modelssv/objects/stageb/sb_firewall]
+metal sb_firewall sb_firewall1
+[modelssv/objects/stageb/sb_gi]
+stone sb_gi sb_gi1
+[modelssv/objects/stageb/sb_gi_u]
+stone sb_gi1 sb_giu
+[modelssv/objects/stageb/sb_light]
+metal sb_light sb_light1
+[modelssv/objects/stageb/sb_light2]
+metal sb_light2
+stone sb_light2_1
+[modelssv/objects/stageb/sb_pillar]
+stone sb_pillar sb_pillar_1
+[modelssv/objects/stageb/sb_plant]
+foliage sb_plant
+metal sb_plant_vase
+[modelssv/objects/stageb/sb_win]
+emission sb_fog
+stone sb_win
+[modelssv/objects/stageb/sb_win1]
+overlay sb_win1_1
+[modelssv/objects/stageb/sb_wood]
+wood sb_wood4
+[modelssv/objects/stageb/sb_wood_ob]
+wood sb_wood_ob sb_wood_ob1 sb_wood_p
+[modelssv/objects/stagec/c_bigpool_01]
+stone c_bigpool_02
+[modelssv/objects/stagec/c_bigpool_02]
+stone c_bigpool_01 c_bigpool_03
+[modelssv/objects/stagec/c_bigpool_deco]
+metal cm_ring
+[modelssv/objects/stagec/c_bridge_deco01]
+stone c_bridge_deco01
+[modelssv/objects/stagec/c_bridge_deco02]
+wood c_bridge_deco02
+[modelssv/objects/stagec/c_grass01]
+foliage c_grass01
+[modelssv/objects/stagec/c_highrock]
+rock c_ston02
+[modelssv/objects/stagec/c_lastcastle]
+stone c_lastcastle
+wood c_decowood
+[modelssv/objects/stagec/c_pool]
+stone c_deco01 c_deco02 c_deco02_b
+[modelssv/objects/stagec/c_rock01]
+rock c_ston01
+[modelssv/objects/stagec/c_sky_op]
+sky c_op1
+[modelssv/objects/stagec/c_start_deco1]
+stone c_start_deco1 c_statue
+[modelssv/objects/stagec/c_start_deco2]
+wood c_start_deco2
+[modelssv/objects/stagec/c_tree01]
+wood c_tree01
+[modelssv/objects/staged/sd_br_r]
+stone sd_br_r
+[modelssv/objects/staged/sd_center]
+ice sd_wallob1
+metal sd_pillar1
+stone sd_br_c sd_br_c1 sd_pillar
+[modelssv/objects/staged/sd_dan2]
+metal sd_dan2
+[modelssv/objects/staged/sd_door]
+wood sd_door
+[modelssv/objects/staged/sd_rlight]
+metal a_sd_rlight
+[modelssv/objects/staged/sd_room1]
+metal sd_wall4
+[modelssv/objects/staged/sd_wallob]
+metal sd_wallob
+[modelssv/objects/stagee/e_endpoint]
+stone e_endpoint
+[modelssv/objects/stagee/e_endpoint_pool]
+stone e_endpoint_pool
+[modelssv/objects/stagee/e_fog]
+emission e_fog
+[modelssv/objects/stagee/e_mountain]
+rock e_mountain2
+[modelssv/objects/stagee/e_roompool01]
+stone roompool01 roompool02
+[modelssv/objects/stagee/e_statue01]
+stone statue01
+[modelssv/objects/stagee/e_statue02]
+stone statue_dragon
+[modelssv/objects/stagee/e_statue03]
+stone statue_head
+[modelssv/objects/stagee/e_statue04]
+stone body
+[modelssv/objects/stagee/e_statue_part1]
+stone face wall01
+[modelssv/objects/stagee/npc_pool]
+metal e_ring
+stone e_npc_pool01 e_npc_pool02
+[modelssv/objects/stagee/pool_deco2]
+stone pool_deco
+[modelssv/objects/stagee/t_castle_part1]
+stone e_deco_part01 e_deco_part02 e_deco_part03 e_wall04
+[modelssv/objects/stagee/t_castle_part2]
+stone e_pool01
+[modelssv/objects/stagee/t_door_deco01]
+stone e_door_deco01
+[modelssv/objects/stagee/t_door_deco02]
+stone e_door_deco
+[modelssv/objects/stagee/t_pool_deco]
+metal pool_deco2
+stone pool_deco
+[modelssv/objects/stagef/stf_6_ob]
+metal stf_6_ob0 stf_6_ob1 stf_6_ob2
+[modelssv/objects/stagef/stf_crystal]
+ice cozy_ob2
+rock stf_wall
+[modelssv/objects/stagef/stf_light]
+metal stf_light
+[modelssv/objects/stagef/stf_ob]
+rock stf_wall
+stone stf_ob
+[modelssv/objects/stagef/stf_sasul]
+metal covolt_sasul
+[modelssv/objects/stagef/stf_woodpillar]
+wood sdf_woodpillar sdf_woodpillar2
+[modelssv/objects/stageg/cube]
+stone g_cube
+[modelssv/objects/stageg/g_edge]
+stone g_edge
+[modelssv/objects/stageg/g_endston]
+stone g_endston
+[modelssv/objects/stageg/g_fish]
+metal g_fish
+overlay g_fish_b
+[modelssv/objects/stageg/g_gate]
+ice sin_walldeco2
+stone g_gate01 sin_walldeco
+[modelssv/objects/stageg/g_gatedeco]
+stone g_gatedeco
+[modelssv/objects/stageg/g_metaldeco]
+metal g_metaldeco
+[modelssv/objects/stageg/g_point]
+metal g_point g_point2
+[modelssv/objects/stageg/g_ring]
+metal g_ring
+[modelssv/objects/stageg/g_statue_c]
+stone g_statue_c
+[modelssv/objects/stageg/g_tree]
+foliage g_leaves
+wood ko_tree03
+[modelssv/objects/stageg/g_walldeco]
+overlay g_wallldeco_opa
+stone g_wallldeco
+[modelssv/objects/stageh/sth_cap]
+stone sth_cap
+[modelssv/objects/stageh/sth_pilla]
+metal sth_pillar sth_pillar_s
+[modelssv/objects/stagei/stgi_pilla]
+stone sti_p
+[modelssv/objects/stagei/stgi_win]
+stone stagei_win
+[modelssv/objects/tomb/a1_circle]
+stone a1_circle a1_circle1
+[modelssv/objects/tomb/a1_door3]
+metal a1_door3
+stone a1_door3_1 a1_wall_nan
+[modelssv/objects/tomb/a1_flag]
+cloth flag
+metal castle_fire2
+wood a1_flag flag1
+[modelssv/objects/tomb/a1_ob2]
+stone a1_ob2 a1_stair1
+[modelssv/objects/tomb/a1_ob4]
+metal a1_ob4_1 a1_ob4_2
+stone a1_ob4 a1_ob4_3
+[modelssv/objects/tomb/a1_ob4_1]
+ice a1_ob4_4
+[modelssv/objects/tomb/a1_ob8]
+stone a1_ob8
+[modelssv/objects/tomb/a1_p]
+wood a1_door1
+[modelssv/objects/tomb/a2_fire]
+metal castle_fire castle_fire1
+[modelssv/objects/tomb/a4_dr_center_up]
+metal a4_dr_center_up
+[modelssv/objects/tomb/a4_fire1]
+stone a8_fire
+[modelssv/objects/tomb/a4_gi]
+stone a4_pilla
+[modelssv/objects/tomb/a4_gi2]
+stone a4_gi2
+[modelssv/objects/tomb/a4_light2]
+emission a4_light
+metal a4_light2
+[modelssv/objects/tomb/a5_dummy]
+overlay a1_door1
+wood a5_dummy
+[modelssv/objects/tomb/a6_chair]
+cloth a6_chair
+metal a6_chair_1
+[modelssv/objects/tomb/a6_chair_ob1]
+metal a6_chair_ob
+[modelssv/objects/tomb/a6_ob]
+metal a6_ob
+[modelssv/objects/tomb/a6_win]
+stone a6_win a6_win1
+[modelssv/objects/tomb/a7_door]
+rock a7_brick1 a7_brick2 a7_brick3
+wood a7_door a7_wood
+[modelssv/objects/tomb/a7_ob1]
+metal a7_ob1 a7_ob2 a7_ob3
+[modelssv/objects/tomb/a7_ob3]
+stone a1_pilla3
+[modelssv/objects/tomb/a8_box]
+wood a8_box
+[modelssv/objects/tomb/a8_light]
+metal a7_ob2
+[modelssv/objects/tomb/a8_lightbeam]
+overlay a8_light
+[modelssv/objects/tomb/wall_ob]
+stone a1_wall_ob
+[texturessv/levels]
+overlay default
+[texturessv/levels/altar]
+metal altar1_dr altar2_dr1 altar3_dr altar3_dr1 altar3_dr2 altar3_p1 altar5_dr altar5_dr2 altar_stair
+stone altar3_badac altar3_badac1 altar3_wall altar4_wall altar_badac1 altar_floor1 altar_floor2 altar_pillar altar_roof altar_stair1 altar_stair2 altar_wall1 badac_bump red1_badac red1_wall red1_wall1 red1_wall_top
+[texturessv/levels/anothertomb]
+cloth anothertomb_wall002
+emission anothertomb_lava001 anothertomb_lava002 anothertomb_lava003
+metal anothertomb_simb001 anothertomb_wall009 anothertomb_wall010 anothertomb_wall013
+rock anothertomb_floor001
+stone anothertomb_wall001a anothertomb_wall001b anothertomb_wall001c anothertomb_wall003a anothertomb_wall003b anothertomb_wall004 anothertomb_wall005 anothertomb_wall006 anothertomb_wall007 anothertomb_wall008 anothertomb_wall011 anothertomb_wall012
+[texturessv/levels/cage]
+overlay w_backblack
+soil w_top01
+wood w_floor01 w_floor02 w_floor03 w_fool w_stair w_top02 w_wall01 w_wall02 w_wall03 w_wall04
+[texturessv/levels/castle]
+cloth c_dragon
+metal c_metal
+stone c_badac c_master_w
+[texturessv/levels/castle/sky]
+sky frame0001 frame0002 frame0003 frame0004 frame0005
+[texturessv/levels/covolt]
+leather covolt_leather
+metal covolt_circle_ covolt_young2
+overlay covolt_badac4 covolt_bump covolt_wall_2
+rock covolt_badac covolt_badac2 covolt_badac3 covolt_wall
+stone covolt_side covolt_side1 covolt_side2 covolt_side2_1 covolt_wall1
+wood covolt_circle covolt_wood
+[texturessv/levels/covolt/sky]
+sky frame0001 frame0002 frame0003 frame0004 frame0005
+[texturessv/levels/draco]
+cloth plag_op
+foliage grass05_2
+metal dragon_floor02 dragon_pole02 plag02
+rock rock15 stones08 terrain_01
+sky cloud02 sky03
+soil terrain03
+stone dragon_floor01 dragon_floor03 dragon_floor04 dragon_wall01 dragon_wall02 dragon_wall03 dragon_walltop01 gate_deco01 gate_deco03
+[texturessv/levels/icefield]
+metal ice_door08 ice_door08b ice_door09c ice_door09d ice_door10 ice_door10b opa_deco02
+overlay default
+rock greenfield_a8 greenfield_tile02 icefield_h5 rock04a rock_14
+snow icefield_f1 rock_10b2 rock_14e2 snow14d
+soil greenfield_b1 greenfield_c2 greenfield_c2b
+stone build_05 doorstair gate_floor02 gate_wall02 gate_wall03 main_edge01 main_floor01 main_hall01 main_pool01 main_stair01 main_wall01 main_wall02 main_wall03 main_wall04 wall01 wall02 wall04 wall08 wall09
+wood cozy_door1_dr cozy_door1_dr1 ice_door05 ice_door05b
+[texturessv/levels/icefield/sky]
+sky cloud02 ref_back ref_front ref_left ref_right ref_top
+[texturessv/levels/lava]
+emission lava_lava
+metal lava_badac1 lava_badac1_1 lava_bridge
+rock lava_badac
+stone lava_ob lava_roof lava_wall
+[texturessv/levels/lava2]
+stone lava2_1 lava2_wall
+[texturessv/levels/mammoth]
+ice ice_floor ice_wall m_icicle
+overlay texture
+[texturessv/levels/snake]
+metal bg_metal blue_door center_door center_door2 cm_metal01
+overlay bs_detail default snake_wall01
+rock cm_pool01 cm_stone01 rg_up rock01
+sky sky_black sky_night
+soil rs_floor sand_detail
+stone bg_pool bg_pool2 bg_ston bg_wall01 bg_wall02 bs_floor bs_pool bs_wall02 c_wall cm_floor01 cm_wall01 cm_wall02 cm_wall03 door_edge g_floor01 g_pool01 g_wall01 g_wall02 g_wall03 g_wall04 g_wall05 r_wall01 r_wall02 r_wall02_b rg_pool rg_ston rg_wall rg_wall03 rg_wall04 rs_pool rs_stair rs_wall01 wall_deco
+wood red_door
+[texturessv/levels/stagea]
+emission grass2
+foliage grass
+metal sa2_dr31 sa2_dr4 stagea_r1_dr stagea_r1_wall4 stagea_r2_dr
+overlay badac_bump
+rock cliff cliff1 cliff2 cliff4 cozy_rock sa2_wall_alpha
+sky sky sky_c
+soil sand stagea_r1_badac1
+stone a1_center_wall sa2_dr_1 sa2_wall stagea_r1_badac stagea_r1_wall1 stagea_r1_wall2 stagea_r2_wall1
+[texturessv/levels/stageb]
+metal sb_dr sb_dr3 sb_win sb_win1 sb_wood2 sb_wood3 sb_wood_dr
+overlay sb_badac3
+stone sb_badac1 sb_badac4 sb_brick sb_tex_1 sb_tex_2 sb_tex_3 sb_tex_4 sb_tex_5 sb_tex_6 sb_tex_7 sb_tex_8 sb_texs_1 sb_texs_2 sb_texs_3 sb_texs_4 sb_texs_5 sb_texs_6 sb_texs_7 sb_texs_8 sb_wall sb_wall2 sb_wall2_1 sb_wall3 sb_wall3_1 sb_wall3_2
+wood sb_dr1 sb_dr2 sb_wall4 sb_wood sb_wood1 sb_wood_bump
+[texturessv/levels/stagec]
+emission c_field c_rock02 lava_01 lava_01_fx
+overlay default
+rock c_ground_01 c_rock03
+sky c_sky01 c_sky02
+stone c_wall_01
+wood c_bridge01
+[texturessv/levels/staged]
+metal sd_badac_2 sd_badac_2_1 sd_puzzle sd_puzzle1 sd_stair sd_texture sd_wall sd_wall2 sd_wall4
+overlay sd_brick1 sd_wall3
+stone sd_badac sd_badac_1 sd_brick sd_monster sd_wall5
+[texturessv/levels/stagee]
+foliage green
+metal e_door
+rock e_room_floor03
+stone deco_opa01 e_circle_top01 e_circle_top02 e_circle_top03 e_circle_wall01 e_circle_wall02 e_circle_wall03 e_circle_wall04 e_door01 e_floor01 e_floor02 e_pool01 e_pool02 e_room_floor01 e_room_floor02 e_roomedge01 e_roompool01 e_roomtop01 e_roomwall01 e_roomwall02 e_roomwall03 e_roomwall04 e_roomwall05 e_toppool e_wall01 e_wall02 e_wall03 e_wall04
+wood e_bridge
+[texturessv/levels/stagee/sky]
+sky t_back t_bottom t_front t_left t_right t_top
+[texturessv/levels/stagef]
+metal sdf_badac2 stf_box
+wood stf_badac1 stf_box1 stf_bridge
+[texturessv/levels/stageg]
+ice g_box
+sky g_sky01 g_sky02 g_sky03 g_sky04 g_sky_top
+stone e_endfloor g_cube g_endwall g_holewall g_secretdoor g_toppool
+[texturessv/levels/stageh]
+stone sth_wall sth_wall1 sth_wall2
+[texturessv/levels/stagei]
+metal sti_door sti_door1
+stone sti_wall
+[texturessv/levels/tomb]
+metal a1_center_cir a1_center_dr a4_newdr a5_door_left a5_door_right a8_dr a8_dr_center a8_dr_center_1
+sky sky sky1
+stone a1_badac a1_badac1 a1_badac2 a1_center_wall a1_nan_2 a1_pilla1 a1_pilla2 a1_pilla3 a1_roof a1_stair1 a1_wall a1_wall_nan a2_door_pilla2 a2_door_pillal a3_wall1 a3_wall3_1 a4_badac2 a4_badac3_1 a4_nan a4_stair a4_wal1 a4_wall a5_wall a6_badac a6_badac1 a6_roof a6_wall a7_badac a7_wall a8_pillar

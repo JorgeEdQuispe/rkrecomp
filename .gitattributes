@@ -1,0 +1,16 @@
+* text=auto
+*.go text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+/bin/rakion binary
+*.exe binary
+*.gz binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.gif binary
+*.ttf binary
+*.wav binary
+cmd/rakion/input_art/License.txt -text

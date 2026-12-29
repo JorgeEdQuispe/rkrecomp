@@ -1,0 +1,28 @@
+# Datos de instalaciones y perfiles locales
+*.xfs
+*.xfs2
+/RIS_v292/
+/captures/
+*.pcap
+*.pcapng
+/screenshot[0-9][0-9][0-9].png
+
+# Sólo se distribuyen los dos clientes de escritorio
+/bin/*
+!/bin/rakion
+!/bin/rakion.exe
+*.test
+*.out
+*.log
+
+# Configuración local y archivos temporales
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

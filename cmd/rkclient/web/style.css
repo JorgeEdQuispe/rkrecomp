@@ -1,0 +1,52 @@
+:root { color-scheme:dark; --base:#151815; --panel:#1f231f; --rule:#45463b; --ink:#f1eada; --muted:#b7b6a6; --gold:#e5bf78; --mono:ui-monospace,monospace; }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 15% 15%,#2a3028,transparent 55%),var(--base); color:var(--ink); font:16px/1.5 Georgia,serif }
+header,main { width:min(1200px,94%); margin:auto }
+header,footer,.platehead,.title,h2 { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header { padding:22px 0; border-bottom:1px solid var(--rule) }
+.brand { font-weight:bold; font-size:24px; letter-spacing:.12em }
+.brand span,em,.kicker b { color:var(--gold) }
+small,.status,.kicker,.platehead,footer { font:11px/1.5 var(--mono); letter-spacing:.13em }
+.status i { display:inline-block; width:7px; height:7px; background:#b2bd86; transform:rotate(45deg); margin-right:7px }
+.brand small { font-size:10px; border-left:1px solid var(--rule); padding-left:9px }
+main { padding:clamp(24px,4vw,64px) 0 }
+.kicker,.title p,.caption p,#roster,#training p { color:var(--muted) }
+.title { align-items:end; margin:10px 0 28px }
+h1 { font-size:clamp(44px,6vw,88px); font-weight:normal; line-height:1; letter-spacing:-.06em; margin:0 }
+.title p { margin:0; line-height:1.35 }
+.forge { display:grid; grid-template-columns:minmax(170px,.78fr) minmax(250px,1.55fr) minmax(230px,1fr); border:1px solid var(--rule); background:var(--panel) }
+.classes,.register,#training { padding:clamp(16px,2.3vw,32px) }
+h2 { margin:0 0 20px; color:var(--gold); font:12px var(--mono); justify-content:flex-start }
+h2 span { color:var(--ink); font:22px Georgia,serif }
+h2 small { margin-left:auto; white-space:nowrap }
+button,input { font:inherit; color:inherit }
+button { cursor:pointer; background:transparent; border:1px solid var(--rule); padding:9px 14px }
+button:hover:not(:disabled),button[aria-pressed=true] { border-color:var(--gold); color:var(--gold); background:#c7a8670d }
+button:disabled { opacity:.45; cursor:default }
+:focus-visible { outline:2px solid var(--gold); outline-offset:2px }
+#choices,#roster,form { display:grid; gap:8px }
+#choices button,#roster button { text-align:left }
+#choices button { border-width:0 0 1px; padding:15px 4px; font-size:19px }
+#choices small { margin-right:12px; color:var(--muted) }
+.plate { display:grid; grid-template-rows:auto 1fr auto; border-inline:1px solid var(--rule); background:radial-gradient(ellipse at 50% 35%,#66583aaa,transparent 60%),repeating-linear-gradient(125deg,transparent 0 6px,#c7ae7d08 7px 8px),#282b23; padding:20px; text-align:center }
+.platehead { color:var(--gold) }
+.crest { width:min(80%,320px); margin:auto; filter:drop-shadow(0 10px 10px #0005) }
+.rings { fill:none; stroke:#d0bc884c; stroke-width:1 }
+.line { fill:none; stroke:#f2d596; stroke-width:1.7 }
+.caption { padding-bottom:8px }
+.caption small { text-transform:uppercase; color:var(--gold) }
+h3 { font-size:clamp(30px,3vw,44px); line-height:1.1; font-weight:normal; margin:4px 0 }
+.caption p { margin:4px 0 }
+label { color:var(--muted); font-size:15px }
+input { min-width:0; width:100%; padding:10px; background:var(--base); border:1px solid var(--rule) }
+.primary { background:#dac091; border-color:#dac091; color:#22251d; font-weight:bold; display:flex; justify-content:space-between; gap:7px }
+.primary:hover:not(:disabled) { background:#f1d6a4; color:#22251d }
+.registry { padding-top:24px; margin-top:24px; border-top:1px solid var(--rule) }
+#enter { margin-top:16px; width:100% }
+#notice { margin:12px 0 0; font-size:14px; color:var(--gold) }
+footer { color:var(--muted); padding:18px 0 }
+#training { background:var(--panel); border:1px solid var(--rule); text-align:center }
+#arena { width:100%; display:block; margin:16px auto 0; background:#181e1b }
+@media(max-width:800px) { .forge { grid-template-columns:1fr 1.6fr } .register { grid-column:1/-1; border-top:1px solid var(--rule) } .plate { border-right:0 } }
+@media(max-width:520px) { .title { align-items:start; flex-direction:column } .forge { grid-template-columns:1fr } .plate { border:0; border-block:1px solid var(--rule) } #choices { grid-template-columns:1fr 1fr } #choices button { padding:7px 3px } .crest { max-height:175px } }
