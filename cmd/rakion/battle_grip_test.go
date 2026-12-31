@@ -35,6 +35,7 @@ func startBattleGrip(t *testing.T, r *pcRound, by, victim, class, other int, fac
 		}
 		a.syncPlayer(i)
 	}
+	q.brain.nextCounter = a.field.elapsed + 5
 	b.level.duel.chargeTime = .5
 	b.level.duel.bowDrawn = true
 	b.guarding = true
@@ -46,6 +47,9 @@ func startBattleGrip(t *testing.T, r *pcRound, by, victim, class, other int, fac
 	a.updateHolds(dt)
 	if v := a.avatar(victim); v.hold == nil || v.hold.attacker != by || state != face || !b.level.waves.heldInBattle() || b.canAttack() || b.guarding || b.level.duel.chargeTime != 0 || b.level.duel.bowDrawn || b.actor.motion.play.Name() != v.heldClip || v.canBeGripped() {
 		t.Fatalf("bad start %d -> %d %s / %s expected %d, got %d hold=%v pose=%s/%s", by, victim, s.actor.class.id, b.actor.class.id, face, state, v.hold, b.actor.motion.play.Name(), v.heldClip)
+	}
+	if q.brain.nextCounter != a.field.elapsed+5 {
+		t.Fatal("grab erased a recent counter")
 	}
 	clip := strings.ToLower(b.actor.motion.play.Name())
 	want := "struck_holdfront_" + s.actor.class.id

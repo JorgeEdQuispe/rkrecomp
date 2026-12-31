@@ -1,0 +1,311 @@
+Partida;Mapa;Modo;Rival;Orden;Rotación;J1;IA 2;IA 4;IA 6;IA 8;Órdenes;Pulsaciones de T;Segundos;Resultado;Ganador;Bajas azules;Bajas rojas;Daño J1;Daño IA 2;Daño IA 4;Daño IA 6;Daño IA 8;Bajas aliados;Asistencias aliados;Daño aliados;Daño rojos;Aliados sin daño
+1;Cage;Batalla por equipos;Mismas clases;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;78,59;Meta de bajas alcanzada;Rojo;9;10;258;487;739;706;605;9;13;2537;2980;0
+2;Cage;Batalla por equipos;Cinco arqueras;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;75,82;Meta de bajas alcanzada;Azul;10;8;189;466;839;463;666;10;7;2434;2877;0
+3;Cage;Batalla por equipos;Mismas clases;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;81,59;Meta de bajas alcanzada;Rojo;9;10;342;635;602;481;667;9;17;2385;3196;0
+4;Cage;Batalla por equipos;Cinco arqueras;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;100,86;Meta de bajas alcanzada;Azul;10;8;497;716;703;485;518;8;19;2422;2776;0
+5;Cage;Batalla por equipos;Mismas clases;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;70,80;Meta de bajas alcanzada;Rojo;7;10;306;601;499;398;444;6;15;1942;3135;0
+6;Cage;Batalla por equipos;Cinco arqueras;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;77,67;Meta de bajas alcanzada;Rojo;8;10;289;726;507;504;411;5;18;2148;2819;0
+7;Cage;Batalla por equipos;Mismas clases;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;73,78;Meta de bajas alcanzada;Azul;10;7;259;610;959;521;536;10;22;2626;2466;0
+8;Cage;Batalla por equipos;Cinco arqueras;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;91,96;Meta de bajas alcanzada;Rojo;9;10;343;697;687;522;217;8;20;2123;2988;0
+9;Cage;Batalla por equipos;Mismas clases;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;22;5;65,40;Meta de bajas alcanzada;Rojo;7;10;370;449;533;326;484;5;7;1792;2954;0
+10;Cage;Batalla por equipos;Cinco arqueras;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;28;7;83,67;Meta de bajas alcanzada;Rojo;7;10;403;410;619;350;501;6;6;1880;2846;0
+11;Cage;Guerra de líderes;Mismas clases;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;12,75;Cayó el líder;Azul;1;0;0;67;172;36;70;1;2;345;211;0
+12;Cage;Guerra de líderes;Cinco arqueras;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;11,02;Cayó el líder;Azul;1;0;0;75;113;36;60;1;3;284;108;0
+13;Cage;Guerra de líderes;Mismas clases;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;17,77;Cayó el líder;Azul;2;0;87;50;344;41;90;2;5;525;275;0
+14;Cage;Guerra de líderes;Cinco arqueras;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;22,08;Cayó el líder;Rojo;0;2;186;50;94;81;58;0;0;283;902;0
+15;Cage;Guerra de líderes;Mismas clases;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;17,10;Cayó el líder;Rojo;1;2;42;156;190;72;60;1;3;478;526;0
+16;Cage;Guerra de líderes;Cinco arqueras;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;23,05;Cayó el líder;Azul;3;1;87;99;320;119;142;3;6;680;535;0
+17;Cage;Guerra de líderes;Mismas clases;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;14,62;Cayó el líder;Azul;1;0;0;0;117;103;30;1;2;250;306;1
+18;Cage;Guerra de líderes;Cinco arqueras;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;11,02;Cayó el líder;Azul;1;0;0;75;113;36;60;1;3;284;108;0
+19;Cage;Guerra de líderes;Mismas clases;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;5;0;14,58;Cayó el líder;Azul;1;0;116;83;115;61;0;1;1;259;265;1
+20;Cage;Guerra de líderes;Cinco arqueras;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;9;0;26,02;Cayó el líder;Azul;3;1;148;362;57;0;207;3;2;626;1072;1
+21;Icefield;Guerra de gólems;Mismas clases;/libre;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;52,38;Equipo eliminado;Azul;4;3;295;318;413;270;209;3;8;1210;1461;0
+22;Icefield;Guerra de gólems;Mismas clases;/juntos;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;50,73;Equipo eliminado;Azul;5;0;309;516;129;170;255;5;9;1070;1163;0
+23;Icefield;Guerra de gólems;Mismas clases;/defensa;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;194,31;Equipo eliminado;Azul;5;1;372;406;278;152;168;5;10;1004;1646;0
+24;Icefield;Guerra de gólems;Mismas clases;/ataque;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;55,32;Gólem maestro destruido;Azul;1;4;270;618;36;141;38;1;3;833;1531;0
+25;Icefield;Guerra de gólems;Mismas clases;alternar;0;Espadachín;Ninja;Arquera;Herrero;Mago;35;0;103,11;Equipo eliminado;Rojo;3;5;117;409;127;266;78;3;4;880;1880;0
+26;Icefield;Guerra de gólems;Mismas clases;/defensa;1;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;129,93;Equipo eliminado;Azul;5;2;183;311;114;345;346;5;8;1116;2015;0
+27;Icefield;Guerra de gólems;Mismas clases;/defensa;2;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;76,62;Gólem maestro destruido;Rojo;1;1;21;270;18;75;115;1;3;478;1104;0
+28;Icefield;Guerra de gólems;Mismas clases;/defensa;3;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;196,71;Equipo eliminado;Azul;5;1;142;132;225;549;252;5;12;1158;1752;0
+29;Icefield;Guerra de gólems;Mismas clases;/defensa;4;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;162,17;Equipo eliminado;Azul;5;1;42;331;333;367;250;5;14;1281;1513;0
+30;Icefield;Batalla por equipos;Mismas clases;/libre;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;113,53;Meta de bajas alcanzada;Azul;10;8;629;880;568;423;566;8;18;2437;2589;0
+31;Icefield;Batalla por equipos;Cinco arqueras;/libre;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;115,39;Meta de bajas alcanzada;Azul;10;9;731;585;579;830;202;7;9;2196;2933;0
+32;Icefield;Batalla por equipos;Mismas clases;/juntos;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;128,83;Meta de bajas alcanzada;Rojo;8;10;676;633;519;364;225;6;12;1741;2865;0
+33;Icefield;Batalla por equipos;Cinco arqueras;/juntos;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;140,74;Meta de bajas alcanzada;Rojo;6;10;368;503;466;278;300;6;13;1547;2994;0
+34;Icefield;Batalla por equipos;Mismas clases;/defensa;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;101,54;Meta de bajas alcanzada;Rojo;6;10;680;723;140;246;181;5;7;1290;3135;0
+35;Icefield;Batalla por equipos;Cinco arqueras;/defensa;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;102,36;Meta de bajas alcanzada;Rojo;8;10;454;698;466;217;357;8;10;1738;3094;0
+36;Icefield;Batalla por equipos;Mismas clases;/ataque;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;98,61;Meta de bajas alcanzada;Rojo;7;10;374;573;353;519;300;6;10;1745;2844;0
+37;Icefield;Batalla por equipos;Cinco arqueras;/ataque;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;110,63;Meta de bajas alcanzada;Rojo;9;10;775;630;442;328;215;8;11;1615;3218;0
+38;Icefield;Batalla por equipos;Mismas clases;alternar;0;Espadachín;Ninja;Arquera;Herrero;Mago;39;10;116,06;Meta de bajas alcanzada;Rojo;8;10;610;616;292;728;276;4;11;1912;3164;0
+39;Icefield;Batalla por equipos;Cinco arqueras;alternar;0;Espadachín;Ninja;Arquera;Herrero;Mago;38;9;113,99;Meta de bajas alcanzada;Rojo;6;10;638;477;413;437;238;4;10;1565;3090;0
+40;Castle;Guerra de gólems;Mismas clases;/libre;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;57,82;Equipo eliminado;Azul;5;1;349;337;189;117;499;4;5;1142;1160;0
+41;Castle;Guerra de gólems;Mismas clases;/juntos;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;43,75;Gólem maestro destruido;Rojo;0;1;230;120;28;129;57;0;0;334;1318;0
+42;Castle;Guerra de gólems;Mismas clases;/defensa;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;147,24;Gólem maestro destruido;Rojo;3;1;92;247;232;252;319;3;8;1050;1885;0
+43;Castle;Guerra de gólems;Mismas clases;/ataque;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;40,57;Equipo eliminado;Azul;5;1;778;285;445;189;290;5;8;1209;1115;0
+44;Castle;Guerra de gólems;Mismas clases;alternar;0;Ninja;Arquera;Herrero;Mago;Espadachín;15;0;44,48;Gólem maestro destruido;Rojo;0;2;218;0;126;0;146;0;0;272;1320;2
+45;Castle;Guerra de gólems;Mismas clases;/defensa;1;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;150,19;Equipo eliminado;Azul;5;1;156;300;143;300;497;5;14;1240;1656;0
+46;Castle;Guerra de gólems;Mismas clases;/defensa;2;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;263,96;Equipo eliminado;Azul;5;2;133;265;299;550;250;5;12;1364;1884;0
+47;Castle;Guerra de gólems;Mismas clases;/defensa;3;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;115,41;Gólem maestro destruido;Rojo;2;1;66;222;254;216;150;2;6;842;1307;0
+48;Castle;Guerra de gólems;Mismas clases;/defensa;4;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;139,46;Gólem maestro destruido;Rojo;3;1;314;412;142;90;129;3;5;773;1482;0
+49;Castle;Batalla por equipos;Mismas clases;/libre;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;84,42;Meta de bajas alcanzada;Azul;10;7;911;494;486;240;668;7;17;1888;2170;0
+50;Castle;Batalla por equipos;Cinco arqueras;/libre;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;90,89;Meta de bajas alcanzada;Rojo;8;10;577;435;334;478;297;6;12;1544;2955;0
+51;Castle;Batalla por equipos;Mismas clases;/juntos;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;96,66;Meta de bajas alcanzada;Rojo;7;10;1130;379;314;129;423;4;11;1245;3327;0
+52;Castle;Batalla por equipos;Cinco arqueras;/juntos;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;105,77;Meta de bajas alcanzada;Azul;10;9;1338;406;220;370;253;5;7;1249;2884;0
+53;Castle;Batalla por equipos;Mismas clases;/defensa;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;69,70;Meta de bajas alcanzada;Rojo;4;10;363;335;126;249;290;4;6;1000;2854;0
+54;Castle;Batalla por equipos;Cinco arqueras;/defensa;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;96,37;Meta de bajas alcanzada;Azul;10;8;860;413;326;535;460;8;19;1734;2617;0
+55;Castle;Batalla por equipos;Mismas clases;/ataque;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;81,85;Meta de bajas alcanzada;Rojo;5;10;414;474;284;130;270;4;8;1158;2803;0
+56;Castle;Batalla por equipos;Cinco arqueras;/ataque;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;93,17;Meta de bajas alcanzada;Rojo;7;10;485;393;322;188;432;7;7;1335;3038;0
+57;Castle;Batalla por equipos;Mismas clases;alternar;0;Ninja;Arquera;Herrero;Mago;Espadachín;26;6;77,74;Meta de bajas alcanzada;Rojo;4;10;647;304;465;111;214;4;3;1094;2802;0
+58;Castle;Batalla por equipos;Cinco arqueras;alternar;0;Ninja;Arquera;Herrero;Mago;Espadachín;32;8;94,06;Meta de bajas alcanzada;Azul;10;6;701;612;651;303;381;6;14;1947;2162;0
+59;Tomb;Guerra de gólems;Mismas clases;/libre;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;42,77;Equipo eliminado;Rojo;3;5;265;323;194;85;236;3;3;838;1627;0
+60;Tomb;Guerra de gólems;Mismas clases;/juntos;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;52,08;Equipo eliminado;Azul;5;1;197;302;111;342;579;3;10;1334;1089;0
+61;Tomb;Guerra de gólems;Mismas clases;/defensa;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;197,21;Equipo eliminado;Azul;5;2;99;204;246;269;601;5;10;1320;1856;0
+62;Tomb;Guerra de gólems;Mismas clases;/ataque;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;55,42;Equipo eliminado;Rojo;2;5;141;534;0;152;760;2;2;1446;1398;1
+63;Tomb;Guerra de gólems;Mismas clases;alternar;0;Arquera;Herrero;Mago;Espadachín;Ninja;27;0;78,05;Equipo eliminado;Azul;5;3;120;386;351;411;311;5;9;1459;1802;0
+64;Tomb;Guerra de gólems;Mismas clases;/defensa;1;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;169,25;Equipo eliminado;Azul;4;1;82;108;371;519;306;4;10;1304;1866;0
+65;Tomb;Guerra de gólems;Mismas clases;/defensa;2;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;116,74;Gólem maestro destruido;Rojo;4;1;21;330;362;318;311;4;12;1321;1443;0
+66;Tomb;Guerra de gólems;Mismas clases;/defensa;3;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;118,24;Gólem maestro destruido;Rojo;3;1;32;278;193;125;226;3;8;822;1842;0
+67;Tomb;Guerra de gólems;Mismas clases;/defensa;4;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;171,34;Equipo eliminado;Azul;5;1;92;292;201;420;295;5;12;1208;1376;0
+68;Tomb;Batalla por equipos;Mismas clases;/libre;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;48,05;Meta de bajas alcanzada;Azul;10;4;684;593;248;636;728;7;15;2205;1604;0
+69;Tomb;Batalla por equipos;Cinco arqueras;/libre;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;53,35;Meta de bajas alcanzada;Azul;10;6;535;412;390;648;745;7;19;2195;2261;0
+70;Tomb;Batalla por equipos;Mismas clases;/juntos;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;60,08;Meta de bajas alcanzada;Rojo;8;10;223;741;486;546;515;7;15;2288;3182;0
+71;Tomb;Batalla por equipos;Cinco arqueras;/juntos;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;51,03;Meta de bajas alcanzada;Rojo;8;10;356;630;327;613;425;5;12;1995;2902;0
+72;Tomb;Batalla por equipos;Mismas clases;/defensa;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;53,52;Meta de bajas alcanzada;Azul;10;7;614;639;472;546;925;8;14;2582;2539;0
+73;Tomb;Batalla por equipos;Cinco arqueras;/defensa;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;43,87;Meta de bajas alcanzada;Rojo;7;10;335;895;429;244;239;7;11;1807;2859;0
+74;Tomb;Batalla por equipos;Mismas clases;/ataque;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;56,58;Meta de bajas alcanzada;Rojo;9;10;692;399;331;639;735;7;13;2104;3035;0
+75;Tomb;Batalla por equipos;Cinco arqueras;/ataque;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;45,60;Meta de bajas alcanzada;Rojo;4;10;201;505;187;123;763;3;6;1578;2812;0
+76;Tomb;Batalla por equipos;Mismas clases;alternar;0;Arquera;Herrero;Mago;Espadachín;Ninja;18;4;51,07;Meta de bajas alcanzada;Rojo;7;10;345;823;300;533;388;7;7;2044;2891;0
+77;Tomb;Batalla por equipos;Cinco arqueras;alternar;0;Arquera;Herrero;Mago;Espadachín;Ninja;12;3;34,53;Meta de bajas alcanzada;Azul;10;3;704;156;282;614;803;8;23;1855;1234;0
+78;Tomb;Guerra de líderes;Mismas clases;/libre;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;13,13;Cayó el líder;Azul;3;0;101;486;135;217;320;3;9;1158;388;0
+79;Tomb;Guerra de líderes;Cinco arqueras;/libre;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;19,02;Cayó el líder;Azul;3;1;196;250;66;142;336;2;6;794;885;0
+80;Tomb;Guerra de líderes;Mismas clases;/juntos;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;10,13;Cayó el líder;Rojo;0;1;66;0;45;100;230;0;0;375;407;1
+81;Tomb;Guerra de líderes;Cinco arqueras;/juntos;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;13,32;Cayó el líder;Azul;1;0;42;271;21;244;50;1;3;586;338;0
+82;Tomb;Guerra de líderes;Mismas clases;/defensa;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;16,20;Cayó el líder;Rojo;0;2;89;126;45;163;115;0;0;449;721;0
+83;Tomb;Guerra de líderes;Cinco arqueras;/defensa;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;16,70;Cayó el líder;Rojo;1;1;66;184;264;272;0;1;2;720;718;1
+84;Tomb;Guerra de líderes;Mismas clases;/ataque;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;19,10;Cayó el líder;Rojo;0;4;208;98;42;272;0;0;0;412;1387;1
+85;Tomb;Guerra de líderes;Cinco arqueras;/ataque;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;17,78;Cayó el líder;Azul;1;3;261;60;175;89;115;1;1;439;1387;0
+86;Tomb;Guerra de líderes;Mismas clases;alternar;0;Arquera;Herrero;Mago;Espadachín;Ninja;9;0;24,08;Cayó el líder;Rojo;2;4;264;292;163;81;215;2;4;751;1370;0
+87;Tomb;Guerra de líderes;Cinco arqueras;alternar;0;Arquera;Herrero;Mago;Espadachín;Ninja;7;0;18,93;Cayó el líder;Azul;3;0;382;425;161;32;205;2;5;823;1044;0
+88;Draco;Guerra de gólems;Mismas clases;/libre;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;79,62;Gólem maestro destruido;Azul;3;3;532;325;109;182;366;2;0;982;1264;0
+89;Draco;Guerra de gólems;Mismas clases;/juntos;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;36,17;Gólem maestro destruido;Rojo;0;0;30;45;50;69;0;0;0;164;547;1
+90;Draco;Guerra de gólems;Mismas clases;/defensa;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;205,63;Equipo eliminado;Azul;5;2;248;309;215;492;140;5;12;1156;1906;0
+91;Draco;Guerra de gólems;Mismas clases;/ataque;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;103,79;Equipo eliminado;Rojo;1;4;502;45;138;335;101;0;0;619;1882;0
+92;Draco;Guerra de gólems;Mismas clases;alternar;0;Herrero;Mago;Espadachín;Ninja;Arquera;13;0;36,17;Gólem maestro destruido;Rojo;0;0;30;45;50;115;0;0;0;210;514;1
+93;Draco;Guerra de gólems;Mismas clases;/defensa;1;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;160,74;Equipo eliminado;Azul;5;2;216;299;395;267;116;5;8;1077;2430;0
+94;Draco;Guerra de gólems;Mismas clases;/defensa;2;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;137,53;Gólem maestro destruido;Rojo;3;3;25;440;219;180;87;3;5;926;2007;0
+95;Draco;Guerra de gólems;Mismas clases;/defensa;3;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;132,41;Equipo eliminado;Azul;5;2;476;240;262;147;409;4;4;1058;1869;0
+96;Draco;Guerra de gólems;Mismas clases;/defensa;4;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;212,68;Equipo eliminado;Azul;5;1;485;42;129;399;403;5;7;973;1959;0
+97;Snake;Guerra de gólems;Mismas clases;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;37,03;Equipo eliminado;Rojo;4;5;63;380;368;277;209;4;8;1234;1400;0
+98;Snake;Guerra de gólems;Mismas clases;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;36,80;Gólem maestro destruido;Rojo;4;1;126;200;395;157;273;4;11;1025;980;0
+99;Snake;Guerra de gólems;Mismas clases;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;69,18;Equipo eliminado;Azul;5;1;216;307;413;261;133;5;8;1114;1405;0
+100;Snake;Guerra de gólems;Mismas clases;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;51,88;Equipo eliminado;Rojo;0;5;42;80;218;47;231;0;0;576;1786;0
+101;Snake;Guerra de gólems;Mismas clases;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;37;0;110,48;Equipo eliminado;Azul;5;2;126;365;462;355;229;5;7;1411;1728;0
+102;Snake;Guerra de gólems;Mismas clases;/defensa;1;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;82,99;Equipo eliminado;Rojo;4;5;0;401;371;232;230;4;8;1234;1951;0
+103;Snake;Guerra de gólems;Mismas clases;/defensa;2;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;87,95;Equipo eliminado;Rojo;3;5;219;72;308;174;428;3;3;982;2108;0
+104;Snake;Guerra de gólems;Mismas clases;/defensa;3;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;61,23;Equipo eliminado;Rojo;1;5;230;0;14;174;180;1;2;368;1987;1
+105;Snake;Guerra de gólems;Mismas clases;/defensa;4;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;121,48;Equipo eliminado;Azul;5;1;218;118;250;633;232;5;11;1233;1562;0
+106;Snake;Batalla por equipos;Mismas clases;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;69,02;Meta de bajas alcanzada;Rojo;9;10;346;561;983;825;472;9;20;2841;2995;0
+107;Snake;Batalla por equipos;Cinco arqueras;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;52,20;Meta de bajas alcanzada;Rojo;5;10;35;434;361;341;183;5;9;1319;2929;0
+108;Snake;Batalla por equipos;Mismas clases;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;58,80;Meta de bajas alcanzada;Rojo;4;10;171;239;539;227;295;4;6;1300;3134;0
+109;Snake;Batalla por equipos;Cinco arqueras;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;75,38;Meta de bajas alcanzada;Azul;10;9;493;427;390;462;823;9;19;2102;3155;0
+110;Snake;Batalla por equipos;Mismas clases;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;52,72;Meta de bajas alcanzada;Rojo;5;10;192;425;504;353;268;5;8;1550;3014;0
+111;Snake;Batalla por equipos;Cinco arqueras;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;66,05;Meta de bajas alcanzada;Rojo;7;10;421;187;383;539;574;7;14;1683;3008;0
+112;Snake;Batalla por equipos;Mismas clases;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;71,58;Meta de bajas alcanzada;Azul;10;9;237;778;848;513;508;10;20;2647;2838;0
+113;Snake;Batalla por equipos;Cinco arqueras;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;66,37;Meta de bajas alcanzada;Rojo;8;10;367;395;526;480;360;6;18;1761;3063;0
+114;Snake;Batalla por equipos;Mismas clases;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;19;5;56,25;Meta de bajas alcanzada;Rojo;5;10;238;461;443;387;380;4;12;1671;2885;0
+115;Snake;Batalla por equipos;Cinco arqueras;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;20;5;59,43;Meta de bajas alcanzada;Rojo;5;10;209;265;427;377;313;3;7;1382;2858;0
+116;Snake;Guerra de líderes;Mismas clases;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;14,58;Cayó el líder;Azul;1;3;84;150;478;112;56;1;2;796;887;0
+117;Snake;Guerra de líderes;Cinco arqueras;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;20,20;Cayó el líder;Azul;3;1;171;245;228;185;251;3;5;909;940;0
+118;Snake;Guerra de líderes;Mismas clases;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;20,15;Cayó el líder;Rojo;0;2;42;132;100;105;142;0;0;479;799;0
+119;Snake;Guerra de líderes;Cinco arqueras;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;16,48;Cayó el líder;Azul;1;0;85;168;115;97;60;1;3;440;531;0
+120;Snake;Guerra de líderes;Mismas clases;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;13,18;Cayó el líder;Rojo;0;2;42;75;253;72;0;0;0;400;581;1
+121;Snake;Guerra de líderes;Cinco arqueras;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;22,47;Cayó el líder;Rojo;2;2;84;116;460;151;199;2;4;926;778;0
+122;Snake;Guerra de líderes;Mismas clases;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;12,83;Cayó el líder;Rojo;0;1;0;0;0;234;246;0;0;480;603;2
+123;Snake;Guerra de líderes;Cinco arqueras;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;16,12;Cayó el líder;Azul;1;1;41;231;142;79;0;1;2;452;600;1
+124;Snake;Guerra de líderes;Mismas clases;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;5;0;12,90;Cayó el líder;Azul;1;1;42;125;230;132;30;1;2;517;469;0
+125;Snake;Guerra de líderes;Cinco arqueras;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;5;0;12,92;Cayó el líder;Rojo;0;1;102;25;285;0;30;0;0;340;457;1
+126;Altar;Guerra de gólems;Mismas clases;/libre;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;62,85;Gólem maestro destruido;Rojo;3;4;289;375;63;398;63;3;0;899;1942;0
+127;Altar;Guerra de gólems;Mismas clases;/juntos;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;35,50;Gólem maestro destruido;Rojo;1;3;200;230;227;28;102;1;0;587;1464;0
+128;Altar;Guerra de gólems;Mismas clases;/defensa;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;62,80;Gólem maestro destruido;Rojo;1;1;200;275;108;90;0;1;2;473;996;1
+129;Altar;Guerra de gólems;Mismas clases;/ataque;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;43,15;Equipo eliminado;Rojo;1;5;496;94;193;322;114;1;2;723;1450;0
+130;Altar;Guerra de gólems;Mismas clases;alternar;0;Espadachín;Ninja;Arquera;Herrero;Mago;12;0;33,30;Gólem maestro destruido;Rojo;0;2;288;25;21;58;156;0;0;260;1246;0
+131;Altar;Guerra de gólems;Mismas clases;/defensa;1;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;108,78;Gólem maestro destruido;Rojo;3;1;0;267;180;174;270;3;9;891;1401;0
+132;Altar;Guerra de gólems;Mismas clases;/defensa;2;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;166,90;Equipo eliminado;Azul;5;1;282;97;114;370;457;5;11;1038;1634;0
+133;Altar;Guerra de gólems;Mismas clases;/defensa;3;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;136,29;Equipo eliminado;Azul;4;1;542;123;168;257;216;4;10;764;1536;0
+134;Altar;Guerra de gólems;Mismas clases;/defensa;4;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;128,71;Gólem maestro destruido;Rojo;3;1;153;250;330;293;90;3;8;963;1421;0
+135;Altar;Batalla por equipos;Mismas clases;/libre;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;57,63;Meta de bajas alcanzada;Azul;10;7;532;796;599;587;361;8;21;2343;2287;0
+136;Altar;Batalla por equipos;Cinco arqueras;/libre;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;66,37;Meta de bajas alcanzada;Rojo;8;10;446;409;389;579;480;4;13;1857;2990;0
+137;Altar;Batalla por equipos;Mismas clases;/juntos;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;54,40;Meta de bajas alcanzada;Rojo;4;10;374;230;367;212;201;2;9;1010;2863;0
+138;Altar;Batalla por equipos;Cinco arqueras;/juntos;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;57,65;Meta de bajas alcanzada;Rojo;4;10;159;781;202;160;153;3;6;1296;3104;0
+139;Altar;Batalla por equipos;Mismas clases;/defensa;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;55,48;Meta de bajas alcanzada;Rojo;5;10;438;329;359;366;457;1;10;1511;2810;0
+140;Altar;Batalla por equipos;Cinco arqueras;/defensa;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;53,80;Meta de bajas alcanzada;Rojo;4;10;327;596;433;104;45;4;3;1178;3109;0
+141;Altar;Batalla por equipos;Mismas clases;/ataque;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;68,23;Meta de bajas alcanzada;Azul;10;9;927;943;470;311;283;6;18;2007;2766;0
+142;Altar;Batalla por equipos;Cinco arqueras;/ataque;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;61,08;Meta de bajas alcanzada;Rojo;5;10;431;236;493;177;77;5;7;983;3080;0
+143;Altar;Batalla por equipos;Mismas clases;alternar;0;Espadachín;Ninja;Arquera;Herrero;Mago;19;4;54,72;Meta de bajas alcanzada;Rojo;5;10;655;408;178;342;95;5;6;1023;2903;0
+144;Altar;Batalla por equipos;Cinco arqueras;alternar;0;Espadachín;Ninja;Arquera;Herrero;Mago;21;5;60,40;Meta de bajas alcanzada;Rojo;6;10;264;810;538;144;241;5;8;1733;3115;0
+145;Altar;Guerra de líderes;Mismas clases;/libre;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;19,78;Cayó el líder;Azul;2;2;128;50;260;380;129;2;1;819;1276;0
+146;Altar;Guerra de líderes;Cinco arqueras;/libre;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;23,98;Cayó el líder;Azul;2;1;185;368;68;513;122;2;3;1071;1066;0
+147;Altar;Guerra de líderes;Mismas clases;/juntos;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;16,70;Cayó el líder;Rojo;0;2;57;110;102;112;0;0;0;324;891;1
+148;Altar;Guerra de líderes;Cinco arqueras;/juntos;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;11,23;Cayó el líder;Rojo;0;1;64;115;0;0;0;0;0;115;536;3
+149;Altar;Guerra de líderes;Mismas clases;/defensa;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;16,28;Cayó el líder;Rojo;0;2;216;46;180;0;0;0;0;226;553;2
+150;Altar;Guerra de líderes;Cinco arqueras;/defensa;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;19,93;Cayó el líder;Rojo;0;2;252;0;108;0;0;0;0;108;1102;3
+151;Altar;Guerra de líderes;Mismas clases;/ataque;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;22,32;Cayó el líder;Azul;1;5;92;0;146;114;0;1;1;260;1460;2
+152;Altar;Guerra de líderes;Cinco arqueras;/ataque;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;17,27;Cayó el líder;Azul;1;1;89;345;0;100;0;1;0;445;874;2
+153;Altar;Guerra de líderes;Mismas clases;alternar;0;Espadachín;Ninja;Arquera;Herrero;Mago;6;0;17,92;Cayó el líder;Rojo;1;3;312;200;200;278;21;1;1;699;1246;0
+154;Altar;Guerra de líderes;Cinco arqueras;alternar;0;Espadachín;Ninja;Arquera;Herrero;Mago;7;0;18,30;Cayó el líder;Rojo;1;2;146;359;136;116;63;1;1;674;1034;0
+155;Covolt;Guerra de gólems;Mismas clases;/libre;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;25,65;Gólem maestro destruido;Rojo;1;1;278;272;319;87;146;1;0;824;1312;0
+156;Covolt;Guerra de gólems;Mismas clases;/juntos;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;25,00;Gólem maestro destruido;Rojo;2;0;256;64;120;132;199;2;6;515;874;0
+157;Covolt;Guerra de gólems;Mismas clases;/defensa;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;71,42;Equipo eliminado;Rojo;4;5;318;217;102;333;169;4;7;821;2001;0
+158;Covolt;Guerra de gólems;Mismas clases;/ataque;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;25,48;Equipo eliminado;Rojo;0;5;226;74;374;175;186;0;0;809;1377;0
+159;Covolt;Guerra de gólems;Mismas clases;alternar;0;Ninja;Arquera;Herrero;Mago;Espadachín;8;0;24,00;Gólem maestro destruido;Rojo;0;1;318;70;86;87;102;0;0;345;1174;0
+160;Covolt;Guerra de gólems;Mismas clases;/defensa;1;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;61,70;Equipo eliminado;Azul;5;1;120;290;216;371;334;5;13;1211;1816;0
+161;Covolt;Guerra de gólems;Mismas clases;/defensa;2;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;39,80;Equipo eliminado;Azul;4;1;162;219;318;365;292;4;10;1194;1544;0
+162;Covolt;Guerra de gólems;Mismas clases;/defensa;3;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;41,73;Gólem maestro destruido;Rojo;2;4;150;301;274;193;119;2;5;887;2062;0
+163;Covolt;Guerra de gólems;Mismas clases;/defensa;4;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;45,07;Equipo eliminado;Azul;3;3;64;415;217;232;397;3;5;1261;1423;0
+164;Covolt;Batalla por equipos;Mismas clases;/libre;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;66,13;Meta de bajas alcanzada;Azul;10;9;1005;508;436;352;595;5;15;1891;3028;0
+165;Covolt;Batalla por equipos;Cinco arqueras;/libre;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;60,50;Meta de bajas alcanzada;Rojo;4;10;409;337;184;178;255;3;4;954;2895;0
+166;Covolt;Batalla por equipos;Mismas clases;/juntos;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;71,07;Meta de bajas alcanzada;Rojo;7;10;1222;357;336;260;457;5;10;1410;3098;0
+167;Covolt;Batalla por equipos;Cinco arqueras;/juntos;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;68,32;Meta de bajas alcanzada;Rojo;5;10;258;382;222;243;218;4;7;1065;3180;0
+168;Covolt;Batalla por equipos;Mismas clases;/defensa;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;71,15;Meta de bajas alcanzada;Rojo;7;10;1020;552;142;347;372;4;13;1413;2812;0
+169;Covolt;Batalla por equipos;Cinco arqueras;/defensa;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;54,70;Meta de bajas alcanzada;Rojo;5;10;478;282;70;240;283;3;7;875;2955;0
+170;Covolt;Batalla por equipos;Mismas clases;/ataque;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;66,02;Meta de bajas alcanzada;Rojo;9;10;622;380;394;379;616;8;19;1769;3076;0
+171;Covolt;Batalla por equipos;Cinco arqueras;/ataque;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;73,48;Meta de bajas alcanzada;Rojo;7;10;538;533;182;391;440;6;13;1546;3299;0
+172;Covolt;Batalla por equipos;Mismas clases;alternar;0;Ninja;Arquera;Herrero;Mago;Espadachín;23;6;68,43;Meta de bajas alcanzada;Rojo;7;10;609;725;465;196;259;4;12;1645;2868;0
+173;Covolt;Batalla por equipos;Cinco arqueras;alternar;0;Ninja;Arquera;Herrero;Mago;Espadachín;21;5;62,37;Meta de bajas alcanzada;Rojo;5;10;605;534;304;51;289;4;6;1178;2994;0
+174;Covolt;Guerra de líderes;Mismas clases;/libre;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;13,52;Cayó el líder;Rojo;0;1;253;99;28;132;75;0;0;334;690;0
+175;Covolt;Guerra de líderes;Cinco arqueras;/libre;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;28,77;Cayó el líder;Azul;2;3;138;248;158;323;157;1;4;886;1097;0
+176;Covolt;Guerra de líderes;Mismas clases;/juntos;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;15,55;Cayó el líder;Azul;1;0;188;33;140;135;245;1;3;553;367;0
+177;Covolt;Guerra de líderes;Cinco arqueras;/juntos;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;11,15;Cayó el líder;Azul;1;0;343;72;0;0;50;0;0;122;286;2
+178;Covolt;Guerra de líderes;Mismas clases;/defensa;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;11,92;Cayó el líder;Azul;1;0;138;72;28;18;100;1;3;218;451;0
+179;Covolt;Guerra de líderes;Cinco arqueras;/defensa;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;11,18;Cayó el líder;Rojo;0;1;92;36;14;0;50;0;0;100;431;1
+180;Covolt;Guerra de líderes;Mismas clases;/ataque;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;13,12;Cayó el líder;Rojo;0;1;191;0;28;63;174;0;0;265;638;1
+181;Covolt;Guerra de líderes;Cinco arqueras;/ataque;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;14,85;Cayó el líder;Rojo;0;1;75;0;30;135;125;0;0;290;927;1
+182;Covolt;Guerra de líderes;Mismas clases;alternar;0;Ninja;Arquera;Herrero;Mago;Espadachín;6;0;15,82;Cayó el líder;Rojo;0;3;144;68;192;63;75;0;0;398;1019;0
+183;Covolt;Guerra de líderes;Cinco arqueras;alternar;0;Ninja;Arquera;Herrero;Mago;Espadachín;4;0;9,50;Cayó el líder;Azul;1;0;184;44;0;0;50;1;1;94;324;2
+184;Lava;Batalla por equipos;Mismas clases;/libre;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;59,73;Meta de bajas alcanzada;Rojo;9;10;595;440;372;680;710;7;10;2202;2827;0
+185;Lava;Batalla por equipos;Cinco arqueras;/libre;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;59,75;Meta de bajas alcanzada;Rojo;7;10;449;331;351;506;690;7;11;1878;3275;0
+186;Lava;Batalla por equipos;Mismas clases;/juntos;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;58,75;Meta de bajas alcanzada;Rojo;5;10;731;172;262;259;326;2;7;1019;2819;0
+187;Lava;Batalla por equipos;Cinco arqueras;/juntos;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;65,58;Meta de bajas alcanzada;Rojo;6;10;624;522;42;139;142;1;3;845;2937;0
+188;Lava;Batalla por equipos;Mismas clases;/defensa;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;59,60;Meta de bajas alcanzada;Rojo;8;10;596;339;279;499;586;6;14;1703;2975;0
+189;Lava;Batalla por equipos;Cinco arqueras;/defensa;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;68,42;Meta de bajas alcanzada;Rojo;5;10;805;252;265;252;238;3;9;1007;2772;0
+190;Lava;Batalla por equipos;Mismas clases;/ataque;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;62,53;Meta de bajas alcanzada;Rojo;8;10;528;510;381;349;533;7;15;1773;3106;0
+191;Lava;Batalla por equipos;Cinco arqueras;/ataque;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;57,82;Meta de bajas alcanzada;Rojo;6;10;618;122;153;189;659;4;7;1123;3093;0
+192;Lava;Batalla por equipos;Mismas clases;alternar;0;Arquera;Herrero;Mago;Espadachín;Ninja;21;5;61,18;Meta de bajas alcanzada;Rojo;6;10;730;232;349;359;362;3;5;1302;2844;0
+193;Lava;Batalla por equipos;Cinco arqueras;alternar;0;Arquera;Herrero;Mago;Espadachín;Ninja;28;7;83,45;Meta de bajas alcanzada;Azul;10;8;748;387;235;592;722;6;20;1936;2584;0
+194;Lava;Guerra de líderes;Mismas clases;/libre;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;13,77;Cayó el líder;Rojo;1;1;167;163;0;87;167;1;1;417;792;1
+195;Lava;Guerra de líderes;Cinco arqueras;/libre;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;7,85;Cayó el líder;Rojo;0;1;36;81;45;50;161;0;0;337;319;0
+196;Lava;Guerra de líderes;Mismas clases;/juntos;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;6,95;Cayó el líder;Rojo;0;1;68;0;66;25;115;0;0;206;272;1
+197;Lava;Guerra de líderes;Cinco arqueras;/juntos;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;7,52;Cayó el líder;Rojo;0;1;72;0;0;0;0;0;0;0;322;4
+198;Lava;Guerra de líderes;Mismas clases;/defensa;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;12,82;Cayó el líder;Rojo;0;1;167;0;21;82;115;0;0;218;521;1
+199;Lava;Guerra de líderes;Cinco arqueras;/defensa;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;9,73;Cayó el líder;Rojo;0;1;21;54;111;50;0;0;0;215;285;1
+200;Lava;Guerra de líderes;Mismas clases;/ataque;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;14,15;Cayó el líder;Azul;2;0;167;120;0;58;426;2;2;604;694;1
+201;Lava;Guerra de líderes;Cinco arqueras;/ataque;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;6,87;Cayó el líder;Azul;1;0;36;0;45;50;125;1;2;220;280;1
+202;Lava;Guerra de líderes;Mismas clases;alternar;0;Arquera;Herrero;Mago;Espadachín;Ninja;6;0;15,63;Cayó el líder;Rojo;1;3;237;109;61;89;163;1;2;422;1081;0
+203;Lava;Guerra de líderes;Cinco arqueras;alternar;0;Arquera;Herrero;Mago;Espadachín;Ninja;5;0;12,98;Cayó el líder;Rojo;0;1;180;56;45;32;48;0;0;181;385;0
+204;Lava2;Batalla por equipos;Mismas clases;/libre;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;65,20;Meta de bajas alcanzada;Azul;10;7;562;157;216;1256;663;9;14;2292;2323;0
+205;Lava2;Batalla por equipos;Cinco arqueras;/libre;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;71,43;Meta de bajas alcanzada;Azul;10;7;554;309;540;439;642;8;15;1930;2356;0
+206;Lava2;Batalla por equipos;Mismas clases;/juntos;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;75,87;Meta de bajas alcanzada;Rojo;6;10;208;391;326;659;389;5;9;1765;3108;0
+207;Lava2;Batalla por equipos;Cinco arqueras;/juntos;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;80,22;Meta de bajas alcanzada;Rojo;8;10;836;276;496;497;360;6;10;1629;3317;0
+208;Lava2;Batalla por equipos;Mismas clases;/defensa;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;59,25;Meta de bajas alcanzada;Rojo;5;10;602;249;210;732;293;2;8;1484;2814;0
+209;Lava2;Batalla por equipos;Cinco arqueras;/defensa;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;58,80;Meta de bajas alcanzada;Rojo;5;10;98;238;350;583;388;4;5;1559;2827;0
+210;Lava2;Batalla por equipos;Mismas clases;/ataque;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;76,00;Meta de bajas alcanzada;Rojo;8;10;631;83;542;623;493;6;15;1741;3007;0
+211;Lava2;Batalla por equipos;Cinco arqueras;/ataque;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;71,33;Meta de bajas alcanzada;Rojo;7;10;358;278;546;421;351;4;11;1596;2897;0
+212;Lava2;Batalla por equipos;Mismas clases;alternar;0;Herrero;Mago;Espadachín;Ninja;Arquera;19;4;54,03;Meta de bajas alcanzada;Rojo;3;10;287;174;145;324;277;2;2;920;2616;0
+213;Lava2;Batalla por equipos;Cinco arqueras;alternar;0;Herrero;Mago;Espadachín;Ninja;Arquera;24;6;69,75;Meta de bajas alcanzada;Rojo;6;10;424;293;307;383;336;4;10;1319;2649;0
+214;Lava2;Guerra de líderes;Mismas clases;/libre;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;18,40;Cayó el líder;Azul;2;0;56;237;174;412;136;2;5;959;417;0
+215;Lava2;Guerra de líderes;Cinco arqueras;/libre;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;11,52;Cayó el líder;Rojo;0;1;0;0;35;50;0;0;0;85;464;2
+216;Lava2;Guerra de líderes;Mismas clases;/juntos;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;21,22;Cayó el líder;Rojo;1;2;302;0;39;368;68;1;1;475;733;1
+217;Lava2;Guerra de líderes;Cinco arqueras;/juntos;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;26,43;Cayó el líder;Rojo;3;2;137;234;198;168;105;3;5;705;979;0
+218;Lava2;Guerra de líderes;Mismas clases;/defensa;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;23,17;Cayó el líder;Rojo;1;2;218;0;462;69;66;1;2;597;651;1
+219;Lava2;Guerra de líderes;Cinco arqueras;/defensa;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;18,70;Cayó el líder;Rojo;1;1;65;45;89;0;96;0;3;230;486;1
+220;Lava2;Guerra de líderes;Mismas clases;/ataque;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;14,23;Cayó el líder;Azul;1;1;299;123;50;92;126;1;3;391;605;0
+221;Lava2;Guerra de líderes;Cinco arqueras;/ataque;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;15,47;Cayó el líder;Rojo;0;1;56;0;100;115;36;0;0;251;584;1
+222;Lava2;Guerra de líderes;Mismas clases;alternar;0;Herrero;Mago;Espadachín;Ninja;Arquera;8;0;23,82;Cayó el líder;Rojo;1;2;84;87;36;207;138;1;3;468;899;0
+223;Lava2;Guerra de líderes;Cinco arqueras;alternar;0;Herrero;Mago;Espadachín;Ninja;Arquera;8;0;23,12;Cayó el líder;Rojo;1;3;112;42;82;252;194;1;3;570;1094;0
+224;Gravity;Guerra de gólems;Mismas clases;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;52,53;Gólem maestro destruido;Azul;4;4;221;232;627;351;610;4;3;1820;1449;0
+225;Gravity;Guerra de gólems;Mismas clases;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;44,38;Gólem maestro destruido;Rojo;3;0;183;638;121;243;86;3;5;1088;1061;0
+226;Gravity;Guerra de gólems;Mismas clases;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;116,14;Equipo eliminado;Azul;5;1;42;353;512;157;144;5;12;1166;1474;0
+227;Gravity;Guerra de gólems;Mismas clases;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;32,17;Gólem maestro destruido;Azul;1;2;217;279;277;99;322;1;2;977;897;0
+228;Gravity;Guerra de gólems;Mismas clases;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;14;0;39,58;Gólem maestro destruido;Rojo;2;0;159;159;257;46;60;1;5;522;738;0
+229;Gravity;Guerra de gólems;Mismas clases;/defensa;1;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;117,64;Equipo eliminado;Azul;4;1;437;437;180;132;91;3;7;840;1389;0
+230;Gravity;Guerra de gólems;Mismas clases;/defensa;2;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;151,14;Equipo eliminado;Azul;5;2;284;257;223;103;387;5;11;970;2007;0
+231;Gravity;Guerra de gólems;Mismas clases;/defensa;3;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;97,11;Equipo eliminado;Azul;5;1;258;60;262;189;526;4;9;1037;981;0
+232;Gravity;Guerra de gólems;Mismas clases;/defensa;4;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;113,81;Equipo eliminado;Azul;4;1;312;82;225;546;142;4;9;995;1445;0
+233;Gravity;Batalla por equipos;Mismas clases;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;76,30;Meta de bajas alcanzada;Azul;10;8;539;644;744;780;689;9;18;2857;2972;0
+234;Gravity;Batalla por equipos;Cinco arqueras;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;63,25;Meta de bajas alcanzada;Rojo;8;10;148;524;726;379;416;7;10;2045;2819;0
+235;Gravity;Batalla por equipos;Mismas clases;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;73,98;Meta de bajas alcanzada;Rojo;4;10;169;568;483;512;310;2;10;1873;3255;0
+236;Gravity;Batalla por equipos;Cinco arqueras;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;89,69;Meta de bajas alcanzada;Rojo;9;10;478;766;285;589;386;7;16;2026;3141;0
+237;Gravity;Batalla por equipos;Mismas clases;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;63,27;Meta de bajas alcanzada;Rojo;6;10;327;365;481;469;319;5;9;1634;2794;0
+238;Gravity;Batalla por equipos;Cinco arqueras;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;64,23;Meta de bajas alcanzada;Rojo;8;10;290;556;360;468;502;7;17;1886;2826;0
+239;Gravity;Batalla por equipos;Mismas clases;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;57,78;Meta de bajas alcanzada;Rojo;5;10;183;285;704;394;224;5;8;1607;2934;0
+240;Gravity;Batalla por equipos;Cinco arqueras;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;70,63;Meta de bajas alcanzada;Rojo;5;10;322;356;506;292;212;4;12;1366;3031;0
+241;Gravity;Batalla por equipos;Mismas clases;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;22;5;64,38;Meta de bajas alcanzada;Rojo;4;10;232;364;404;301;350;4;9;1419;3115;0
+242;Gravity;Batalla por equipos;Cinco arqueras;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;30;7;87,85;Meta de bajas alcanzada;Rojo;7;10;389;397;506;604;283;5;12;1790;3220;0
+243;Gravity;Guerra de líderes;Mismas clases;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;12,13;Cayó el líder;Azul;1;0;84;72;101;70;58;1;2;301;375;0
+244;Gravity;Guerra de líderes;Cinco arqueras;/libre;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;16,88;Cayó el líder;Azul;1;0;41;136;161;90;140;1;2;527;554;0
+245;Gravity;Guerra de líderes;Mismas clases;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;40,85;Cayó el líder;Rojo;2;5;137;221;50;430;347;2;3;1048;1423;0
+246;Gravity;Guerra de líderes;Cinco arqueras;/juntos;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;15,08;Cayó el líder;Rojo;0;1;42;67;69;61;72;0;0;269;595;0
+247;Gravity;Guerra de líderes;Mismas clases;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;14,82;Cayó el líder;Rojo;0;1;21;35;25;34;30;0;0;124;451;0
+248;Gravity;Guerra de líderes;Cinco arqueras;/defensa;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;13,22;Cayó el líder;Rojo;0;1;21;0;25;34;0;0;0;59;284;2
+249;Gravity;Guerra de líderes;Mismas clases;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;16,00;Cayó el líder;Azul;1;0;87;0;138;88;28;1;2;254;688;1
+250;Gravity;Guerra de líderes;Cinco arqueras;/ataque;0;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;15,13;Cayó el líder;Azul;1;0;14;25;100;72;84;1;2;281;529;0
+251;Gravity;Guerra de líderes;Mismas clases;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;5;0;12,98;Cayó el líder;Rojo;0;1;0;25;130;108;0;0;0;263;320;1
+252;Gravity;Guerra de líderes;Cinco arqueras;alternar;0;Mago;Espadachín;Ninja;Arquera;Herrero;5;0;13,28;Cayó el líder;Rojo;0;1;21;25;25;36;0;0;0;86;286;1
+253;Mammoth;Batalla por equipos;Mismas clases;/libre;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;68,68;Meta de bajas alcanzada;Rojo;9;10;575;896;523;637;312;8;16;2368;3020;0
+254;Mammoth;Batalla por equipos;Cinco arqueras;/libre;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;58,48;Meta de bajas alcanzada;Rojo;5;10;313;403;477;170;83;2;9;1133;2859;0
+255;Mammoth;Batalla por equipos;Mismas clases;/juntos;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;61,52;Meta de bajas alcanzada;Rojo;6;10;474;510;331;246;238;6;11;1325;3028;0
+256;Mammoth;Batalla por equipos;Cinco arqueras;/juntos;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;57,83;Meta de bajas alcanzada;Rojo;3;10;228;405;250;188;74;3;6;917;2878;0
+257;Mammoth;Batalla por equipos;Mismas clases;/defensa;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;46,48;Meta de bajas alcanzada;Rojo;4;10;389;274;326;143;327;2;6;1070;2807;0
+258;Mammoth;Batalla por equipos;Cinco arqueras;/defensa;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;61,87;Meta de bajas alcanzada;Rojo;6;10;363;452;386;272;210;4;8;1320;3252;0
+259;Mammoth;Batalla por equipos;Mismas clases;/ataque;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;64,67;Meta de bajas alcanzada;Rojo;9;10;571;1011;405;460;543;7;16;2419;2915;0
+260;Mammoth;Batalla por equipos;Cinco arqueras;/ataque;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;78,22;Meta de bajas alcanzada;Azul;10;9;546;508;628;702;237;8;17;2075;3123;0
+261;Mammoth;Batalla por equipos;Mismas clases;alternar;0;Espadachín;Ninja;Arquera;Herrero;Mago;23;5;67,50;Meta de bajas alcanzada;Rojo;8;10;562;588;452;542;418;5;13;2000;3176;0
+262;Mammoth;Batalla por equipos;Cinco arqueras;alternar;0;Espadachín;Ninja;Arquera;Herrero;Mago;17;4;50,37;Meta de bajas alcanzada;Rojo;2;10;95;222;243;189;90;1;3;744;2877;0
+263;Mammoth;Guerra de líderes;Mismas clases;/libre;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;18,22;Cayó el líder;Azul;1;1;192;235;108;130;21;1;1;494;909;0
+264;Mammoth;Guerra de líderes;Cinco arqueras;/libre;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;23,18;Cayó el líder;Azul;2;1;256;370;140;205;105;2;4;820;809;0
+265;Mammoth;Guerra de líderes;Mismas clases;/juntos;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;12,20;Cayó el líder;Rojo;0;1;0;96;66;72;0;0;0;234;631;1
+266;Mammoth;Guerra de líderes;Cinco arqueras;/juntos;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;17,90;Cayó el líder;Azul;1;1;149;25;68;95;135;1;2;323;860;0
+267;Mammoth;Guerra de líderes;Mismas clases;/defensa;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;14,97;Cayó el líder;Rojo;0;2;201;0;180;0;0;0;0;180;554;3
+268;Mammoth;Guerra de líderes;Cinco arqueras;/defensa;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;14,38;Cayó el líder;Rojo;0;1;175;0;108;0;0;0;0;108;440;3
+269;Mammoth;Guerra de líderes;Mismas clases;/ataque;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;14,35;Cayó el líder;Azul;1;1;169;43;142;60;14;1;3;259;477;0
+270;Mammoth;Guerra de líderes;Cinco arqueras;/ataque;0;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;19,98;Cayó el líder;Azul;1;0;164;290;156;90;21;1;3;557;666;0
+271;Mammoth;Guerra de líderes;Mismas clases;alternar;0;Espadachín;Ninja;Arquera;Herrero;Mago;7;0;20,38;Cayó el líder;Rojo;0;2;64;86;108;60;135;0;0;389;1014;0
+272;Mammoth;Guerra de líderes;Cinco arqueras;alternar;0;Espadachín;Ninja;Arquera;Herrero;Mago;5;0;13,42;Cayó el líder;Rojo;0;1;150;138;72;0;0;0;0;210;260;2
+273;Underground;Batalla por equipos;Mismas clases;/libre;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;69,20;Meta de bajas alcanzada;Rojo;8;10;765;638;518;444;346;7;15;1946;3491;0
+274;Underground;Batalla por equipos;Cinco arqueras;/libre;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;57,25;Meta de bajas alcanzada;Azul;10;8;716;610;478;283;593;9;11;1964;2749;0
+275;Underground;Batalla por equipos;Mismas clases;/juntos;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;58,25;Meta de bajas alcanzada;Azul;10;9;497;534;979;354;654;9;13;2521;3182;0
+276;Underground;Batalla por equipos;Cinco arqueras;/juntos;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;74,30;Meta de bajas alcanzada;Rojo;8;10;1315;386;120;222;320;3;6;1048;2739;0
+277;Underground;Batalla por equipos;Mismas clases;/defensa;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;41,87;Meta de bajas alcanzada;Rojo;4;10;754;306;306;264;136;3;9;1012;2899;0
+278;Underground;Batalla por equipos;Cinco arqueras;/defensa;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;52,78;Meta de bajas alcanzada;Rojo;5;10;725;409;185;181;431;5;6;1206;2855;0
+279;Underground;Batalla por equipos;Mismas clases;/ataque;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;52,73;Meta de bajas alcanzada;Rojo;7;10;1000;234;468;284;213;5;11;1199;2956;0
+280;Underground;Batalla por equipos;Cinco arqueras;/ataque;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;52,45;Meta de bajas alcanzada;Azul;10;8;980;290;717;145;424;7;12;1576;2474;0
+281;Underground;Batalla por equipos;Mismas clases;alternar;0;Ninja;Arquera;Herrero;Mago;Espadachín;20;5;58,15;Meta de bajas alcanzada;Rojo;8;10;1083;353;489;221;467;7;15;1530;3052;0
+282;Underground;Batalla por equipos;Cinco arqueras;alternar;0;Ninja;Arquera;Herrero;Mago;Espadachín;23;5;66,68;Meta de bajas alcanzada;Rojo;7;10;794;559;366;224;413;5;12;1562;3074;0
+283;Underground;Guerra de líderes;Mismas clases;/libre;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;17,05;Cayó el líder;Azul;1;1;119;144;215;111;195;1;1;665;687;0
+284;Underground;Guerra de líderes;Cinco arqueras;/libre;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;15,82;Cayó el líder;Azul;2;0;165;124;190;108;229;2;2;651;409;0
+285;Underground;Guerra de líderes;Mismas clases;/juntos;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;18,67;Cayó el líder;Rojo;2;2;397;109;201;264;171;2;5;745;1317;0
+286;Underground;Guerra de líderes;Cinco arqueras;/juntos;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;11,12;Cayó el líder;Azul;3;0;433;108;47;0;174;2;4;329;346;1
+287;Underground;Guerra de líderes;Mismas clases;/defensa;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;12,98;Cayó el líder;Azul;1;0;247;127;49;63;181;1;2;420;622;0
+288;Underground;Guerra de líderes;Cinco arqueras;/defensa;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;21,82;Cayó el líder;Rojo;2;1;251;296;114;126;169;1;3;705;840;0
+289;Underground;Guerra de líderes;Mismas clases;/ataque;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;13,33;Cayó el líder;Azul;1;0;233;101;95;0;160;1;2;356;687;1
+290;Underground;Guerra de líderes;Cinco arqueras;/ataque;0;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;13,58;Cayó el líder;Azul;1;0;184;176;162;63;125;1;1;526;547;0
+291;Underground;Guerra de líderes;Mismas clases;alternar;0;Ninja;Arquera;Herrero;Mago;Espadachín;3;0;8,05;Cayó el líder;Rojo;0;1;161;36;42;0;50;0;0;128;628;1
+292;Underground;Guerra de líderes;Cinco arqueras;alternar;0;Ninja;Arquera;Herrero;Mago;Espadachín;3;0;7,68;Cayó el líder;Azul;1;0;253;36;30;0;25;0;3;91;240;1
+293;EightArenas;Guerra de gólems;Mismas clases;/libre;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;50,65;Gólem maestro destruido;Azul;4;1;218;471;129;505;563;1;6;1668;976;0
+294;EightArenas;Guerra de gólems;Mismas clases;/juntos;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;35,75;Gólem maestro destruido;Rojo;2;1;151;27;135;110;113;1;5;385;1135;0
+295;EightArenas;Guerra de gólems;Mismas clases;/defensa;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;27,00;Equipo eliminado;Rojo;0;4;229;126;132;77;395;0;0;730;1563;0
+296;EightArenas;Guerra de gólems;Mismas clases;/ataque;0;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;33,35;Equipo eliminado;Rojo;0;5;320;0;219;226;233;0;0;678;1502;1
+297;EightArenas;Guerra de gólems;Mismas clases;alternar;0;Arquera;Herrero;Mago;Espadachín;Ninja;20;0;59,87;Equipo eliminado;Azul;5;3;378;378;289;237;539;5;2;1443;1672;0
+298;EightArenas;Guerra de gólems;Mismas clases;/defensa;1;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;51,27;Equipo eliminado;Rojo;4;4;469;174;408;0;333;0;1;915;1320;1
+299;EightArenas;Guerra de gólems;Mismas clases;/defensa;2;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;38,33;Equipo eliminado;Rojo;0;5;63;288;205;234;112;0;0;839;1590;0
+300;EightArenas;Guerra de gólems;Mismas clases;/defensa;3;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;34,98;Equipo eliminado;Rojo;1;5;303;215;198;109;42;0;1;564;1694;0
+301;EightArenas;Guerra de gólems;Mismas clases;/defensa;4;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;28,07;Equipo eliminado;Azul;5;4;364;324;338;212;166;4;4;1040;1256;0
+302;AnotherTomb;Guerra de gólems;Mismas clases;/libre;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;27,25;Equipo eliminado;Azul;5;2;451;220;200;386;198;3;8;1004;927;0
+303;AnotherTomb;Guerra de gólems;Mismas clases;/juntos;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;24,67;Equipo eliminado;Azul;5;2;253;150;638;278;91;2;11;1157;962;0
+304;AnotherTomb;Guerra de gólems;Mismas clases;/defensa;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;55,95;Equipo eliminado;Rojo;1;5;84;108;220;330;351;1;2;1009;1729;0
+305;AnotherTomb;Guerra de gólems;Mismas clases;/ataque;0;Herrero;Mago;Espadachín;Ninja;Arquera;1;0;24,08;Gólem maestro destruido;Azul;0;1;337;0;58;422;0;0;0;480;511;2
+306;AnotherTomb;Guerra de gólems;Mismas clases;alternar;0;Herrero;Mago;Espadachín;Ninja;Arquera;16;0;45,53;Equipo eliminado;Azul;5;1;383;259;262;146;298;5;7;965;1050;0
+307;AnotherTomb;Guerra de gólems;Mismas clases;/defensa;1;Mago;Espadachín;Ninja;Arquera;Herrero;1;0;54,20;Gólem maestro destruido;Rojo;1;1;42;63;115;102;150;1;3;430;947;0
+308;AnotherTomb;Guerra de gólems;Mismas clases;/defensa;2;Espadachín;Ninja;Arquera;Herrero;Mago;1;0;122,14;Gólem maestro destruido;Rojo;3;2;72;295;170;235;63;3;6;763;1682;0
+309;AnotherTomb;Guerra de gólems;Mismas clases;/defensa;3;Ninja;Arquera;Herrero;Mago;Espadachín;1;0;58,60;Gólem maestro destruido;Rojo;2;2;50;218;120;174;177;2;4;689;1505;0
+310;AnotherTomb;Guerra de gólems;Mismas clases;/defensa;4;Arquera;Herrero;Mago;Espadachín;Ninja;1;0;57,82;Equipo eliminado;Azul;5;2;323;345;42;376;281;5;11;1044;1640;0

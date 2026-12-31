@@ -6,7 +6,6 @@ import (
 	"image/color"
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -193,10 +192,7 @@ func TestV292SmithMaterialPreview(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires the v292 blacksmith and maul")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(320, 320, "Smith material comparison")
-	defer rl.CloseWindow()
+	openTestWindow(t, 320, 320, "Smith material comparison")
 	shader := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(shader)
 	s := scene{smc: classes[4].body(), shader: shader, lights: newSceneLights(shader), smoothModels: true}

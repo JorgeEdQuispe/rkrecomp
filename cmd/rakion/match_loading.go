@@ -25,6 +25,9 @@ type loadBrief struct {
 }
 
 func battleBrief(name, mode string, n int, series battleSeries) loadBrief {
+	if series.cpu {
+		return loadBrief{battleLabel(mode), name, "CPU vs CPU    ·    Elige a quién seguir con las flechas.", fmt.Sprintf("%d combatientes    ·    Ronda %d de %d", n, series.played+1, series.total)}
+	}
 	var goal string
 	switch mode {
 	case teamBattle:

@@ -149,14 +149,16 @@ func importArena(path, name string, g *geometry, playable bool) error {
 			log.Printf("%s se cargó sin decorado: %v", name, err)
 		}
 	}
-	if g.outdoors || g.ceiling.depth.ID == 0 {
+	if !localTextures.baseOnly && (g.outdoors || g.ceiling.depth.ID == 0) {
 		g.sunShadow = bakeArenaSun(g.outdoors, arena.Parts, arena.PassableParts, decor)
 	}
 	if key == "lava" || key == "lava2" {
 		lava, _ := lavaSurfaces(key, arena.Parts, arena.PassableParts, decor)
 		g.lavaPool = buildCollisionTree(lava)
 	}
-	g.lavaLight = bakeLavaLight(key, arena.Parts, arena.PassableParts, decor)
+	if !localTextures.baseOnly {
+		g.lavaLight = bakeLavaLight(key, arena.Parts, arena.PassableParts, decor)
+	}
 	var ice []iceEmitter
 	if key == "mammoth" {
 		ice = mammothEmitters(arena.Parts)
@@ -219,7 +221,7 @@ func loadDecor(models, textures *rkassets.XFS2, arena *rkassets.Arena, g *geomet
 		g.indexBlendedLayers(&g.crystals[i].model)
 	}
 	fixtures, panes := placedWindows(props.Visible)
-	if len(fixtures.panels) > 0 && len(fixtures.panels) <= panelLimit {
+	if !localTextures.baseOnly && len(fixtures.panels) > 0 && len(fixtures.panels) <= panelLimit {
 		fixtures.depth = menuTexture(bakePanelDepth(fixtures, rkassets.ArenaPacks{textures, models}, arena.Parts, arena.PassableParts, props.Visible))
 		if fixtures.depth.ID != 0 {
 			if len(panes) != 0 {

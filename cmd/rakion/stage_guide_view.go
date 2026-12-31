@@ -130,14 +130,9 @@ func guideAttack(b *scene) string {
 		if d.playerWait <= 0 {
 			return ""
 		}
-		moves := chaosTechniques[id]
 		switch d.playerAttack {
-		case guardSpecial, phoenix, chaosPrayer:
-			return moves[2]
-		case chargedStrike, castingFireBall:
-			return moves[1]
-		case attacking, meleeStrike, comboTwo, comboThree, jumpStrike:
-			return moves[0]
+		case guardSpecial, phoenix, chaosPrayer, chargedStrike, castingFireBall, attacking, meleeStrike, comboTwo, comboThree, jumpStrike:
+			return combatActionLabel(d.playerAttack, b.actor.class, true)
 		}
 		return ""
 	}
@@ -148,7 +143,7 @@ func guideAttack(b *scene) string {
 		if id == "battlebow" {
 			return guideCharge("Tensar arco", d.bowHeld, bowDrawTime)
 		}
-		return "Apuntar " + b.actor.class.gear[1].label
+		return combatActionLabel(drawingBow, b.actor.class, false)
 	}
 	if d.chargeTime > 0 {
 		if b.actor.weaponSlot == 1 && id == "ninja" {
@@ -162,20 +157,8 @@ func guideAttack(b *scene) string {
 	switch d.playerAttack {
 	case jumpStrike:
 		return "Ataque en salto"
-	case airThrow:
-		return "Shurikens en el aire"
-	case fallingStars:
-		return "Lluvia de shurikens"
-	case attacking, runningThrow:
-		switch id {
-		case "ninja":
-			return "Abanico de shurikens"
-		case "battlebow":
-			return "Disparar flecha"
-		}
-		return "Lanzar " + b.actor.class.gear[1].label
-	case guardSpecial:
-		return guardMoves[id]
+	case airThrow, fallingStars, attacking, runningThrow, guardSpecial:
+		return combatActionLabel(d.playerAttack, b.actor.class, false)
 	case chargedStrike:
 		return "Golpe cargado"
 	}

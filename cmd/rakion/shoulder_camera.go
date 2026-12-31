@@ -14,6 +14,7 @@ const cameraAimHold = .22 // seconds of uninterrupted charge before moving the c
 type shoulderFraming struct {
 	distance, height, side, aim float32
 	stridePullback              float32
+	inset                       float32 // fraction of the shoulder offset lost at a corner
 	offset                      rl.Vector3
 }
 
@@ -135,6 +136,68 @@ func (s *scene) updateShoulderFraming(dt float32) {
 	f.height += (frame.height - f.height) * t
 	f.side += (frame.side - f.side) * t
 	f.aim += (frame.aim - f.aim) * t
+	f.inset *= 1 - t
 	f.stridePullback = frame.stridePullback
 	f.offset = rl.Vector3Lerp(f.offset, frame.offset, t)
+}
+
+// Probe both sides at knee height. A clear view of the head alone can
+// still leave the rest of the body behind a railing.
+func (g *geometry) lowerClearance(low, pivot, rayToEye rl.Vector3, desired, clearance float32) float32 {
+	right := rl.Vector3Normalize(rl.Vector3CrossProduct(up, rayToEye))
+	for _, side := range [...]float32{-.24, .24} {
+		from := rl.Vector3Add(low, rl.Vector3Scale(right, side))
+		eye := rl.Vector3Add(pivot, rl.Vector3Scale(rayToEye, clearance/desired))
+		ray := rl.Vector3Subtract(eye, from)
+		length := rl.Vector3Length(ray)
+		if hit := g.hitWithin(from, rl.Vector3Normalize(ray), length); hit.Hit {
+			clearance = max(.15, clearance*hit.Distance/length-.2)
+		}
+	}
+	return clearance
+}
+
+// A knee probe can catch the corner of a wall when the view straight
+// behind the player is clear. Keep the camera on the chosen side and
+// find the widest offset with room for the full boom.
+func (s *scene) fitShoulder(low, pivot rl.Vector3, desired float32, blocked bool) (rl.Vector3, bool) {
+	fits := func(fraction float32) (rl.Vector3, bool) {
+		dir := s.shoulderBoom(s.framing.side * fraction)
+		ray := rl.Vector3Scale(dir, desired)
+		return ray, !s.level.hitWithin(pivot, dir, desired+.2).Hit &&
+			s.level.lowerClearance(low, pivot, ray, desired, desired) == desired
+	}
+	if !blocked {
+		// Check the path back out too. A column can lie between two
+		// clear positions.
+		return fits(1 - s.framing.inset)
+	}
+	best, ok := fits(0)
+	if !ok {
+		return rl.Vector3{}, false
+	}
+	clear, wall := float32(0), float32(1)
+	for range 7 {
+		mid := (clear + wall) / 2
+		if ray, ok := fits(mid); ok {
+			clear, best = mid, ray
+		} else {
+			wall = mid
+		}
+	}
+	s.framing.inset = 1 - clear
+	return best, true
+}
+
+func (s *scene) shoulderBoom(side float32) rl.Vector3 {
+	pitch := s.pitch
+	back := cameraDirection(s.yaw, pitch)
+	// Offset along screen-right even when looking almost straight down.
+	right := cameraDirection(s.yaw+math.Pi/2, 0)
+	boom := rl.Vector3Add(back, rl.Vector3Scale(right, side))
+	// Looking down over a ledge leaves the player lower in frame, so
+	// their head doesn't cover the patch of ground being inspected.
+	downLook := float32(max(0, math.Sin(pitch)))
+	screenUp := rl.Vector3CrossProduct(back, right)
+	return rl.Vector3Normalize(rl.Vector3Add(boom, rl.Vector3Scale(screenUp, .18*downLook*downLook)))
 }

@@ -8,7 +8,6 @@ import (
 	"image/png"
 	"os"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"testing"
 
@@ -111,11 +110,8 @@ func TestV292LocalTextureWorkflow(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires local v292 packs")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
 	rl.SetTraceLogLevel(rl.LogWarning)
-	rl.InitWindow(240, 180, "Local texture workflow")
-	defer rl.CloseWindow()
+	openTestWindow(t, 240, 180, "Local texture workflow")
 	shader := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(shader)
 	root := t.TempDir()

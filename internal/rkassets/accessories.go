@@ -170,6 +170,10 @@ func (m *jointMotion) apply(bones []poseBone, world bindMatrix, dt float32) {
 	}
 	if dt <= 0 || dt > .2 {
 		m.tracking = false
+		if dt <= 0 {
+			// Seeking a pose also restarts the wind on flexible attachments.
+			m.time = 0
+		}
 		return
 	}
 	inverseWorld := world.inverseRigid()

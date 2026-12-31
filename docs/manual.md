@@ -17,6 +17,8 @@ ver los ataques en movimiento y el final de la etapa 48 en 32,5 segundos.
 | Empezar a jugar | [Instalación](#cliente-nativo-linux-y-windows-x86-64) · [Primera partida](guia-cliente-local.md#tu-primera-partida) · [Multijugador local](#multijugador-local) |
 | Ajustar el juego | [Opciones](#opciones-y-personalización) · [Cámara](guia-cliente-local.md#ajustar-la-cámara) · [Mando](guia-cliente-local.md#ajustar-y-comprobar-un-mando) · [Rendimiento](#medir-el-rendimiento) |
 | Aprender una técnica | [Controles](#controles-y-combate) · [Clases](#técnicas-de-las-cinco-clases) · [Práctica](#consola-y-práctica) · [Revisar un golpe](revision-movilidad.md#cómo-comprobar-un-golpe-en-el-juego) |
+| Ver a la CPU luchar | [Preparar equipos](guia-cliente-local.md#ver-pelear-a-la-cpu) · [Ver un 5 vs 5](cpu-v292.mp4) · [Seguir al espadachín](recorridos-cpu-v292.html#arena-1?t=88.721&p=2&z=1) · [Comparar partidas y clases](resultados-cpu-v292.html) · [Repetir las simulaciones](batallas-cpu-v292.md) |
+| Dirigir a mis aliados | [Órdenes de equipo](guia-cliente-local.md#dar-órdenes-a-los-bots) · [Dos peleas en paralelo](cpu-ordenes-v292.mp4) · [Comparar las cuatro órdenes](ordenes-cpu-v292.html#9?t=2.5&p=3&z=1) |
 | Superar una etapa | [Campaña y arenas](#campaña-y-arenas) · [Practicar una oleada](guia-cliente-local.md#practicar-una-oleada-con-tu-clase) · [Recorridos por clase](campana-v292.md) |
 | Trabajar en el cliente | [Compilar](../README.md#compilar) · [Pruebas](verificacion-cliente.md) · [Formato de las guías](campana-v292.md#leer-y-editar-una-grabación) |
 
@@ -585,6 +587,101 @@ Consulta la [guía del cliente](guia-cliente-local.md) para ver los controles.
 Dos victorias de referencia son la [mina de Caloff, etapa 25](victoria-25.jpg)
 y la [defensa de los tres gólems, etapa 29](victoria-29.jpg).
 
+**Para ver una pelea de equipos**, abre **Jugar** y resalta [**Arena libre**](arena-modos.png)
+con **← →** o un clic. Con la tarjeta resaltada, usa **Re Pág / Av Pág**
+para elegir **Batalla por equipos**, sube a **5 vs 5** con **+** y pulsa
+**V / Select**. Si pulsas **Intro** con la actividad **Exploración**, entrarás
+a recorrer el mapa.
+Puedes editar los diez puestos. En el primero, elige **Veterano** y pulsa
+**P**, **I** e **Intro** para ver a dos equipos de veteranos con las mismas
+clases y criaturas. El [visor](guia-cliente-local.md#ver-pelear-a-la-cpu)
+permite cambiar de luchador, pausar y avanzar un cuadro. La simulación
+deja intactos los perfiles y el historial de partidas.
+
+Para jugar tú con cuatro bots de tu lado, abre **K** en vez de **V** y
+confirma la alineación. Al acabar, vuelve a resaltar **Arena libre** y
+pulsa **G** para revisar las [asistencias de tu perfil](guia-cliente-local.md#consultar-las-asistencias).
+
+Para probar cinco bots de la misma clase en **CPU vs CPU**, configura uno y pulsa **U**.
+Cambia al otro color con **↓** y repite el proceso. **B** invierte las bases en
+Batalla por equipos y Guerra de líderes. Pulsa **Ctrl + C** en la alineación
+para copiar tu formación, incluidas las rondas y las criaturas. Guarda el
+código como texto y recupéralo con **Ctrl + V** en Arena libre.
+
+También puedes abrir el [registro de arena](resultados-cpu-v292.html)
+en Brave, elegir una pelea y pulsar **Preparar → Copiar código**. En
+**Jugar → Arena libre**, pulsa **Ctrl + V** y después **Intro**. Por ejemplo,
+`arena-1` abre el cinco contra cinco de Cage. En Linux también puedes ejecutar
+`./bin/rakion -ver-cpu arena-1` desde la raíz del proyecto.
+
+La pestaña [Series](resultados-cpu-v292.html#serie-lideres-1) reúne
+siete enfrentamientos de cinco contra cinco con varias rondas. Puedes seguir
+el marcador acumulado, ver las estadísticas de cada luchador y pulsar
+**Editar formación** para repetir la serie completa. En el [marcador final
+de Snake](cpu-serie.png), el azul gana 3–1. Pulsa **G / Y** en el juego
+para consultar la última ronda, que ganó el rojo.
+
+Para cambiar una pelea de las cuatro pestañas de referencia, pulsa
+**Preparar → Editar formación**.
+Elige las clases, los niveles, los líderes y las criaturas. Puedes [editar una
+formación del juego](batallas-cpu-v292.md#cambiar-los-equipos-en-brave)
+con **Ctrl + C** en la alineación y **Ctrl + V** en el registro. Copia el
+código resultante y pégalo en Arena libre para ver pelear a los bots.
+
+Para medir el efecto de una composición, abre la [comparación contra cinco
+arqueras](batallas-cpu-v292.md#cómo-pelear-contra-cinco-arqueras).
+En [Cage, con empate a nueve](contra-arqueras-cpu-v292.html#20?t=76.1&p=8&z=1),
+pulsa **Espacio** para seguir a la arquera roja 08 o **B** para ver la misma
+formación con las bases opuestas. Puedes [repetir las formaciones de un CSV](batallas-cpu-v292.md#repetir-solo-las-formaciones-que-te-interesan)
+y guardar una tabla y un mapa con todos los movimientos del lote.
+
+El registro permite comparar clases en duelos y quintetos, consultar las
+estadísticas por puesto y abrir un CSV propio. Para analizar tus rondas,
+pulsa **S** al ver el resultado de la CPU y **Ctrl + V** en el registro.
+En **Mi CSV** puedes filtrar los combates y descargar la tabla. Para volver
+a jugar una serie de CPU, pega su tabla directamente en **Arena libre**
+con **Ctrl + V**. La formación recupera también los líderes, las criaturas
+y las rondas. En **Equipos → Resumen** puedes comparar Aprendiz, Normal y
+Veterano y consultar las partidas que ganó el equipo de menor nivel.
+
+El registro de Brave tiene **1.718 combates** con sus recorridos. Abre
+**Recorrido** en una partida o **Seguir al puesto** en la ficha de un bot
+para revisar su ruta, su objetivo y el daño que causó o recibió.
+
+- [Una jugada por clase](batallas-cpu-v292.md#una-jugada-por-clase) · Revisa las púas de hielo, el corte del cielo, la lluvia de shurikens, un disparo y el giro de martillo.
+- [Seguir a Dragon en Icefield](recorridos-cpu-v292.html#serie-hielo-5?t=27.033&p=1&z=1&u=1) · Pulsa **Espacio** para ver quién lo ataca o elige [otra de las 18 criaturas](batallas-cpu-v292.md#seguir-a-las-18-criaturas).
+- [Empate a nueve en Cage](recorridos-cpu-v292.html#arena-1?t=88.721&p=2&z=1) · El espadachín rojo tiene un punto de vida. Sigue al 03 para ver cómo termina el combate.
+- [Una caída en Cage, antes y después](cpu-caida-cage-v292.mp4) · El mago 09 cae sobre otro personaje, se desliza junto al muro y vuelve a atacar con hielo.
+- [La guardia de los magos](recorridos-cpu-v292.html#quintetos-8?t=7.8&p=5&z=1) · Sigue al 05 cuando dispara la arquera 04 y avanza hasta las púas de hielo.
+- [Cuatro contra cuatro en Icefield](recorridos-cpu/Icefield.html#equipos-16?t=60.5&p=7&z=1) · Pulsa **B** para ver a la misma ninja con las bases invertidas. El marcador pasa de 4–4 a 1–5.
+- [Comparar las dos salidas](resultados-cpu-v292.html#equipos-16?salidas) · Hay 220 parejas. Pulsa el daño de cualquier bot para seguirlo en esa pelea.
+
+Para guardar tus propios recorridos, pulsa **T / R1** al terminar una ronda
+de CPU y pega la ruta en la barra del navegador. Usa **B** para comparar
+las dos salidas de una formación, incluso si están separadas en la lista.
+En una serie alterna entre las rondas de ida y vuelta. Se conservan el puesto
+y el zoom. Si la otra partida ya acabó, verás su último instante.
+
+El registro incluye seis combates grabados en el juego. Puedes ver el
+[5 vs 5 de Cage](cpu-v292.mp4), la disputa por la [espada dorada en Altar](cpu-altar-v292.mp4),
+la [guerra de líderes en Snake](cpu-snake-v292.mp4), el
+[todos contra todos en Gravity](cpu-gravity-v292.mp4),
+[el último aprendiz en Castle](cpu-castle-v292.mp4) y
+[el relevo entre el espadachín y la arquera en Draco](cpu-draco-v292.mp4).
+
+Para ver en directo cómo un equipo gana aunque pierda 1–4 en bajas, ejecuta
+`./bin/rakion -ver-cpu equipos-36` y pulsa **7** para seguir al espadachín azul.
+También puedes [saltar a sus últimos dos segundos](recorridos-cpu/Castle.html#equipos-36?t=47.816&p=7&z=1)
+en el navegador y elegir **0,25×**.
+
+También puedes [simular más partidas y guardar un CSV y un mapa interactivo](batallas-cpu-v292.md#repetir-las-simulaciones).
+Por ejemplo, si ya elegiste tu copia v292 al iniciar el juego, desde la raíz del
+proyecto en Linux ejecuta el siguiente comando con nombres de archivo nuevos.
+
+```sh
+./bin/rakion -arena Cage -simular-cpu cage.csv -recorrido-cpu cage.html
+```
+
 **F1** abre la lista de los **15 mapas de batalla** de la v292: Cage, Icefield,
 Castle, Tomb, Draco, Snake, Altar, Covolt, Lava, Lava2, Gravity, Mammoth,
 Underground, EightArenas y AnotherTomb. Elige con ↑/↓ e Intro o usa **F2**
@@ -599,6 +696,7 @@ objetivos y portales; si quedan fuera de vista, el rombo indica su dirección de
 
 **HUD de arena y chat.** Vida y armadura se leen en los arcos inferiores; el arma y los atajos quedan a la izquierda, sin paneles permanentes. En la esquina superior derecha, **F / gatillo izquierdo** inicia o reinicia el duelo con Nak, y **G / botón frontal superior** inicia el desafío o avanza tras una victoria.
 
+- Para [dar órdenes a tus bots](guia-cliente-local.md#dar-órdenes-a-los-bots), abre el chat con **Intro** o con **R** en pantalla dividida. Usa **F1** para reuniros, **F2** para defender, **F3** para atacar o **F4** para que actúen por su cuenta. [Compara F1 y F3 en vídeo](cpu-ordenes-v292.mp4) o [sigue al líder azul en Lava](ordenes-cpu-v292.html#197?t=3.9&p=5&z=1) y pulsa **B** en el visor de Brave para comparar las estrategias. [Resultados de las 310 partidas](batallas-cpu-v292.md#cómo-responden-a-las-órdenes).
 - **En solitario:** abre el chat con **Intro** o el botón frontal derecho (**B** en Xbox, **○** en PlayStation). Guarda mensajes y avisos de la arena durante la sesión; no los publica en internet.
 - **Duelo en PC:** **T** o el botón central de selección abre el chat de la sala entre J1 y J2. No sustituye a Intro, que sigue siendo el ataque del segundo jugador en teclado compartido. Usa la misma versión del cliente y del servidor.
 - **Con el chat abierto:** escribe o elige una frase con **↑/↓** o la cruceta. **Intro / botón frontal inferior** envía; **Esc / botón frontal derecho** cancela. En el duelo entre dos jugadores, escribir no detiene al rival.

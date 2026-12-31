@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Recorrido de combate · Arena local</title>
+<style>
+:root {
+  --bg:#101415;--ink:#f3eee4;--soft:#b1b9b8;--gold:#eac58c;--line:#343b3c;
+  --blue:#80cbff;--red:#ff9380;--slate:#182022;--paper:#222b2e;
+  color:var(--ink);background:var(--bg);font:15px/1.45 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{min-width:290px}
+body,select,button,option{font-family:system-ui,sans-serif}
+main{max-width:1430px;margin:auto;padding:0 clamp(14px,3.5vw,50px) 24px}
+button,input,select{font-size:inherit;color:inherit;min-width:0;cursor:pointer}
+select,button{min-height:38px;border:1px solid #495051;border-radius:4px;background:var(--slate);padding:7px 12px}
+button{display:inline-flex;gap:7px;align-items:center;justify-content:center;font-weight:580;font-size:14px}
+button:hover:not(:disabled),select:hover{border-color:var(--gold);color:var(--gold)}
+button:disabled{opacity:.4;cursor:default}
+button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button svg,.symbol{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;width:18px;height:18px;flex:none}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(24px,2.4vw,32px)}
+h2{font-size:clamp(24px,2.35vw,32px)}
+h3{font-size:21px}
+small,.muted{color:var(--soft)}
+small{font-size:12px}
+.eyebrow{letter-spacing:.15em;text-transform:uppercase;font-weight:700;font-size:11px;color:var(--gold)}
+header,.title,.toolbar,.choose,.identity,.bar,.clock,.eventTitle,.squadTitle,.legend,.summary,.metrics,.guide,footer{display:flex;align-items:center;gap:12px}
+header{min-height:90px;padding:14px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+.title{flex:none}
+.emblem{width:46px;height:54px;stroke:var(--gold);stroke-width:1.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.title .eyebrow{display:block;margin-bottom:3px;letter-spacing:.2em}
+.toolbar{min-width:0;justify-content:flex-end}
+.choose{gap:6px;min-width:0}
+.choose button{padding:8px}
+#match{width:clamp(230px,41vw,550px);font-size:14px;max-width:100%;text-overflow:ellipsis}
+#copy{flex:none;background:var(--gold);color:#221a12;border-color:transparent;font-size:14px;min-height:40px}
+#copy:hover,#play:hover{background:#f9dbab;color:#211b11}
+.copyArea{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:8px 0}
+.copyArea input{flex:1 1 260px;padding:9px;background:#1c2527;border:1px solid var(--gold);cursor:text}
+#ordersPanel{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+#ordersPanel select{max-width:100%;font-size:13px;padding-inline:8px}
+#strategies{display:flex;gap:4px}
+#strategies button{border-color:transparent;color:var(--soft);font-size:13px;gap:6px;padding-inline:9px}
+#strategies b{font-size:11px;letter-spacing:.05em;color:var(--gold)}
+#strategies button:hover:not(:disabled){border-color:var(--gold)}
+#strategies [aria-pressed=true]{border-color:#87734d;background:#372f21;color:var(--ink)}
+#directive{font-size:14px;display:flex;align-items:center;gap:9px;margin-left:auto}
+#directive b{color:var(--blue);white-space:nowrap}
+#directive span{color:var(--ink)}
+#events .command{color:var(--gold)}
+@media(max-width:1119px){
+  #ordersPanel{display:grid;grid-template-columns:1fr auto;gap:8px}
+  #strategies{grid-column:1/-1;grid-row:1}
+  #strategies button{flex:1}
+  #ordersPanel select{justify-self:start}
+}
+@media(max-width:709px){
+  #ordersPanel{grid-template-columns:100%;padding:7px 0}
+  #ordersPanel select{width:100%;min-height:34px}
+  #strategies{gap:3px}
+  #strategies button{padding:4px 0;flex-direction:column;gap:1px;font-size:clamp(10px,3vw,13px);min-height:43px}
+  #directive{margin:0;font-size:13px;justify-content:center}
+}
+.summary{min-height:88px;padding:14px 0;justify-content:space-between;gap:16px}
+.meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 18px;min-width:0}
+#switch{padding:6px 9px;min-height:34px;font-size:13px;gap:6px;color:var(--gold);border-color:#706045}
+#switch svg{height:16px;width:16px}
+@media(max-width:690px){#switch{margin-top:5px;padding:5px 7px;min-height:30px;font-size:12px}}
+.meta p{color:#c6cecc;font-size:14px}
+#score{display:flex;align-items:center;gap:14px;font-weight:600;white-space:nowrap}
+#score strong{font:32px/1.1 Georgia,serif}
+#score .dash{font-weight:400;color:var(--soft)}
+#score small{font-size:13px}
+.blue{--tint:var(--blue)}
+.red{--tint:var(--red)}
+.solo{--tint:var(--gold)}
+.tinted{color:var(--tint)}
+.workspace{
+  display:grid;grid-template-columns:minmax(222px,1fr) minmax(420px,1.9fr) minmax(276px,1.08fr);
+  grid-template-areas:"roster map side";gap:clamp(16px,2.05vw,32px);align-items:start
+}
+.board{grid-area:map;min-width:0}
+#field{position:relative;background:#0d1517;border:1px solid #465150;border-radius:4px;overflow:hidden}
+canvas{display:block;cursor:crosshair;width:100%;height:clamp(390px,58vh,650px);touch-action:manipulation}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#0d1517e8;font-size:15px;text-align:center;padding:20px;pointer-events:none}
+.chip{position:absolute;top:12px;left:12px;font-size:12px;font-weight:600;color:#efe3c8;padding:5px 9px;background:rgba(14,20,21,.9);border:1px solid #384142;border-radius:3px;pointer-events:none}
+#zoom{position:absolute;right:10px;top:10px;font-size:12px;padding:6px 9px;min-height:33px;gap:6px;background:rgba(14,20,21,.92)}
+#zoom[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.legend{padding:8px 2px;color:var(--soft);font-size:12px;gap:5px 16px;flex-wrap:wrap}
+.legend span,.legend label{display:inline-flex;gap:6px;align-items:center}
+.legend label{margin-left:auto;cursor:pointer;color:#e3d2b7}
+input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;margin:0}
+.key{display:inline-block;width:8px;height:8px;background:currentColor;transform:rotate(45deg)}
+.key.creature{border-radius:50%;background:none;border:1px solid currentColor}
+.key.goal{color:var(--gold)}
+#timeline{width:100%;margin:0;display:block;height:22px;accent-color:var(--gold)}
+.ticks{position:relative;height:7px;margin:0 8px}
+.ticks i{position:absolute;top:0;width:2px;height:6px;background:var(--tint);border-radius:2px}
+.bar{justify-content:space-between;gap:8px;margin-top:7px;flex-wrap:wrap}
+.transport,.clock{display:flex;gap:6px;align-items:center}
+.transport button{min-width:40px;padding:8px}
+#play{background:var(--gold);color:#251c11;border-color:transparent;min-width:54px}
+#play svg{width:19px;height:19px}
+.clock{font-size:14px;white-space:nowrap}
+.clock a{font-weight:650;color:var(--gold);text-underline-offset:4px;text-decoration:underline dotted #997b51}
+.clock a:hover{text-decoration:underline}
+#speed{font-size:14px;padding:6px 8px}
+#roster{grid-area:roster}
+.squadTitle,.eventTitle{justify-content:space-between}
+.squadTitle{border-bottom:1px solid var(--tint);padding:0 0 10px}
+.squadTitle h3{color:var(--tint)}
+.squadTitle small{font-size:12px;text-align:right}
+.squad+.squad{margin-top:23px}
+.row{position:relative;width:100%;min-height:50px;justify-content:start;padding:8px 7px 8px 4px;gap:10px;border:1px solid transparent;border-bottom-color:var(--line);border-radius:0;background:transparent;color:var(--ink);text-align:left}
+.row:hover:not(:disabled){background:#1d272b;color:var(--ink);border-color:var(--line)}
+.row[aria-pressed=true]{background:color-mix(in srgb,var(--tint) 10%,var(--bg));box-shadow:inset 3px 0 var(--tint);padding-left:9px}
+.number{display:inline-grid;place-items:center;flex:none;background:color-mix(in srgb,var(--tint) 14%,var(--bg));width:29px;height:29px;border:1px solid var(--tint);border-radius:50%;color:var(--tint);font-weight:670;font-size:12px}
+.row.out:not([aria-pressed=true]){opacity:.64}
+.row.out .number{border-style:dashed}
+.rowText{flex:1;min-width:0}
+.rowName{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:14px;margin:0 0 6px}
+.rowName b{font-weight:610}
+.rowName em{color:var(--gold);font:11px system-ui,sans-serif;white-space:nowrap}
+.track{height:4px;background:#303a3d;border-radius:2px;overflow:hidden;display:block}
+.track i{display:block;background:var(--tint);height:100%;width:100%;transform-origin:left}
+.out .track i{display:none}
+.stat{color:var(--tint);font-size:13px;font-weight:570;min-width:26px;text-align:right}
+.side{grid-area:side;min-width:0}
+#hero{padding:17px;background:linear-gradient(115deg,color-mix(in srgb,var(--tint) 7%,#131a1c),#151b1c);border:1px solid var(--line);border-top:2px solid var(--tint);border-radius:3px}
+.identity{gap:12px}
+.identity .number{width:42px;height:42px;font-size:17px}
+.identity h3{font-size:25px}
+.identity p{font-size:13px;margin-top:2px}
+#action{font-size:16px;font-weight:600;color:var(--tint);margin:15px 0 2px}
+#target{font-size:13px;min-height:20px;color:#c7cdcb}
+.vitals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.vitals p{display:flex;justify-content:space-between;font-size:13px;align-items:baseline;margin-bottom:5px}
+.vitals strong{font-weight:600}
+.armor i{background:#e0c493}
+.metrics{margin-top:13px;border-top:1px solid #394145;padding-top:9px;gap:9px;justify-content:space-between}
+.metrics div{text-align:center}
+.metrics dt{font-size:12px;color:var(--soft)}
+.metrics dd{font-size:18px;font-weight:600}
+.minor{display:flex;justify-content:space-between;gap:5px;margin-top:9px;color:var(--soft);font-size:12px;flex-wrap:wrap}
+.minor b{font-weight:500;color:var(--ink)}
+#companion{margin-top:10px;border-top:1px solid var(--line);padding-top:9px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font-size:13px}
+#companion .key{color:var(--tint);border-width:2px;width:10px;height:10px;flex:none}
+#unitLife{color:var(--soft);font-size:12px}
+#followUnit{margin-left:auto;font-size:12px;min-height:32px;padding:5px 9px}
+#followUnit[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.eventTitle{margin:20px 0 8px;gap:6px}
+.eventTitle h3{font-size:21px}
+#filter{font-size:13px;min-height:33px;padding:5px 7px;max-width:55%}
+#events{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#495658 transparent;height:clamp(205px,30vh,348px);border-block:1px solid var(--line);overscroll-behavior:contain}
+#events button{display:grid;width:100%;grid-template-columns:46px 1fr;gap:7px;text-align:left;font-size:13px;border:0;border-radius:0;border-bottom:1px solid #2c3435;min-height:43px;justify-content:start;background:none;padding:7px 5px;line-height:1.35;font-weight:510}
+#events button:hover{color:var(--ink);background:#242b2c}
+#events time{color:var(--soft);font-size:12px}
+#events button[aria-current=true]{background:#272720;box-shadow:inset 2px 0 var(--gold)}
+#events button[aria-current=true] time{color:var(--gold)}
+#events b{font-weight:630;color:var(--tint)}
+#events p{font-size:14px;color:var(--soft);margin:15px 0}
+footer{justify-content:space-between;align-items:start;padding-top:15px;margin-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+footer p{max-width:720px}
+.guide{gap:8px;flex-wrap:wrap}
+kbd{font-family:inherit;background:#202728;border-radius:3px;padding:2px 6px;border:1px solid var(--line);font-size:12px;color:#d6dddb}
+@media(min-width:1120px) and (max-height:840px){
+  header{min-height:73px;padding:10px 0}.summary{min-height:65px;padding:9px 0}h1{font-size:27px}
+  .row{min-height:42px;padding-block:6px}.squad+.squad{margin-top:13px}.squadTitle{padding-bottom:7px}
+  canvas{height:clamp(358px,55vh,465px)}
+  #hero{padding:12px 15px}#action{margin-top:9px}.vitals{margin-top:9px}
+  .eventTitle{margin-top:12px}#events{height:clamp(163px,calc(55vh - 213px),252px)}
+}
+@media(max-width:1119px){
+  main{max-width:970px}
+  .workspace{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"map side" "roster roster"}
+  #roster{display:grid;grid-template-columns:1fr 1fr;gap:24px}.squad+.squad{margin-top:0}
+  .single{grid-column:1/-1}.single .group{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .toolbar{flex:1}#match{width:100%;max-width:290px}#copy{font-size:13px;padding-inline:9px}
+  .emblem{width:37px}.title{gap:9px}canvas{height:clamp(377px,54vw,535px)}
+  #events{height:clamp(158px,calc(54vw - 248px),265px)}
+  #hero{padding:14px}
+}
+@media(max-width:840px){
+  header{flex-wrap:wrap;gap:7px;padding-block:11px}.title{flex:1}.toolbar{display:contents}
+  .choose{order:3;width:100%}#match{flex:1;max-width:none}
+  .summary{min-height:73px}.meta{gap:3px 12px}.meta p{font-size:13px}
+  .workspace{grid-template-columns:minmax(0,1fr) 263px}
+  .bar{gap:6px}.transport{gap:4px}.transport button{padding:6px;min-width:34px}
+  #play{min-width:42px}.clock{font-size:13px;gap:4px}
+  .legend{gap:5px 9px}.eventTitle h3{font-size:18px}#filter{padding:5px 2px}
+  #hero{padding:11px}.minor{font-size:11px}.metrics dt{font-size:11px}
+  footer{flex-direction:column}.guide{display:none}
+}
+@media(max-width:709px){
+  main{max-width:560px}.workspace{grid-template-columns:100%;grid-template-areas:"map" "side" "roster"}
+  .emblem{width:32px;height:42px}.title .eyebrow{font-size:10px;letter-spacing:.14em}
+  .summary{align-items:center;padding:10px 0;gap:6px}
+  .meta{display:block}.meta p{font-size:12px;margin-top:3px}
+  #score{gap:7px;justify-content:flex-end;font-size:14px}#score small{display:none}#score strong{font-size:25px}
+  #score .solo{white-space:normal;text-align:right;font-size:14px;max-width:118px}
+  #copy span{display:none}#copy svg{width:19px}
+  canvas{height:min(92vw,490px)}
+  #events{height:221px}.eventTitle h3{font-size:21px}#filter{padding-inline:7px}
+  #hero{padding:14px}.metrics dt,.minor{font-size:12px}
+  #roster{display:grid;grid-template-columns:1fr;gap:18px}.single .group{display:block}
+  .row{min-height:44px}footer{margin-top:16px}
+}
+@media(max-width:405px){
+  main{padding-inline:11px}.title{gap:6px}h1{font-size:21px}.title .eyebrow{font-size:9px}
+  .legend{font-size:11px;gap:5px 7px}.legend span,.legend label{gap:4px}
+  .bar{gap:4px}.transport button{padding-inline:4px;min-width:32px}
+  .clock{font-size:12px}#speed{font-size:13px;padding:5px 3px}#play{min-width:39px}
+  #copy{padding-inline:8px}.chip{font-size:11px;top:8px;left:8px}
+  #zoom{right:7px;top:7px;padding-inline:7px}.choose button{padding-inline:6px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="copyIcon" viewBox="0 0 24 24"><rect width="13" height="14" x="8" y="8" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+ <symbol id="playIcon" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="4"/></symbol>
+ <symbol id="rewind" viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7z" fill="currentColor"/></symbol>
+ <symbol id="ahead" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7z" fill="currentColor"/></symbol>
+ <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1"/></symbol>
+</svg>
+<main>
+<header>
+ <div class="title">
+  <svg class="emblem" viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2C18 6 9 7 3 8v17q1 16 21 27 20-11 21-27V8C37 7 30 6 24 2Z"/><circle cx="24" cy="25" r="13"/><path d="M24 7v5m0 26v6M7 25h4m26 0h4M30 15l-3 13-10 8 4-14z"/><path d="m30 15-9 7 6 6z" fill="currentColor" color="#eac58c"/></svg>
+  <div><span class="eyebrow">Rakion　·　CPU vs CPU</span><h1>Recorrido de combate</h1></div>
+ </div>
+ <div class="toolbar">
+  <div class="choose" id="choose">
+   <button id="back" aria-label="Partida anterior" title="Partida anterior"><svg><use href="#prev"/></svg></button>
+   <select id="match" aria-label="Partida"></select>
+   <button id="forward" aria-label="Partida siguiente" title="Partida siguiente"><svg><use href="#next"/></svg></button>
+  </div>
+  <button id="copy" aria-label="Copiar formación" title="Copiar la formación para pegar en Arena libre"><svg><use href="#copyIcon"/></svg><span>Copiar formación</span></button>
+ </div>
+</header>
+<div class="copyArea" id="copied" hidden role="status"><span id="copyInfo"></span><input readonly id="code" aria-label="Código de la formación"></div>
+<section id="ordersPanel" hidden aria-label="Comparar órdenes para el equipo azul">
+ <select id="variant" aria-label="Formación para la comparación"></select>
+ <div id="strategies" role="group" aria-label="Ver otra orden en el mismo instante"></div>
+ <div id="directive" role="status"><b id="callKey"></b><span id="callLabel"></span></div>
+</section>
+<noscript>Activa JavaScript en tu navegador para consultar los datos de la partida.</noscript>
+<div class="summary">
+ <div class="meta"><h2 id="arena"></h2><p id="mode"></p>
+   <button id="switch" hidden disabled aria-keyshortcuts="B">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-4-4M20 17H4l4 4"/></svg>
+    <span></span>
+   </button></div>
+ <div id="score"></div>
+</div>
+<div class="workspace">
+ <section class="board" aria-label="Mapa y controles de reproducción">
+  <div id="field">
+   <canvas width="600" height="540" id="map" aria-label="Posiciones en el mapa. Elige un luchador en la lista para seguirlo."></canvas>
+   <span class="chip" id="phase"></span>
+   <button id="zoom" aria-pressed="false"><svg><use href="#aim"/></svg><span>Seguir</span></button>
+   <div id="loading" role="status">Preparando el mapa…</div>
+  </div>
+  <div class="legend"><span><i class="key creature"></i>Criatura</span><span id="golem"><i class="key goal"></i>Gólem</span><label><input id="trail" type="checkbox" checked>Ruta completa</label></div>
+  <input type="range" id="timeline" min="0" value="0" step="1" aria-label="Momento del combate">
+  <div class="ticks" aria-hidden="true" id="ticks"></div>
+  <div class="bar">
+   <div class="transport">
+    <button id="before" title="Muestra anterior" aria-label="Muestra anterior"><svg><use href="#rewind"/></svg></button>
+    <button id="play" title="Reproducir" aria-label="Reproducir"><svg><use id="playShape" href="#playIcon"/></svg></button>
+    <button id="after" title="Muestra siguiente" aria-label="Muestra siguiente"><svg><use href="#ahead"/></svg></button>
+   </div>
+   <div class="clock"><a href="#" id="elapsed" title="Enlace a este momento y puesto">0:00,00</a><span class="muted">/</span><span id="length"></span></div>
+   <select id="speed" aria-label="Velocidad">
+    <option value=".25">0,25×</option><option value=".5">0,5×</option>
+    <option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+   </select>
+  </div>
+ </section>
+ <section id="roster" aria-label="Elegir personaje"></section>
+ <div class="side">
+  <section id="hero" class="blue" aria-label="Luchador seleccionado">
+   <div class="identity"><span id="badge" class="number"></span>
+    <div><h3 id="person"></h3><p class="muted" id="role"></p></div>
+   </div>
+   <p id="action"></p><p id="target"></p>
+   <div class="vitals">
+    <div><p>Vida <strong id="hp"></strong></p><span class="track"><i id="lifeBar"></i></span></div>
+    <div><p>Armadura <strong id="armor"></strong></p><span class="track armor"><i id="armorBar"></i></span></div>
+   </div>
+   <dl class="metrics">
+    <div><dt>Bajas</dt><dd id="kills"></dd></div><div><dt>Muertes</dt><dd id="deaths"></dd></div>
+    <div id="helpers"><dt>Asist.</dt><dd id="assists"></dd></div><div><dt>Daño</dt><dd id="damage"></dd></div>
+   </dl>
+   <div class="minor"><span>Invoc. <b id="casts"></b></span><span>Bendic. <b id="heals"></b></span><span>Altura <b id="height"></b></span></div>
+   <div class="minor"><span>Criaturas abatidas <b id="slain"></b></span><span id="siege">Daño al objetivo <b id="objective"></b></span></div>
+   <div id="companion" hidden>
+    <i class="key creature"></i><span id="unitName"></span><span id="unitLife"></span>
+    <button id="followUnit" aria-pressed="false" disabled>Seguir</button>
+   </div>
+  </section>
+  <section aria-label="Momentos de la partida">
+   <div class="eventTitle"><h3>Momentos</h3><select id="filter" aria-label="Tipo de acción"></select></div>
+   <div id="events"></div>
+  </section>
+ </div>
+</div>
+<footer>
+ <p>En Momentos, filtra por puesto o por daño. Pulsa el círculo de una criatura para seguirla. Sus golpes cuentan para quien la invocó. El plano combina los pisos de la arena. La ruta se corta al reaparecer o usar un portal. Pulsa el tiempo para enlazar este momento.</p>
+ <div class="guide"><span id="swapKey" hidden><kbd>B</kbd> <span id="swapName">Salida</span></span> <kbd>Espacio</kbd> Pausa <kbd>←</kbd><kbd>→</kbd> 1 s <kbd>1–0</kbd> Elegir</div>
+</footer>
+</main>
+<script type="application/json" id="archive">@@DATOS@@</script>
+<script>
+"use strict"
+const $ = id => document.getElementById(id)
+const book = JSON.parse($("archive").textContent)
+$("archive").remove()
+const pad = n => String(n).padStart(2,"0")
+const time = ms => {
+  const c = Math.round(ms/10)
+  return Math.floor(c/6000)+":"+pad(Math.floor(c/100)%60)+","+pad(c%100)
+}
+const field = $("map"), brush = field.getContext("2d")
+const palette = {blue:"#83d0ff",red:"#ff9b84",solo:"#f0d396"}
+const commands=new Map([
+  ["/juntos",["F1","Juntos"]],["/defensa",["F2","Defensa"]],
+  ["/ataque",["F3","Ataque"]],["/libre",["F4","Libre"]],["alternar",["↻","Alternar"]]
+])
+const comparing=book.Games.every(g=>commands.has(g.Plan) && g.Orders?.length)
+const numbered = book.Games.every(g=>g.ID && g.Title)
+// A custom batch can contain many matches on the same map. Identify
+// both teams in the picker without giving away the result.
+function formation(rows,side){
+  const count=new Map()
+  for(const row of rows)if(row[9]===side)count.set(row[10],(count.get(row[10])||0)+1)
+  if(count.size===5)return "5 clases"
+  return [...count].sort((a,b)=>b[1]-a[1]).map(([name,n])=>{
+    const label=name.toLowerCase()
+    if(n===1)return label
+    return n+" "+(label==="espadachín"?"espadachines":label+"s")
+  }).join(" + ")
+}
+const games = book.Games.map((g,i)=>{
+  const rows = g.CSV.trimEnd().split("\n").slice(1).map(s=>s.split(";"))
+  const r=rows[0], num=Number(r[23]), code=r[24], rounds=parseInt(code.split("-")[3],10)
+  const suffix=rounds>1?" · Ronda "+num+"/"+rounds:""
+  let title=g.Title || r[1]+" · "+r[2]
+  if(comparing){
+    const mode=r[2].replace("Guerra de ","").replace("Batalla por equipos","equipos")
+    const rivals=r[2]==="Guerra de gólems"?"J1 "+r[10]:formation(rows,"Rojo")
+    title=r[1]+" · "+mode+" · "+rivals+" · "+commands.get(g.Plan)[1]
+  }else if(!g.Title && book.Games.length>1 && rounds===1 && r[3]!=="Individual"){
+    title=r[1]+" · "+formation(rows,"Azul")+" vs "+formation(rows,"Rojo")
+    if(r[2]!=="Batalla por equipos")title+=" · "+r[2]
+    if(r[3]==="Invertida")title+=" · Invertida"
+  }
+  const key=g.ID || String(i+1)
+  $("match").add(new Option((numbered?"":(i+1)+"　")+title+suffix,key))
+  const people=rows.map(p=>({name:p[10]+" "+pad(p[8]),label:p[10],level:p[11],team:p[9],side:p[9]==="Azul"?"blue":p[9]==="Rojo"?"red":"solo"}))
+  return {key,code,people,map:r[1],mode:r[2],start:r[3],num,rounds,reason:r[6],winner:r[7],solo:r[3]==="Individual",go:r[2]==="Guerra de gólems",strategy:g.Plan,orders:g.Orders}
+})
+const put=(id,value)=>{const el=$(id);if(el.textContent!==String(value))el.textContent=value}
+const element=(tag,cls="",text="")=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n}
+const visible=(id,on)=>$(id).hidden=!on
+const pairs=new Map()
+function pair(a,b){
+  pairs.set(a.key,b.key)
+  pairs.set(b.key,a.key)
+}
+// Custom batches may put the two starts in any order, with unrelated
+// games in between. The start flag is the only difference we allow.
+const pending=new Map()
+for(const [i,b] of games.entries()){
+  if(b.go || b.solo)continue
+  if(!book.Games[i].ID && b.rounds===1){
+    const key=b.code.replace("-1r-","-1-")
+    const waiting=pending.get(key) || []
+    if(waiting.length && waiting.at(-1).start!==b.start)pair(waiting.pop(),b)
+    else waiting.push(b)
+    pending.set(key,waiting)
+    continue
+  }
+  // In the archive a return follows its original. Within a series only
+  // pair consecutive odd/even rounds from the same lineup.
+  const a=games[i-1]
+  if(!a || a.start===b.start)continue
+  const rematch=b.key.startsWith("vuelta-") && a.key===b.key.replace("vuelta-","equipos-")
+  const nextRound=a.code===b.code && a.num%2===1 && b.num===a.num+1
+  if(rematch || nextRound)pair(a,b)
+}
+let pairedTime=null
+let serial=0, current=-1, game, trace, plan, bounds, fit, selected=0, zoom=false
+let frames=[], now=0, moment=0, playing=false, lastStamp=0, raf=0, buttons=[], spots=[]
+let followingUnit=false, unitSpots=[]
+let events=[], activeEvents=[], mark=-1, labels=[], prepared=false
+const level=(i)=>game.people[i].side
+const color=i=>palette[level(i)]
+const nameOf=i=>game.people[i].name
+// One active creature per CPU seat. A replacement can have the same
+// name and owner as the creature alive in the preceding sample.
+const companionOf=(f,i)=>f.Units?.find(u=>u.Owner===i+1)
+const unitName=u=>labels[u.Name]+(u.Owner>0?" de "+pad(u.Owner):"")
+function phase(i) {
+  const team=game.people[i].team
+  const host=comparing && i===0?"J1 · ":""
+  return game.solo?"Individual":host+(trace.Leaders.includes(i+1)?"Líder ":"Equipo ")+team.toLowerCase()
+}
+if(comparing){
+  document.querySelector(".title .eyebrow").textContent="Rakion　·　J1 y nueve bots"
+  document.querySelector("h1").textContent="Órdenes de equipo"
+  document.querySelector("footer p").textContent="J1 ocupa el puesto 01. Sus controles son simulados. Cambia de orden para comparar el mismo instante. Alternar recorre F1, F2, F3 y F4 cada tres segundos. En gólems, las otras posiciones de J1 se probaron con F2."
+  $("copy").title="Copiar las clases para CPU vs CPU sin las órdenes de J1"
+  $("variant").onchange=e=>compareOrder(e.target.value)
+  for(const [key,[shortcut,title]] of commands){
+    const btn=element("button")
+    btn.dataset.order=key
+    btn.append(element("b","",shortcut),title)
+    btn.onclick=()=>compareOrder(btn.value)
+    $("strategies").append(btn)
+  }
+}
+function compareOrder(key){
+  if(!prepared || !key || key===game.key)return
+  halt()
+  location.hash=momentLink(key,pairedTime??now)
+}
+function nextStrategy(){
+  const choices=Array.from($("strategies").children).filter(b=>!b.disabled)
+  if(choices.length>1)choices[(choices.findIndex(b=>b.value===game.key)+1)%choices.length].click()
+}
+function orderControls(){
+  const group=games.filter(g=>g.map===game.map && g.mode===game.mode)
+  const variants=new Map()
+  // A rotated golem defense may only have F2. Keep the current
+  // order whenever the new lineup also has a recording for it.
+  for(const g of group){
+    if(g.strategy===game.strategy || !variants.has(g.code))variants.set(g.code,g)
+  }
+  const selector=$("variant")
+  selector.replaceChildren()
+  for(const g of variants.values()){
+    const archers=g.people.every((p,i)=>i%2===0 || p.label==="Arquera")
+    let label=archers?"Rival · Cinco arqueras":"Rival · Mismas clases"
+    if(g.go)label="J1 · "+g.people[0].label+(g.code===group[0].code?"":" · Solo F2")
+    selector.add(new Option(label,g.key,false,g.code===game.code))
+  }
+  selector.disabled=variants.size===1
+  const plans=group.filter(g=>g.code===game.code)
+  put("swapName","Orden")
+  visible("swapKey",plans.length>1)
+  for(const btn of $("strategies").children){
+    const other=plans.find(g=>g.strategy===btn.dataset.order)
+    btn.value=other?.key || ""
+    btn.disabled=!other
+    btn.title=other?"Ver "+commands.get(other.strategy)[1]+" en este instante · B para alternar":"Sin prueba para esta formación"
+    btn.setAttribute("aria-pressed",other===game)
+  }
+  visible("ordersPanel",true)
+}
+const orderLabel=order=>order.Label.replace("Tu héroe","J1").replace(/\s+/g," ")
+async function unpack(raw){
+  const bin=Uint8Array.from(atob(raw),v=>v.charCodeAt(0))
+  const stream=new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))
+  return new Response(stream).json()
+}
+async function openGame(id,params){
+  const n=Math.max(0,games.findIndex(g=>g.key===id))
+  if(current===n && prepared){if(params)openMoment(params);return}
+  const token=++serial
+  halt()
+  prepared=false
+  current=n
+  const old=game
+  game=games[n]
+  const paired=pairs.has(game.key)
+  $("switch").disabled=true
+  visible("switch",paired)
+  visible("swapKey",paired)
+  if(paired){
+    const other=game.start==="Normal"?"invertida":"normal"
+    const round=game.num%2?game.num+1:game.num-1
+    $("switch").querySelector("span").textContent=game.rounds>1?"Ver ronda "+round:"Ver salida "+other
+    $("switch").title="B · Ver la salida "+other+" con el mismo puesto y tiempo"
+  }
+  const map=book.Maps[game.map]
+  visible("choose",games.length>1)
+  visible("copied",false)
+  $("match").value=game.key
+  $("match").title=$("match").selectedOptions[0].text
+  $("back").disabled=n===0
+  $("forward").disabled=n===games.length-1
+  visible("loading",true)
+  put("loading","Preparando el mapa…")
+  put("arena",game.map)
+  document.title=game.map+" · "+game.mode+" · Recorrido"
+  const size=game.people.length
+  put("mode",game.mode+"　·　"+(game.solo?size+" puestos":size/2+" vs "+size/2))
+  visible("helpers",!game.solo)
+  visible("golem",game.go)
+  visible("siege",game.go)
+  const img=new Image()
+  img.src="data:image/png;base64,"+map.Plan
+  try{
+    const [data]=await Promise.all([unpack(book.Games[n].Data),img.decode()])
+    if(token!==serial)return
+    trace=data
+    frames=data.Frames
+    labels=data.Labels
+    bounds=map.Bounds
+    plan=img
+    selected=old && old.code===game.code ? Math.min(selected,size-1) : 0
+    zoom=false
+    followingUnit=false
+    visible("companion",frames.at(-1).Actors.some(a=>a.Casts>0))
+    fit=fitMap()
+    pairedTime=null
+    now=moment=0
+    $("timeline").max=frames.at(-1).T
+    put("length",time(frames.at(-1).T))
+    createRoster()
+    if(comparing)orderControls()
+    buildEvents()
+    prepared=true
+    $("switch").disabled=!paired
+    visible("loading",false)
+    if(params)openMoment(params)
+    else render()
+  }catch(e){
+    if(token===serial)put("loading","No se pudo abrir el recorrido. Usa una versión reciente de Brave, Chrome o Firefox.")
+    console.error(e)
+  }
+}
+
+function createRoster(){
+  const root=$("roster")
+  root.replaceChildren()
+  buttons=[]
+  for(const team of (game.solo?["solo"]:["blue","red"])){
+    const box=element("section","squad "+team+(game.solo?" single":""))
+    const title=element("div","squadTitle")
+    title.append(element("h3","",game.solo?"Luchadores":team==="red"?"Equipo rojo":"Equipo azul"),element("small","","Vida"))
+    const group=element("div","group")
+    game.people.forEach((person,i)=>{
+      if(person.side!==team)return
+      const row=element("button","row")
+      row.title="Seleccionar "+person.name
+      const txt=element("span","rowText")
+      const label=element("span","rowName")
+      const state=element("em")
+      label.append(element("b","",person.label),state)
+      const track=element("span","track"), fill=element("i")
+      track.append(fill)
+      txt.append(label,track)
+      const hp=element("span","stat")
+      row.append(element("span","number",pad(i+1)),txt,hp)
+      group.append(row)
+      row.onclick=()=>pick(i)
+      buttons[i]={row,fill,hp,state}
+    })
+    box.append(title,group)
+    root.append(box)
+  }
+}
+const seatFilters={Puesto:"Puesto",Causado:"Daño de",Recibido:"Daño a",Criatura:"Criatura de"}
+function buildEvents(){
+  events=[]
+  const ticks=$("ticks")
+  ticks.replaceChildren()
+  function add(k,who,kind,what,hit=null){
+    const item={k,t:frames[k].T,who,kind,what,hit}
+    events.push(item)
+    if(kind==="Bajas"){
+      const tick=element("i",level(who))
+      tick.style.left=100*item.t/frames.at(-1).T+"%"
+      ticks.append(tick)
+    }
+  }
+  let nextOrder=0
+  const announced=new Set()
+  for(let k=0;k<frames.length;k++){
+    const f=frames[k], last=frames[k-1]
+    while(comparing && nextOrder<game.orders.length && game.orders[nextOrder].T<=f.T){
+      const order=game.orders[nextOrder++]
+      add(k,-1,"Órdenes",commands.get(order.Key)[0]+" · "+orderLabel(order))
+    }
+    if(!k)continue
+    announced.clear()
+    for(const h of f.Impacts||[]){
+      // A summon can be hit or even killed on the tick it appears.
+      // If another was alive, record its defeat before the replacement.
+      const owner=h.To-1
+      if(h.Unit && owner>=0 && !announced.has(owner) && !companionOf(last,owner) &&
+         f.Actors[owner].Casts>last.Actors[owner].Casts){
+        add(k,owner,"Invocaciones","Invoca a "+h.Unit)
+        announced.add(owner)
+      }
+      const name=h.Unit?h.Unit+(h.To?" de "+pad(h.To):""):nameOf(h.To-1)
+      const by=h.By?h.By+" · ":""
+      const kind=h.Down? (h.Unit?"Criaturas":h.From?"Bajas":"Caídas"):"Daño"
+      const text=h.Down?"Elimina a "+name+" ("+h.Amount+")":h.Amount+" a "+name
+      add(k,h.From-1,kind,by+text,h)
+    }
+    f.Actors.forEach((a,i)=>{
+      const b=last.Actors[i]
+      if(a.Casts>b.Casts && !announced.has(i)){
+        const unit=companionOf(f,i)
+        const name=unit?labels[unit.Name]:f.Impacts?.findLast(h=>h.To===i+1 && h.Unit && h.Down)?.Unit
+        add(k,i,"Invocaciones",name?"Invoca a "+name:"Invocación")
+      }
+      if(a.Assists>b.Assists)add(k,i,"Asistencias","+"+(a.Assists-b.Assists)+" de asistencia")
+      if(!b.Chaos && a.Chaos)add(k,i,"Caos","Activa Caos")
+      if(a.Heals>b.Heals)add(k,i,"Bendiciones","Bendición")
+      if(b.HP<=0 && a.HP>0)add(k,i,"Regresos","Reaparece")
+    })
+    if(f.Carrier!==last.Carrier){
+      if(f.Carrier)add(k,f.Carrier-1,"Objetivos","Espada dorada")
+      else add(k,last.Carrier-1,"Objetivos","Pierde la espada")
+    }
+  }
+  add(frames.length-1,-1,"Resultado",game.reason+" · "+(game.winner==="Empate"?"Empate":"Gana "+game.winner))
+  const kinds=["Órdenes","Bajas","Caídas","Invocaciones","Criaturas","Asistencias","Caos","Bendiciones","Regresos","Objetivos"]
+  const filters=["Resumen",...Object.keys(seatFilters).filter(k=>k!=="Criatura"||!$("companion").hidden)]
+  filters.push("Impactos",...kinds.filter(key=>events.some(e=>e.kind===key)))
+  const previous=$("filter").value
+  $("filter").replaceChildren(...filters.map(k=>new Option(k,k)))
+  if(comparing && filters.includes(previous))$("filter").value=previous
+  filterEvents()
+}
+function scoped(){
+  return Object.hasOwn(seatFilters,$("filter").value)
+}
+function filterEvents(){
+  const kind=$("filter").value
+  activeEvents=events.filter(e=>{
+    switch(kind){
+      case "Resumen":return e.kind!=="Daño" && e.kind!=="Asistencias" && e.kind!=="Órdenes"
+      case "Puesto":return e.who===selected || e.hit?.To===selected+1
+      case "Causado":return e.hit?.From===selected+1
+      case "Recibido":return e.hit?.To===selected+1 && !e.hit.Unit
+      case "Criatura":
+        return (e.kind==="Invocaciones" && e.who===selected) ||
+          (e.hit?.From===selected+1 && e.hit.By) || (e.hit?.To===selected+1 && e.hit.Unit)
+      case "Impactos":return e.hit
+      default:return e.kind===kind
+    }
+  })
+  const list=$("events")
+  list.replaceChildren()
+  if(!activeEvents.length)list.append(element("p","","Sin acciones de este tipo para el puesto "+pad(selected+1)+"."))
+  for(const e of activeEvents){
+    const button=element("button")
+    const content=element("span",e.kind==="Órdenes"?"command":e.who<0?"solo":level(e.who))
+    if(e.who>=0)content.append(element("b","",nameOf(e.who))," · ")
+    content.append(e.what)
+    const stamp=element("time","",time(e.t).split(",")[0])
+    button.append(stamp,content)
+    button.title=time(e.t)+" · "+content.textContent
+    button.onclick=()=>{
+      halt()
+      if(!scoped()){
+        followingUnit=false
+        if(e.who>=0)selected=e.who
+        else if(e.hit?.To)selected=e.hit.To-1
+      }
+      if(kind==="Criatura"){
+        // A fatal hit and a new summon can be in the same sample.
+        const defeated=e.hit?.Down && e.hit.To===selected+1 && e.hit.Unit
+        followingUnit=!defeated && !!companionOf(frames[e.k],selected)
+        if(followingUnit)zoom=true
+      }
+      seek(e.t)
+      highlight(e)
+    }
+    list.append(button)
+    e.button=button
+  }
+  mark=-1
+  list.scrollTop=0
+  highlight()
+}
+function highlight(entry){
+  const i=entry?activeEvents.indexOf(entry):activeEvents.findLastIndex(e=>e.k<=moment)
+  if(i===mark)return
+  if(mark>=0)activeEvents[mark].button.removeAttribute("aria-current")
+  mark=i
+  const list=$("events")
+  if(i<0){list.scrollTop=0;return}
+  const el=activeEvents[i].button
+  el.setAttribute("aria-current","true")
+  if(!entry&&!list.matches(":hover")&&!list.contains(document.activeElement)){
+    const y=el.getBoundingClientRect().top-list.getBoundingClientRect().top
+    if(y<0 || y+el.clientHeight>list.clientHeight)list.scrollTop+=y-(list.clientHeight-el.clientHeight)/2
+  }
+}
+function pick(i,unit=false){
+  if(!prepared || !game.people[i])return
+  selected=i
+  followingUnit=unit
+  if(unit)zoom=true
+  if(scoped())filterEvents()
+  render()
+}
+function showCompanion(f){
+  const u=companionOf(f,selected)
+  if(!u)followingUnit=false
+  if($("companion").hidden)return
+  put("unitName",u?labels[u.Name]:"Sin criatura activa")
+  put("unitLife",u?u.HP+" de vida":"")
+  const follow=$("followUnit")
+  follow.disabled=!u
+  follow.setAttribute("aria-pressed",followingUnit)
+  put("followUnit",followingUnit?"Volver":"Seguir")
+  const action=followingUnit?"Volver a "+nameOf(selected):u?"Seguir a "+unitName(u):"Seguir criatura"
+  follow.title=action
+  follow.setAttribute("aria-label",action)
+}
+function showStats(f){
+  f.Actors.forEach((a,i)=>{
+    const {row,fill,hp,state}=buttons[i]
+    row.setAttribute("aria-pressed",i===selected)
+    row.classList.toggle("out",a.HP<=0)
+    hp.textContent=Math.max(0,a.HP)
+    state.textContent=a.HP<=0?"Fuera":f.Carrier===i+1?"Espada":a.Chaos?"Caos":trace.Leaders.includes(i+1)?"Líder":""
+    fill.style.transform="scaleX("+Math.min(1,Math.max(0,a.HP)/Math.max(1,frames[0].Actors[i].HP))+")"
+  })
+  const i=selected, p=f.Actors[i], base=frames[0].Actors[i]
+  $("hero").className=level(i)
+  put("badge",pad(i+1))
+  put("person",game.people[i].label)
+  put("role",phase(i)+"　·　"+game.people[i].level)
+  put("action",labels[p.Action])
+  put("target",labels[p.Target] || (p.HP>0?"Sin objetivo":""))
+  showCompanion(f)
+  for(const key of ["HP","Armor","Kills","Deaths","Assists","Damage","Casts","Heals"]){
+    put(key.toLowerCase(),Math.max(0,p[key]))
+  }
+  put("height",(p.Y/100).toLocaleString("es",{maximumFractionDigits:1})+" m")
+  $("lifeBar").style.transform="scaleX("+Math.max(0,Math.min(p.HP/Math.max(1,base.HP),1))+")"
+  $("armorBar").style.transform="scaleX("+Math.max(0,Math.min(p.Armor/Math.max(1,base.Armor),1))+")"
+  put("objective",p.Objective||0)
+  put("slain",p.CellKills||0)
+  for(const option of $("filter").options){
+    const label=seatFilters[option.value]
+    if(!label)continue
+    const text=label+" "+pad(i+1)
+    if(option.text!==text)option.text=text
+  }
+  const score=$("score")
+  score.replaceChildren()
+  if(game.solo){
+    score.removeAttribute("aria-label")
+    let leader=0
+    for(let i=1;i<f.Actors.length;i++)if(f.Actors[i].Kills>f.Actors[leader].Kills)leader=i
+    const count=f.Actors[leader].Kills
+    const tied=f.Actors.filter(a=>a.Kills===count).length>1
+    score.append(element("span","solo tinted",tied?"Empate":nameOf(leader)),element("strong","",count),element("small","","bajas"))
+  }else{
+    const kills=f.Score
+    const category=game.mode==="Batalla por equipos"?"Marcador":"Bajas"
+    score.append(element("small","",category),element("strong","blue tinted",kills[0]),element("span","dash","–"),element("strong","red tinted",kills[1]))
+    score.setAttribute("aria-label",category+" · Azul "+kills[0]+", rojo "+kills[1])
+  }
+  let status=game.solo?"Individual":"Salida "+game.start.toLowerCase()
+  if(game.rounds>1)status="Ronda "+game.num+" / "+game.rounds
+  if(comparing)status="J1 · "+nameOf(0)
+  if(moment===frames.length-1)status=game.winner==="Empate"?"Empate":"Gana "+game.winner
+  put("phase",status)
+}
+function fitMap(){
+  let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity
+  for(const f of frames){
+    for(const a of f.Actors.concat(f.Units||[])){
+      left=Math.min(left,a.X);right=Math.max(right,a.X)
+      top=Math.min(top,a.Z);bottom=Math.max(bottom,a.Z)
+    }
+  }
+  return {x:(left+right)/2,z:(top+bottom)/2,width:Math.max(2600,right-left+900),height:Math.max(2600,bottom-top+900)}
+}
+
+function drawMap(){
+  if(!prepared)return
+  const w=field.clientWidth,h=field.clientHeight
+  if(!w || !h)return
+  const dpr=window.devicePixelRatio||1
+  if(field.width!==Math.round(w*dpr)||field.height!==Math.round(h*dpr)){
+    field.width=Math.round(w*dpr)
+    field.height=Math.round(h*dpr)
+  }
+  const c=brush
+  c.setTransform(dpr,0,0,dpr,0,0)
+  const f=frames[moment], p=f.Actors[selected], gold="#f2cc88"
+  const companion=companionOf(f,selected)
+  const center=followingUnit && companion ? companion : p
+  const scale=zoom?Math.min(w-24,h-60)/2200:Math.min((w-40)/fit.width,(h-78)/fit.height)
+  const ox=w/2-(zoom?center.X:fit.x)*scale, oy=h/2+11-(zoom?center.Z:fit.z)*scale
+  const X=x=>ox+x*scale, Y=z=>oy+z*scale
+  const ring=(x,y,r,fill,border,line=1)=>{
+    c.beginPath()
+    c.arc(x,y,r,0,2*Math.PI)
+    if(fill){c.fillStyle=fill;c.fill()}
+    if(border){c.strokeStyle=border;c.lineWidth=line;c.stroke()}
+  }
+  const line=(x,y,u,v,color,width)=>{
+    c.beginPath()
+    c.moveTo(x,y);c.lineTo(u,v)
+    c.strokeStyle=color
+    c.lineWidth=width
+    c.stroke()
+  }
+  c.fillStyle="#0e1618"
+  c.fillRect(0,0,w,h)
+  c.imageSmoothingEnabled=true
+  c.drawImage(plan,X(bounds[0]),Y(bounds[1]),bounds[2]*scale,bounds[3]*scale)
+  const distance=[1,2,5,10,20,50,100].find(d=>scale*d*100>=38)||100
+  const size=distance*100*scale
+  for(let x=ox%size;x<w;x+=size)line(x,0,x,h,"#daedd512",1)
+  for(let y=oy%size;y<h;y+=size)line(0,y,w,y,"#daedd512",1)
+  c.fillStyle="#0b1114ce"
+  c.fillRect(8,h-29,size+53,22)
+  line(17,h-17,17+size,h-17,"#c3d0cb",1.4)
+  for(const x of [17,17+size])line(x,h-21,x,h-14,"#c3d0cb",1.4)
+  c.fillStyle="#dbe2dd";c.textBaseline="middle";c.font="11px system-ui";c.textAlign="left"
+  c.fillText(distance+" m",23+size,h-17)
+  c.lineJoin="round";c.lineCap="round"
+  function path(i,start,end,opacity,width,unit=false){
+    c.beginPath()
+    let a=null
+    for(let j=start;j<=end;j++){
+      const actor=frames[j].Actors[i]
+      const b=unit?(actor.Casts===p.Casts && companionOf(frames[j],i)):actor
+      if(!b||b.HP<=0){a=null;continue}
+      if(!a || (a.X-b.X)**2+(a.Z-b.Z)**2>200**2)c.moveTo(X(b.X),Y(b.Z))
+      else c.lineTo(X(b.X),Y(b.Z))
+      a=b
+    }
+    c.globalAlpha=opacity
+    c.strokeStyle=color(i)
+    c.lineWidth=width
+    c.stroke()
+    c.globalAlpha=1
+  }
+  if($("trail").checked)path(selected,0,frames.length-1,.33,1.6,followingUnit)
+  let start=moment
+  while(start>0 && frames[start].T+4000>f.T)start--
+  for(let i=0;i<f.Actors.length;i++)if(i!==selected)path(i,start,moment,.43,1.8)
+  path(selected,start,moment,followingUnit ? .5 : .97,followingUnit?2:3)
+  if(companion){
+    if(!followingUnit)c.setLineDash([3,4])
+    path(selected,start,moment,.94,followingUnit?3:2,true)
+    c.setLineDash([])
+  }
+  const goal=labels[p.Target]
+  const watched=f.Actors.find((a,i)=>a.HP>0 && goal.endsWith(nameOf(i))) ||
+    f.Units?.find(u=>goal==="→  "+unitName(u))
+  if(watched && p.HP>0 && !followingUnit){
+    c.setLineDash([5,5])
+    line(X(p.X),Y(p.Z),X(watched.X),Y(watched.Z),gold,1.7)
+    c.setLineDash([])
+  }
+  const radius=w<390?11:13
+  spots=[]
+  unitSpots=[]
+  function markAt(a,i,r,unit){
+    const x=X(a.X),y=Y(a.Z)
+    if(x<0||x>w||y<0||y>h)return
+    const list=unit?unitSpots:spots
+    list.push({x,y,px:x,py:y,i,r,unit,alive:a.HP>0})
+  }
+  f.Actors.forEach((a,i)=>markAt(a,i,radius))
+  for(const u of f.Units||[]){
+    if(u.Owner>0){
+      markAt(u,u.Owner-1,u===companion?7:5,u)
+    }else{
+      const x=X(u.X),y=Y(u.Z)
+      c.save()
+      c.translate(x,y);c.rotate(Math.PI/4)
+      c.fillStyle=u.Owner===0?gold:u.Owner===-1?palette.blue:palette.red
+      c.fillRect(-6,-6,12,12)
+      c.strokeStyle="#13191a";c.lineWidth=2;c.strokeRect(-6,-6,12,12)
+      c.restore()
+    }
+  }
+  // Keep the actual position on the map even when a badge needs room.
+  const markers=spots.concat(unitSpots)
+  for(let pass=0;pass<24;pass++){
+    for(let i=0;i<markers.length;i++){
+      const a=markers[i]
+      for(let j=0;j<i;j++){
+        const b=markers[j]
+        const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)
+        const overlap=a.r+b.r+4+(a.i===selected||b.i===selected?3:0)-d
+        if(overlap<=0)continue
+        const angle=d?Math.atan2(dy,dx):i*2.4
+        const u=Math.cos(angle)*overlap/2,v=Math.sin(angle)*overlap/2
+        a.x+=u;a.y+=v
+        b.x-=u;b.y-=v
+      }
+      a.x=Math.min(w-6-a.r,Math.max(6+a.r,a.x))
+      a.y=Math.min(h-6-a.r,Math.max(49+a.r,a.y))
+    }
+  }
+  spots.sort((a,b)=>(a.i===selected)-(b.i===selected)||a.alive-b.alive)
+  for(const {x,y,px,py,i,alive,r} of markers){
+    if(Math.hypot(x-px,y-py)>r){
+      c.globalAlpha=alive ? .9 : .45
+      line(x,y,px,py,"#080e11",2.5)
+      line(x,y,px,py,color(i),1.2)
+      ring(px,py,2.6,color(i),"#0a1113")
+      c.globalAlpha=1
+    }
+  }
+  for(const {x,y,i,r} of unitSpots){
+    if(i===selected)ring(x,y,r+3,"#0f1617",followingUnit?gold:color(i),1.5)
+    ring(x,y,r,"#112023",color(i),2)
+    if(i===selected)ring(x,y,2.5,followingUnit?gold:color(i))
+  }
+  c.textAlign="center";c.font="bold "+(radius-1)+"px system-ui"
+  for(const {x,y,i,alive} of spots){
+    const focus=i===selected&&!followingUnit
+    const tint=color(i)
+    if(focus)ring(x,y,radius+4,"#0f1617",gold,2)
+    if(!alive && !focus)c.globalAlpha=.54
+    ring(x,y,radius,focus?tint:"#111a1e",tint,1.6)
+    c.fillStyle=focus?"#10191e":tint
+    c.fillText(pad(i+1),x,y+.6)
+    if(!alive)line(x-radius*.7,y+radius*.7,x+radius*.7,y-radius*.7,focus?"#362a22":tint,1.8)
+    if(alive && (f.Carrier===i+1||trace.Leaders.includes(i+1))){
+      const top=y-radius-(focus?6:3)
+      c.beginPath()
+      c.moveTo(x-6,top-5);c.lineTo(x,top);c.lineTo(x+6,top-5)
+      c.strokeStyle="#151818";c.lineWidth=5;c.stroke()
+      c.strokeStyle=gold;c.lineWidth=2.5;c.stroke()
+    }
+    c.globalAlpha=1
+  }
+}
+function spotAt(e){
+  const box=field.getBoundingClientRect()
+  const x=e.clientX-box.left, y=e.clientY-box.top
+  let closest=null,range=21
+  for(const a of spots.concat(unitSpots)){
+    const d=Math.hypot(x-a.x,y-a.y)
+    if(d<range && d<a.r+9){range=d;closest=a}
+  }
+  return closest
+}
+field.addEventListener("click",e=>{
+  const dot=spotAt(e)
+  if(dot)pick(dot.i,!!dot.unit)
+})
+field.addEventListener("pointermove",e=>{
+  const dot=prepared&&spotAt(e)
+  field.style.cursor=dot?"pointer":"crosshair"
+  field.title=dot?.unit?unitName(dot.unit)+" · "+dot.unit.HP+" de vida":
+    dot?nameOf(dot.i)+" · "+labels[frames[moment].Actors[dot.i].Action]:""
+})
+new ResizeObserver(drawMap).observe(field)
+function momentLink(id,ms){
+  return "#"+id+"?t="+ms/1000+"&p="+(selected+1)+(zoom?"&z=1":"")+(followingUnit?"&u=1":"")
+}
+function render(){
+  if(!prepared)return
+  const f=frames[moment]
+  if(comparing){
+    const order=game.orders.findLast(o=>o.T<=f.T)
+    put("callKey",commands.get(order.Key)[0])
+    put("callLabel",orderLabel(order))
+  }
+  showStats(f)
+  drawMap()
+  highlight()
+  const value=time(f.T)
+  put("elapsed",value)
+  $("elapsed").href=momentLink(game.key,f.T)
+  $("timeline").value=f.T
+  $("timeline").setAttribute("aria-valuetext",value)
+  $("before").disabled=moment===0
+  $("after").disabled=moment===frames.length-1
+  $("zoom").setAttribute("aria-pressed",zoom)
+  $("zoom").querySelector("span").textContent=zoom?"Ver todo":"Seguir"
+}
+function seek(t){
+  if(!prepared)return
+  pairedTime=null
+  now=Math.max(0,Math.min(t,frames.at(-1).T))
+  let a=0,b=frames.length
+  while(a+1<b){
+    const mid=Math.floor((a+b)/2)
+    if(frames[mid].T<=now)a=mid
+    else b=mid
+  }
+  if(!playing||a!==moment){
+    moment=a
+    render()
+  }
+}
+function step(dir){
+  if(!prepared)return
+  halt()
+  seek((frames[moment+dir]||frames[moment]).T)
+}
+function playState(on){
+  playing=on
+  const text=on?"Pausar":"Reproducir"
+  $("playShape").setAttribute("href",on?"#pauseIcon":"#playIcon")
+  $("play").setAttribute("aria-label",text)
+  $("play").title=text
+}
+function halt(){
+  cancelAnimationFrame(raf)
+  playState(false)
+}
+function advance(stamp){
+  if(!playing)return
+  const elapsed=Math.max(0,stamp-lastStamp)
+  lastStamp=stamp
+  seek(now+elapsed*Number($("speed").value))
+  if(moment===frames.length-1)halt()
+  else raf=requestAnimationFrame(advance)
+}
+function toggle(){
+  if(!prepared)return
+  if(playing){halt();return}
+  if(moment===frames.length-1)seek(0)
+  playState(true)
+  lastStamp=performance.now()
+  raf=requestAnimationFrame(advance)
+}
+$("switch").onclick=()=>{
+  if(!prepared || !pairs.has(game.key))return
+  halt()
+  location.hash=momentLink(pairs.get(game.key),pairedTime??now)
+}
+$("play").onclick=toggle
+$("before").onclick=()=>step(-1)
+$("after").onclick=()=>step(1)
+$("timeline").oninput=e=>{halt();seek(Number(e.target.value))}
+$("filter").onchange=filterEvents
+$("trail").onchange=drawMap
+$("zoom").onclick=()=>{followingUnit=false;zoom=!zoom;render()}
+$("followUnit").onclick=()=>pick(selected,!followingUnit)
+$("back").onclick=()=>{location.hash=games[current-1].key}
+$("forward").onclick=()=>{location.hash=games[current+1].key}
+$("match").onchange=e=>{location.hash=e.target.value}
+$("code").onclick=e=>e.target.select()
+$("copy").onclick=async()=>{
+  const original=game
+  if(!original)return
+  let copied=false
+  try{
+    await navigator.clipboard.writeText(original.code)
+    copied=true
+  }catch{}
+  if(game!==original)return
+  const info=copied?"Formación copiada. Pégala con Ctrl+V en Arena libre.":"Copia el código y pégalo en Arena libre."
+  put("copyInfo",info+(comparing?" CPU vs CPU juega sin las órdenes de J1.":""))
+  $("code").value=original.code
+  visible("copied",true)
+  if(!copied){$("code").focus();$("code").select()}
+}
+document.addEventListener("keydown",e=>{
+  if(!prepared||e.ctrlKey||e.altKey||e.metaKey||e.target.matches("input:not(#timeline),select"))return
+  if(e.target===$("timeline") && ["ArrowUp","ArrowDown"].includes(e.key))step(e.key==="ArrowUp"?1:-1)
+  else if(e.key.toLowerCase()==="b" && comparing){if(!e.repeat)nextStrategy()}
+  else if(e.key.toLowerCase()==="b" && pairs.has(game.key)){if(!e.repeat)$("switch").click()}
+  else if(e.key===" " && !e.target.closest("button"))toggle()
+  else if(e.key==="ArrowLeft" || e.key==="ArrowRight"){
+    const dir=e.key==="ArrowLeft"?-1:1
+    if(e.shiftKey)step(dir)
+    else{halt();seek(frames[moment].T+dir*1000)}
+  }else if(e.key==="Home"||e.key==="End"){
+    halt()
+    seek(e.key==="Home"?0:frames.at(-1).T)
+  }else if(/^\d$/.test(e.key))pick((Number(e.key)+9)%10)
+  else return
+  e.preventDefault()
+})
+document.addEventListener("visibilitychange",()=>{if(document.hidden)halt()})
+function openMoment(params){
+  halt()
+  const seat=Number(params.get("p"))-1
+  if(Number.isInteger(seat) && game.people[seat]){
+    selected=seat
+    if(scoped())filterEvents()
+  }
+  zoom=params.get("z")==="1"
+  followingUnit=zoom && params.get("u")==="1"
+  if(followingUnit && !$("companion").hidden){
+    $("filter").value="Criatura"
+    filterEvents()
+  }
+  const ms=Math.round(Number(params.get("t"))*1000)
+  seek(Number.isFinite(ms)?ms:0)
+  // Preserve the moment on return if this round ended earlier.
+  if(ms>now && Number.isFinite(ms))pairedTime=ms
+}
+$("elapsed").onclick=halt
+function readHash(){
+  const [id,query]=location.hash.slice(1).split("?")
+  openGame(id,new URLSearchParams(query))
+}
+window.addEventListener("hashchange",readHash)
+readHash()
+</script>
+</body>
+</html>

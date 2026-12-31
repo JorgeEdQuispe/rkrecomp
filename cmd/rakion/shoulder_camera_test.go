@@ -4,7 +4,6 @@ import (
 	"math"
 	"os"
 	"path/filepath"
-	"runtime"
 	"testing"
 
 	rl "github.com/gen2brain/raylib-go/raylib"
@@ -15,10 +14,7 @@ func TestV292CageJumpView(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires the Cage platforms")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(960, 540, "Cage platform jump")
-	defer rl.CloseWindow()
+	openTestWindow(t, 960, 540, "Cage platform jump")
 	s := scene{mouseLook: true, pitch: restingPitch}
 	if err := s.load(filepath.Join(dir, "LevelsSV.xfs"), true); err != nil {
 		t.Fatal(err)
@@ -92,10 +88,7 @@ func TestV292StandingShoulderCrop(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires the dressed v292 player meshes")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(960, 540, "Standing portrait")
-	defer rl.CloseWindow()
+	openTestWindow(t, 960, 540, "Standing portrait")
 	s := scene{mouseLook: true, pitch: restingPitch, progressDir: t.TempDir()}
 	if err := s.load(filepath.Join(dir, "LevelsSV.xfs"), true); err != nil {
 		t.Fatal(err)
@@ -161,10 +154,7 @@ func TestV292MageJumpsOntoCageCrate(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires the Cage platforms")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(960, 540, "Jump onto crate")
-	defer rl.CloseWindow()
+	openTestWindow(t, 960, 540, "Jump onto crate")
 	s := scene{mouseLook: true, pitch: restingPitch, smc: standardMage}
 	if err := s.load(filepath.Join(dir, "LevelsSV.xfs"), true); err != nil {
 		t.Fatal(err)
@@ -208,10 +198,7 @@ func towerCameraScene(t *testing.T) *scene {
 	if dir == "" {
 		t.Skip("requires Cozy Tower and the v292 blacksmith")
 	}
-	runtime.LockOSThread()
-	t.Cleanup(runtime.UnlockOSThread)
-	rl.InitWindow(960, 540, "Cozy Tower camera")
-	t.Cleanup(rl.CloseWindow)
+	openTestWindow(t, 960, 540, "Cozy Tower camera")
 	s := &scene{mouseLook: true, smc: classes[4].body(), progressDir: t.TempDir()}
 	if err := s.load(filepath.Join(dir, "LevelsSV.xfs"), true); err != nil {
 		t.Fatal(err)
@@ -300,5 +287,70 @@ func TestV292TowerCameraObstructions(t *testing.T) {
 	}
 	if abs32(s.cameraDistance-s.framing.distance) > .01 || rl.Vector3Length(s.cameraEyeOffset) > .01 || s.cameraActorFade != 0 {
 		t.Fatal("open space did not restore the shoulder view")
+	}
+}
+
+// A right step against the post at the blue entrance to Castle catches
+// the outside knee probe. The wall is in front of the fighter. There is
+// room behind them for the full shoulder view, even as a spectator.
+func TestV292CastleShoulderCorner(t *testing.T) {
+	var s scene
+	initCageScene(t, &s)
+	s.smc = classes[1].body()
+	if err := s.load(s.actor.actorPack, false); err != nil {
+		t.Fatal(err)
+	}
+	castle, err := arenaIndex("Castle")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.startBattleRound(castle, golemBattle, 6, botLineup{}, battleSeries{total: 1}); err != nil {
+		t.Fatal(err)
+	}
+	a := s.level.waves.battle
+	s.mouseLook = true
+	corner := rl.NewVector3(-75.32, 8, 46.32)
+	for _, seat := range []int{0, 2, 4} {
+		if seat != 0 {
+			s.level.duel.playerHP = 0
+			a.watchTeammate(true)
+			if a.issueOrder("/juntos") == "" || a.rallySeat() != seat {
+				t.Fatal("squad did not follow the watched ally", seat)
+			}
+		}
+		subject := a.players[seat].body
+		if s.cameraSubject() != subject {
+			t.Fatal("watching wrong fighter", seat)
+		}
+		origin := s.pos
+		for _, left := range []bool{false, true} {
+			for _, hz := range []int{30, 60, 120} {
+				dt := 1 / float32(hz)
+				subject.pos = corner
+				s.cameraFollowing, s.leftShoulder, s.yaw, s.pitch = false, left, 0, restingPitch
+				p, d := s.shotRay()
+				s.followCamera(dt)
+				eye := s.viewCamera().Position
+				for range hz {
+					s.followCamera(dt)
+					if s.cameraDistance < s.framing.distance-.001 || s.cameraActorFade > 0 || rl.Vector3Distance(eye, s.viewCamera().Position) > .001 {
+						t.Fatalf("seat %d, left %t, %d Hz: camera collapsed or drifted from %v to %v at %.2f m", seat, left, hz, eye, s.viewCamera().Position, s.cameraDistance)
+					}
+				}
+				if q, v := s.shotRay(); q != p || v != d || s.leftShoulder != left {
+					t.Fatal("moved aim or changed shoulder")
+				}
+				subject.pos.X -= 1.2
+				for range hz {
+					s.followCamera(dt)
+				}
+				if rl.Vector3Length(s.cameraEyeOffset) > .01 || s.cameraActorFade != 0 {
+					t.Fatal("camera stayed off center in open space", s.cameraEyeOffset)
+				}
+			}
+		}
+		if seat != 0 && s.pos != origin {
+			t.Fatal("spectating moved the fallen hero")
+		}
 	}
 }

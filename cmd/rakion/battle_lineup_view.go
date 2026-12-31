@@ -7,22 +7,41 @@ import (
 	rl "github.com/gen2brain/raylib-go/raylib"
 )
 
-func (g *gallery) editLineup(s *scene) {
+func controlPress(key int32) bool {
+	return (rl.IsKeyDown(rl.KeyLeftControl) || rl.IsKeyDown(rl.KeyRightControl)) && rl.IsKeyPressed(key)
+}
+
+func (g *gallery) pasteCPUCode() {
+	g.notice, g.mode.codeCopiedUntil = "", 0
+	if err := g.mode.pasteCPU(rl.GetClipboardText()); err != nil {
+		g.notice = err.Error()
+	}
+}
+
+func (g *gallery) editLineup(s *scene) (watch bool) {
 	hero := s.classIndex()
 	o := &g.mode
+	if o.editor.cpu && controlPress(rl.KeyV) {
+		g.pasteCPUCode()
+	}
 	e := o.editor
 	n, game := o.seats, battleChoices[e.mode]
+	start, title, confirm := 1, "Alineación", "Aplicar"
+	if e.cpu {
+		start, title, confirm = 0, "CPU vs CPU", "Ver combate"
+		hero = e.draft.exhibitionHero(hero)
+	}
 	if menuPress(rl.KeyUp, rl.GamepadButtonLeftFaceUp) {
-		e.seat = 1 + cycleIndex(e.seat-1, -1, n-1)
+		e.seat = start + cycleIndex(e.seat-start, -1, n-start)
 	}
 	if menuPress(rl.KeyDown, rl.GamepadButtonLeftFaceDown) {
-		e.seat = 1 + cycleIndex(e.seat-1, 1, n-1)
+		e.seat = start + cycleIndex(e.seat-start, 1, n-start)
 	}
 	g.sizedFrame(970, 636, nil, func() {
 		rl.DrawRectangle(0, 0, int32(g.width+1), int32(g.height+1), rl.Fade(iron, .89))
 		g.chrome("ARENA LIBRE", "PARTIDA LOCAL   /   V.292")
 		x, y := g.width/2-456, g.height/2-257
-		lettering(g.display, "Alineación", x-1, y-3, 36, 0, ink)
+		lettering(g.display, title, x-1, y-3, 36, 0, ink)
 		flag := fmt.Sprintf("%s    /    %s    /    %d jugadores", arenas[o.arena], game.label, n)
 		lettering(g.body, flag, x+213, y+11, 16, .25, bronze)
 		keysRounds := ", / ."
@@ -46,9 +65,23 @@ func (g *gallery) editLineup(s *scene) {
 			return "Azul", rl.NewColor(139, 205, 248, 255)
 		}
 		first := y + 58
+		if e.cpu && game.key != soloBattle {
+			team, _ := side(e.seat)
+			if g.button(rl.NewRectangle(x, first+425, 133, 32), "T   Nivel "+strings.ToLower(team), false) || rl.IsKeyPressed(rl.KeyT) {
+				e.setSideLevel(n)
+			}
+			if g.button(rl.NewRectangle(x+140, first+425, 139, 32), "U   Repetir bot", false) || rl.IsKeyPressed(rl.KeyU) {
+				e.repeatBot(o.arena, hero, n)
+				hero = e.draft.exhibitionHero(hero)
+			}
+			if g.button(rl.NewRectangle(x+286, first+425, 153, 32), "I   Igualar lados", false) || rl.IsKeyPressed(rl.KeyI) {
+				e.mirrorRoster(o.arena, hero, n)
+				hero = e.draft.exhibitionHero(hero)
+			}
+		}
 		for i := 0; i < n; i++ {
 			row := rl.NewRectangle(x, first+float32(42*i), 439, 39)
-			hover := i > 0 && rl.CheckCollisionPointRec(g.mouse, row)
+			hover := i >= start && rl.CheckCollisionPointRec(g.mouse, row)
 			if hover && rl.IsMouseButtonPressed(rl.MouseButtonLeft) {
 				e.seat = i
 			}
@@ -66,8 +99,13 @@ func (g *gallery) editLineup(s *scene) {
 		if guest {
 			button = guestKey + "   Volver a IA"
 		}
+		if e.cpu {
+			button = guestKey + "   Todos · " + e.draft[e.seat].level()
+		}
 		if g.button(rl.NewRectangle(x+446, g.height-49, 225, 36), button, guest) || menuPress(rl.KeyP, rl.GamepadButtonMiddleLeft) {
-			if rl.IsKeyDown(rl.KeyLeftShift) {
+			if e.cpu {
+				e.setTeamLevels(n)
+			} else if rl.IsKeyDown(rl.KeyLeftShift) {
 				e.draft.toggleGuest(e.seat)
 			} else {
 				e.draft.toggleLocal(e.seat, n)
@@ -89,6 +127,9 @@ func (g *gallery) editLineup(s *scene) {
 		rx := x + 474
 		label, tint := side(e.seat)
 		summary := fmt.Sprintf("IA %02d", e.seat)
+		if e.cpu {
+			summary = fmt.Sprintf("CPU %02d", e.seat+1)
+		}
 		if slot.guest {
 			summary = fmt.Sprintf("J%d", e.draft.seatNumber(e.seat, n))
 		}
@@ -191,7 +232,7 @@ func (g *gallery) editLineup(s *scene) {
 		lettering(g.body, keys, rx+373, first+340, 14, 0, hudMetal)
 		if g.button(rl.NewRectangle(rx, first+370, 210, 36), "Restablecer", false) || menuPress(rl.KeyR, rl.GamepadButtonRightFaceUp) {
 			e.draft = botLineup{}
-			e.rounds = 1
+			e.rounds, e.reverse = 1, false
 		}
 		restoreKey := "R"
 		if prompts.row != 0 {
@@ -217,7 +258,7 @@ func (g *gallery) editLineup(s *scene) {
 			fill := rl.Fade(iron, .82)
 			if i == e.seat {
 				fill = rl.Fade(bronze, .25)
-			} else if i > 0 && rl.CheckCollisionPointRec(g.mouse, row) {
+			} else if i >= start && rl.CheckCollisionPointRec(g.mouse, row) {
 				fill = rl.Fade(bronze, .1)
 			}
 			rl.DrawRectangleRec(row, fill)
@@ -227,7 +268,9 @@ func (g *gallery) editLineup(s *scene) {
 			}
 			rl.DrawRectangle(int32(x), int32(row.Y), 3, 39, tint)
 			place, level := fmt.Sprintf("IA %02d", i), e.draft[i].level()
-			if i == 0 {
+			if e.cpu {
+				place = fmt.Sprintf("CPU %02d", i+1)
+			} else if i == 0 {
 				place, level = "Tú", "Jugador"
 				if e.draft.guestSeat(n) > 0 {
 					place = "J1"
@@ -244,7 +287,7 @@ func (g *gallery) editLineup(s *scene) {
 			galleryArt(&g.portraits[class], rl.NewRectangle(0, 0, 64, 64), rl.NewRectangle(x+165, row.Y+3, 33, 33), rl.White)
 			lettering(g.body, classes[class].label, x+211, row.Y+10, 15, 0, ink)
 			lettering(g.body, level, x+322, row.Y+11, 14, 0, hudMetal)
-			if cell, ok := e.draft[i].companion(o.botCells, i); i > 0 && ok {
+			if cell, ok := e.draft[i].companion(o.botCells, i); i >= start && ok {
 				g.art.drawCell(cell.Class, rl.NewRectangle(x+401, row.Y+5, 29, 29), cell.SummonCP <= classes[class].stats.cellCapacity)
 			}
 		}
@@ -252,12 +295,46 @@ func (g *gallery) editLineup(s *scene) {
 			o.editor = nil
 			return
 		}
-		verticalPrompt.draw(x+238, g.height-45, 26, ink)
-		lettering(g.body, "Elegir puesto", x+272, g.height-39, 15, 0, ink)
-		if g.button(rl.NewRectangle(x+699, g.height-49, 213, 36), "Aplicar", true, confirmPrompt) || menuPress(rl.KeyEnter, rl.GamepadButtonRightFaceDown) {
+		if !e.cpu {
+			verticalPrompt.draw(x+238, g.height-45, 26, ink)
+			lettering(g.body, "Elegir puesto", x+272, g.height-39, 15, 0, ink)
+		} else {
+			label := "Copiar código   Ctrl + C"
+			if rl.GetTime() < o.codeCopiedUntil {
+				label = "Código copiado"
+			}
+			if g.button(rl.NewRectangle(x+190, g.height-49, 238, 36), label, false) || controlPress(rl.KeyC) {
+				rl.SetClipboardText(o.cpuCode(s.classIndex()))
+				o.codeCopiedUntil = rl.GetTime() + 1.6
+				g.notice = ""
+			}
+			hint := "Sin premios ni guardado"
+			if g.notice != "" {
+				hint = g.notice
+			}
+			if game.key == teamBattle || game.key == leaderBattle {
+				start := "B   Salida normal"
+				if e.reverse {
+					start = "B   Salida invertida"
+				}
+				if g.button(rl.NewRectangle(rx, first+425, 210, 32), start, e.reverse) || rl.IsKeyPressed(rl.KeyB) {
+					e.reverse = !e.reverse
+				}
+				centered(g.body, fittedLabel(g.body, hint, 218, 14), rx+331, first+433, 14, 0, gold)
+			} else {
+				centered(g.body, fittedLabel(g.body, hint, 430, 14), rx+219, first+433, 14, 0, gold)
+			}
+		}
+		if g.button(rl.NewRectangle(x+699, g.height-49, 213, 36), confirm, true, confirmPrompt) || menuPress(rl.KeyEnter, rl.GamepadButtonRightFaceDown) {
+			if e.cpu {
+				o.exhibitions[e.mode] = *e
+				watch = true
+				return
+			}
 			o.lineups[e.mode] = e.draft
 			o.rounds[e.mode] = e.rounds
 			o.editor = nil
 		}
 	})
+	return watch
 }

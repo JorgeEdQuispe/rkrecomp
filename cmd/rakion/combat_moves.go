@@ -202,6 +202,13 @@ func (d *encounter) rolling() bool {
 	return d.playerWait > 0 && (d.playerAttack == rollFront || d.playerAttack == rollBack)
 }
 
+func (a *geometry) rollDuration(clip string) float32 {
+	if duration := a.motion.play.ClipTime(a.gear().clipPrefix + "_" + clip); duration > 0 {
+		return duration
+	}
+	return a.motion.play.ClipTime(clip)
+}
+
 func (s *scene) startRoll(back bool) {
 	d := &s.level.duel
 	a := s.activeActor()
@@ -212,10 +219,7 @@ func (s *scene) startRoll(back bool) {
 	if back {
 		move, clip, cue = rollBack, "RollBack", "action/rollback"
 	}
-	duration := a.motion.play.ClipTime(a.gear().clipPrefix + "_" + clip)
-	if duration <= 0 {
-		duration = a.motion.play.ClipTime(clip)
-	}
+	duration := a.rollDuration(clip)
 	if duration <= 0 {
 		return
 	}

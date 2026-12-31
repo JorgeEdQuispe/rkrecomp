@@ -554,3 +554,80 @@ func TestV292SharedAnimationTracks(t *testing.T) {
 		}
 	}
 }
+
+func TestV292AccessoryRestart(t *testing.T) {
+	pack := movementTestPack(t)
+	const path = "modelssv/players/ninja/standard/01_body/body_00/ninja.smc"
+	parts, err := pack.ReadCostume(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	v, err := pack.NewPlayback(path, parts)
+	if err != nil || !v.Select("Katana_MoveForward") {
+		t.Fatal("ninja stride", err)
+	}
+	stride := func() {
+		v.Sample(0)
+		for i := range 50 {
+			v.SampleActor(float64(i)/60, 1./60, [3]float32{0, 0, float32(i) * .05}, .3)
+		}
+	}
+	stride()
+	positions, normals := slices.Clone(v.Positions), slices.Clone(v.Normals)
+	stride()
+	if !slices.Equal(positions, v.Positions) || !slices.Equal(normals, v.Normals) {
+		t.Fatal("the first stride inherited accessory motion from the previous round")
+	}
+}
+
+// Deferring a render must keep all the data consumed by combat up to date,
+// including foot contacts and attachments that move independently of a clip.
+func TestV292DeferredMesh(t *testing.T) {
+	pack := movementTestPack(t).WithAnimationCache()
+	for class, weapon := range map[string]string{"battlebow": "Dirk", "blacksmith": "Maul", "mage": "Wand", "ninja": "Katana", "swordman": "Sword"} {
+		path := "modelssv/players/" + class + "/standard/01_body/body_00/" + class + ".smc"
+		parts, err := pack.ReadCostume(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		newRig := func() *Playback {
+			v, err := pack.NewPlayback(path, parts)
+			if err != nil || !v.Select(weapon+"_MoveForward") {
+				t.Fatal(class, "load stride", err)
+			}
+			v.Sample(0)
+			return v
+		}
+		full, batched := newRig(), newRig()
+		batched.DeferMesh()
+		if batched.FlushMesh() || batched.MeshPending() {
+			t.Fatal(class, "empty batch")
+		}
+		frame := 0
+		for _, ticks := range []int{1, 4, 24, 48} {
+			before := slices.Clone(batched.Positions)
+			batched.DeferMesh()
+			for range ticks {
+				frame++
+				sample := func(v *Playback) [2]bool {
+					tm := float64(frame) / 60
+					pos := [3]float32{0, 0, float32(frame) * .05}
+					return v.SampleGroundMotion(tm, 1./60, pos, tm, 0, GroundWalk, [3]float32{0, 0, .05}, .8)
+				}
+				if sample(full) != sample(batched) || !batched.MeshPending() || !slices.Equal(before, batched.Positions) {
+					t.Fatal(class, frame, "foot contacts or early mesh update")
+				}
+				for _, name := range full.boneNames {
+					want, ok := full.ContactPose(name)
+					if got, found := batched.ContactPose(name); found != ok || got != want {
+						t.Fatal(class, frame, name, "stale contact pose")
+					}
+				}
+			}
+			if !batched.FlushMesh() || batched.MeshPending() || batched.FlushMesh() ||
+				!slices.Equal(full.Positions, batched.Positions) || !slices.Equal(full.Normals, batched.Normals) {
+				t.Fatal(class, ticks, "different visible pose after flush")
+			}
+		}
+	}
+}

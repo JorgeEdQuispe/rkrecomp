@@ -3,7 +3,6 @@ package main
 import (
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -37,10 +36,7 @@ func withPracticeHeroes(t *testing.T, heroes []int, check func(*testing.T, *scen
 	if dir == "" {
 		t.Skip("requires original v292 packs")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(640, 400, "Pruebas de combate")
-	defer rl.CloseWindow()
+	openTestWindow(t, 640, 400, "Pruebas de combate")
 	shader := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(shader)
 	s := scene{smc: classes[heroes[0]].body(), shader: shader, progressDir: t.TempDir(), mouseLook: true, effects: &effectBank{}}

@@ -10,7 +10,10 @@ import (
 )
 
 func (f *reviewFrame) label() string {
-	state := f.rig.body.state
+	return combatActionLabel(f.rig.body.state, f.duel.hero, f.chaos > 0)
+}
+
+func motionLabel(state movementState) string {
 	if state >= firstGuardStep {
 		return "Paso en guardia"
 	}

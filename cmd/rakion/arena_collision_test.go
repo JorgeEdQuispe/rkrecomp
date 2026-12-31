@@ -3,7 +3,6 @@ package main
 import (
 	"os"
 	"path/filepath"
-	"runtime"
 	"testing"
 
 	rl "github.com/gen2brain/raylib-go/raylib"
@@ -14,10 +13,7 @@ func TestV292ArenaObstacles(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original v292 arena geometry")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(320, 240, "Arena collision")
-	defer rl.CloseWindow()
+	openTestWindow(t, 320, 240, "Arena collision")
 	for _, tc := range []struct {
 		name string
 		// A horizontal probe toward the middle of each placed obstacle.

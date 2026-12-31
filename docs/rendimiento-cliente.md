@@ -47,31 +47,33 @@ Se usó Linux con Gamescope sin salida a un monitor, sincronización vertical de
 
 ## Icefield con una cámara
 
-En el combate de cinco contra cinco del 29 de diciembre de 2026, la integrada en **Auto 60** completó 2.371 de 2.400 cuadros en 16,67 ms o menos (98,8 %). La RX 9060 XT en **Alta** completó los 2.400 dentro de ese tiempo. Las cifras se obtuvieron con la medición sin límite de FPS y una partida de calentamiento de 140 cuadros por tarjeta.
+El 30 de diciembre de 2026 se probó el [cliente de Linux](verificacion-cliente.md#identificar-los-ejecutables) con dos equipos de cinco en Icefield. Con cada tarjeta y número de cámaras se hizo una pasada de 140 cuadros para preparar la caché. A continuación se midieron tres pasadas de 1.200 cuadros cada una, sin limitar los FPS. Cada pasada cubre 20 segundos de combate simulado después del calentamiento.
 
 | GPU y calidad | Serie | Escala | FPS | P95 | Peor | ≤ 16,67 ms | ≤ 10 ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Integrada · Auto 60 | 1 | 75,7 % | 80,3 | 15,29 | 19,41 | 1190 | 149 |
-| Integrada · Auto 60 | 2 | 75,9 % | 79,9 | 15,31 | 19,30 | 1181 | 150 |
-| RX 9060 XT · Alta | 1 | 100,0 % | 307,9 | 5,52 | 10,08 | 1200 | 1199 |
-| RX 9060 XT · Alta | 2 | 100,0 % | 310,0 | 5,52 | 10,40 | 1200 | 1199 |
+| Integrada · Auto 60 | 1 | 78,1 % | 80,2 | 15,18 | 20,06 | 1194 | 121 |
+| Integrada · Auto 60 | 2 | 78,7 % | 79,5 | 15,31 | 20,00 | 1194 | 123 |
+| Integrada · Auto 60 | 3 | 78,6 % | 79,3 | 15,26 | 18,13 | 1194 | 121 |
+| RX 9060 XT · Alta | 1 | 100,0 % | 364,1 | 4,83 | 8,69 | 1200 | 1200 |
+| RX 9060 XT · Alta | 2 | 100,0 % | 365,8 | 4,89 | 8,77 | 1200 | 1200 |
+| RX 9060 XT · Alta | 3 | 100,0 % | 365,2 | 4,82 | 8,85 | 1200 | 1200 |
+
+La integrada en **Auto 60** completó 3.582 de 3.600 cuadros en 16,67 ms o menos (99,5 %). En las tres pasadas se midieron entre 79,3 y 80,2 FPS, con una mediana de 79,5 FPS. La RX 9060 XT en **Alta** mantuvo la escala del 100 % y los 3.600 cuadros duraron menos de 10 ms. La mediana fue de 365,2 FPS.
 
 ## Icefield con cuatro cámaras
 
-El 29 de diciembre de 2026 se repitió el combate de cinco contra cinco con el [ejecutable de Linux](verificacion-cliente.md#identificar-los-ejecutables). Antes de medir cada tarjeta se ejecutó una partida corta de 140 cuadros para preparar la caché.
-
 | GPU y calidad | Serie | Escala | FPS | P95 | Peor | ≤ 16,67 ms | ≤ 10 ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Integrada · Auto 60 | 1 | 59,9 % | 81,3 | 15,32 | 31,46 | 1178 | 120 |
-| Integrada · Auto 60 | 2 | 54,3 % | 66,2 | 34,66 | 66,58 | 964 | 99 |
-| Integrada · Auto 60 | 3 | 59,9 % | 81,6 | 15,23 | 21,31 | 1183 | 26 |
-| Integrada · Auto 60 | 4 | 53,8 % | 78,6 | 18,70 | 40,27 | 1101 | 76 |
-| RX 9060 XT · Alta | 1 | 100,0 % | 126,3 | 13,58 | 20,58 | 1191 | 991 |
-| RX 9060 XT · Alta | 2 | 100,0 % | 132,2 | 13,48 | 21,16 | 1193 | 1006 |
+| Integrada · Auto 60 | 1 | 61,4 % | 79,3 | 14,75 | 16,60 | 1200 | 1 |
+| Integrada · Auto 60 | 2 | 61,4 % | 79,4 | 14,95 | 16,63 | 1200 | 2 |
+| Integrada · Auto 60 | 3 | 61,4 % | 79,1 | 14,99 | 16,50 | 1200 | 3 |
+| RX 9060 XT · Alta | 1 | 100,0 % | 152,0 | 12,80 | 18,41 | 1196 | 1053 |
+| RX 9060 XT · Alta | 2 | 100,0 % | 152,4 | 12,62 | 17,75 | 1198 | 1053 |
+| RX 9060 XT · Alta | 3 | 100,0 % | 152,2 | 12,58 | 17,40 | 1197 | 1052 |
 
-Con cuatro jugadores, la **RX 9060 XT en Alta** mantuvo la escala completa y completó 2.384 de 2.400 cuadros en 16,67 ms o menos (99,3 %). La integrada en **Auto 60** ajustó la escala entre el 50 % y el 75 % y cumplió ese tiempo en 4.426 de 4.800 cuadros (92,2 %). En la segunda serie hubo tirones de hasta 66,58 ms.
+Con cuatro cámaras, la integrada en **Auto 60** ajustó la escala entre el 60 % y el 75 %. Los 3.600 cuadros cumplieron el tiempo objetivo y la mediana fue de 79,3 FPS. En la RX 9060 XT, **Alta** mantuvo la escala completa con una mediana de 152,2 FPS. Nueve de los 3.600 cuadros superaron los 16,67 ms y el más lento duró 18,41 ms.
 
-Para contrastar esa variación, se repitió la prueba de la integrada entre las series 3 y 4 con dos versiones previas. La compilación anterior al ajuste del duelo alcanzó 80,7 FPS y 1.167 cuadros dentro del objetivo. El ejecutable previo a la revisión alcanzó 77,7 FPS y 1.137 cuadros dentro del objetivo. Las dos primeras muestras de la compilación anterior al ajuste del duelo habían dado 80,5 y 78,5 FPS. Estas mediciones muestran variación entre partidas y no permiten identificar la causa de la caída puntual.
+La escala solo afecta a la escena 3D. Para jugar en pantalla dividida en la integrada, elige **Auto 60**. En la RX 9060 XT, **Alta** conserva el detalle de las cuatro vistas.
 
 ## Combate de cinco contra cinco
 

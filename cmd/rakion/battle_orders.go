@@ -26,7 +26,7 @@ var battleCommands = [...]struct {
 }
 
 func (a *arenaBattle) canOrder() bool {
-	if a == nil || a.mode == soloBattle || a.field.finished {
+	if a == nil || a.series.cpu || a.mode == soloBattle || a.field.finished {
 		return false
 	}
 	for i := 2; i < len(a.players); i += 2 {
@@ -46,6 +46,11 @@ func (a *arenaBattle) issueOrder(text string) string {
 			continue
 		}
 		a.order = c.order
+		// All fighters already have the sword. Do not restart their routes
+		// or promise to follow an order they cannot act on.
+		if a.mode == golemBattle && a.openMasters {
+			return a.orderLabel()
+		}
 		for seat := 2; seat < len(a.players); seat += 2 {
 			if !a.lineup[seat].guest {
 				a.players[seat].brain.runner = routeRunner{}
@@ -126,13 +131,22 @@ func (a *arenaBattle) attackIndex() int {
 	return -1
 }
 
+// A summoned creature's internal name identifies its slot, not its species.
+// Include its owner so two summons of the same kind can be told apart.
+func (a *arenaBattle) targetName(c *stageCreature) string {
+	if c.cellSlot == 0 {
+		return c.name
+	}
+	return cellLabel(c.class) + " de " + a.players[c.cellOwner].name
+}
+
 func (a *arenaBattle) orderLabel() string {
+	if a.mode == golemBattle && a.openMasters && a.order != orderFree {
+		return "Ataque final   ·   Maestro rojo"
+	}
 	who := func(i int) string {
-		if i == 0 {
+		if i == 0 && len(a.guests) == 0 {
 			return "Tu héroe"
-		}
-		if i < 0 {
-			return "Maestro azul"
 		}
 		return a.players[i].name
 	}
@@ -143,10 +157,16 @@ func (a *arenaBattle) orderLabel() string {
 		}
 		return "Reunión al reaparecer"
 	case orderProtect:
-		return "Defensa   ·   " + who(a.defenseSeat())
+		if seat := a.defenseSeat(); seat >= 0 {
+			return "Defensa   ·   " + who(seat)
+		}
+		if a.mode == golemBattle {
+			return "Defensa   ·   Maestro azul"
+		}
+		return "Defensa al reaparecer"
 	case orderAttack:
 		if j := a.attackIndex(); j >= 0 {
-			text := "Ataque   ·   " + a.field.enemies[j].name
+			text := "Ataque   ·   " + a.targetName(&a.field.enemies[j])
 			if a.mode == teamBattle {
 				text += "    /    T   Cambiar"
 			}
@@ -198,10 +218,29 @@ func (a *arenaBattle) orderedGoal(seat int, near *stageCreature, distance float3
 	if point.enemyHP <= 0 {
 		return nil
 	}
+	// Only the sword bearer can hurt the master. A bow, dagger or spell
+	// can reach it well outside the normal escort radius. Intercept the
+	// bearer once there is a clear shot at the master, even from range.
+	if anchor < 0 && a.carrier > 0 {
+		rival := &enemies[a.carrier-1]
+		if rival.enemyHP > 0 && !rival.friendly && rival.canSeeWithin(b.level, point.pos, 30) {
+			return rival
+		}
+	}
 	if distance < 1.6 && near != nil {
 		return near
 	}
-	if floorDistance(point.pos, b.pos) > 5 {
+	// A fighter already intercepting can go two metres further before
+	// falling back. A single threshold makes it reverse every few steps.
+	focus := 0
+	if anchor >= 0 {
+		focus = a.players[seat].brain.focus
+	}
+	radius := float32(5)
+	if focus > 0 && focus <= len(enemies) && !enemies[focus-1].friendly {
+		radius = 7
+	}
+	if floorDistance(point.pos, b.pos) > radius {
 		return point
 	}
 	best := float32(8)
@@ -211,8 +250,32 @@ func (a *arenaBattle) orderedGoal(seat int, near *stageCreature, distance float3
 		if c.enemyHP <= 0 || c.friendly || c.immortal {
 			continue
 		}
-		if d := rl.Vector3Distance(point.pos, c.pos); d < best && c.canTarget(b.level, point.pos) {
-			best, goal = d, c
+		score := rl.Vector3Distance(point.pos, c.pos)
+		if i+1 == focus {
+			score -= 1
+		}
+		if score < best && c.canSeeWithin(b.level, point.pos, 9) {
+			best, goal = score, c
+		}
+	}
+	if goal != point || anchor < 0 {
+		return goal
+	}
+	// With no close threat, cover a teammate taking fire. Prefer an
+	// attacker we are already facing over switching after every arrow.
+	recent := a.field.elapsed + assistSeconds - 3
+	latest := recent
+	for attacker := 1; attacker < len(a.players); attacker += 2 {
+		until := a.players[anchor].assistUntil[attacker]
+		c := &enemies[attacker-1]
+		if until <= recent || c.enemyHP <= 0 || c.friendly || c.immortal {
+			continue
+		}
+		if (attacker == focus || until > latest) && c.canSeeWithin(b.level, b.pos, 30) {
+			if attacker == focus {
+				return c
+			}
+			latest, goal = until, c
 		}
 	}
 	return goal

@@ -35,7 +35,7 @@ func fileSize(path string) (int64, bool) {
 func main() {
 	game := flag.String("game", os.Getenv("RAKION_GAME_DIR"), "carpeta de la instalación local de Rakion")
 	level := flag.String("map", "", "mapa: LevelsSV.xfs v292, WLD para inspección, OBJ/GLB para recorrer")
-	arena := flag.String("arena", "Cage", "arena de LevelsSV.xfs: "+strings.Join(arenas[:], ", "))
+	arena := flag.String("arena", "Cage", "arena de LevelsSV.xfs: "+strings.Join(arenas[:], ", ")+" (con -simular-cpu o -recorrido-cpu también admite todas)")
 	localDuel := flag.Bool("duelo-pc", false, "abrir dos ventanas conectadas para un duelo local")
 	serverDuel := flag.Bool("duelo-servidor", false, "mantener una sala de duelo en esta PC sin abrir ventanas")
 	joinRoom := flag.Bool("duelo-entrar", false, "entrar al puesto libre de la sala de duelo de esta PC")
@@ -53,6 +53,10 @@ func main() {
 	crowd := flag.Int("multitud-herreros", 0, "visor de carga con los conjuntos v292 normales y Caos (1–10000)")
 	arenaLoad := flag.Int("carga-arena", 0, "probar de 1 a 20000 criaturas y personajes en una arena v292")
 	combatViews := flag.Int("medir-partida", 0, "simular un combate 5 contra 5 con 1 a 4 cámaras y -medir-fotogramas N")
+	cpuCSV := flag.String("simular-cpu", "", "simular partidas de CPU en -arena (o todas) y guardar un CSV nuevo")
+	cpuHTML := flag.String("recorrido-cpu", "", "guardar las posiciones, acciones y bajas en un HTML nuevo para verlas sin conexión")
+	cpuWatch := flag.String("ver-cpu", "", "ver un combate por código de alineación o del registro, por ejemplo arena-1")
+	cpuSet := flag.String("serie-cpu", "", "serie de simulación o recorrido: arena, equipos, duelos, quintetos o código de CPU")
 	measure := flag.Int("medir-fotogramas", 0, "medir N fotogramas por vista de multitud, cantidad de rivales o partida y salir")
 	gpu := flag.String("gpu", "", "GPU solo para esta ejecución (Linux): auto, integrada, dedicada o selector PCI")
 	flag.Parse()
@@ -101,6 +105,35 @@ func main() {
 		*practice = true
 	}
 	display := loadDisplaySettings(configDir)
+	if *cpuWatch != "" {
+		flag.Visit(func(f *flag.Flag) {
+			switch f.Name {
+			case "ver-cpu", "game", "gpu":
+			default:
+				log.Fatalf("el visor de CPU no admite -%s", f.Name)
+			}
+		})
+	}
+	if *cpuCSV != "" || *cpuHTML != "" || *cpuSet != "" {
+		flag.Visit(func(f *flag.Flag) {
+			switch f.Name {
+			case "simular-cpu", "recorrido-cpu", "serie-cpu", "game", "gpu":
+			case "arena":
+				if strings.Contains(*cpuSet, "-") {
+					log.Fatal("el código de CPU ya incluye el mapa, omite -arena")
+				}
+			default:
+				log.Fatalf("la simulación de CPU no admite -%s", f.Name)
+			}
+		})
+		if err := selectGraphicsAdapter(display.GPU, *gpu); err != nil {
+			log.Fatal(err)
+		}
+		if err := runCPUSet(dir, *arena, *cpuSet, *cpuCSV, *cpuHTML); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 	activeInput = display.Input
 	if *arenaLoad < 0 || *arenaLoad > 20000 || *arenaLoad > 0 && (*crowd != 0 || *practice || *measure < 0) {
 		log.Fatal("usa -carga-arena de 1 a 20000 por separado de práctica y multitud")
@@ -378,6 +411,8 @@ func main() {
 	var book campaignBook
 	var guide *stageGuide
 	defer func() { guide.close() }()
+	var exhibition *battleExhibition
+	defer func() { exhibition.close() }()
 	var lab *moveLab
 	var replay practiceReplay
 	defer func() { lab.close() }()
@@ -396,7 +431,22 @@ func main() {
 	var settleCursor int
 	targetFPS := int32(60)
 	logConnectedGamepads()
-	s.loading = &matchLoad{music: &music}
+	s.loading = &matchLoad{music: &music, g: heroes}
+	if *cpuWatch != "" {
+		if heroes == nil {
+			log.Fatal("el visor de CPU necesita los paquetes de la v292")
+		}
+		o := &heroes.mode
+		if err := o.loadCPUReference(*cpuWatch); err != nil {
+			log.Fatal(err)
+		}
+		exhibition, err = o.startExhibition(&s)
+		if err != nil {
+			log.Fatal(err)
+		}
+		o.exhibitions[o.editor.mode] = *o.editor
+		front, heroes.modeIndex = "modos", arenaCard
+	}
 	for !rl.WindowShouldClose() {
 		s.loading.g = heroes
 		updatePromptDevice(display.PromptStyle)
@@ -406,7 +456,7 @@ func main() {
 		}
 		focused := rl.IsWindowFocused()
 		frameLimit := int32(60)
-		if focused && s.level != nil && (front == "" && menu == "" && !paused && !optionsOpen || guide != nil && guide.manual || lab != nil && lab.manual) {
+		if focused && s.level != nil && (front == "" && menu == "" && !paused && !optionsOpen || guide != nil && guide.manual || lab != nil && lab.manual || exhibition != nil) {
 			frameLimit = 120
 		}
 		goal := 0
@@ -432,6 +482,18 @@ func main() {
 			if heroes != nil {
 				heroes.stage.setTextureFilter(s.filter)
 			}
+		}
+		if exhibition != nil {
+			if exhibition.view(&s, display) {
+				if exhibition.toModes {
+					heroes.mode.editor = nil
+				}
+				exhibition.close()
+				exhibition = nil
+				heroes.notice = ""
+				rl.EnableCursor()
+			}
+			continue
 		}
 		if replay.open {
 			if replay.view(&s, display) {
@@ -544,7 +606,14 @@ func main() {
 				}
 			} else if front == "modos" {
 				if heroes.mode.editor != nil {
-					heroes.editLineup(&s)
+					if heroes.editLineup(&s) {
+						exhibition, err = heroes.mode.startExhibition(&s)
+						heroes.notice = ""
+						if err != nil {
+							heroes.notice = err.Error()
+							log.Print(err)
+						}
+					}
 				} else {
 					dest = heroes.selectMode()
 				}

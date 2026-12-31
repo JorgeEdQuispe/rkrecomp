@@ -855,6 +855,9 @@ func (a *actorMotion) sampleActor(model rl.Model, dt float32, pos rl.Vector3, fa
 }
 
 func (a *actorMotion) uploadPose(model rl.Model) {
+	if a.play != nil && a.play.MeshPending() {
+		return
+	}
 	a.drawRadius = 0
 	if l := reliefLODs[model.Meshes]; l != nil {
 		l.baseDirty, l.fineDirty = true, true
@@ -957,7 +960,7 @@ func (key costumeMaterial) upload(pack *rkassets.XFS2, parts []rkassets.CostumeP
 		return nil, err
 	}
 	finish := playerFinish(key.ref, key.visibility)
-	if finish == paintedFinish {
+	if localTextures.baseOnly || finish == paintedFinish {
 		return nil, nil
 	}
 	surfaces := playerSurfaces(key.ref, img, key.tint, key.override != nil)

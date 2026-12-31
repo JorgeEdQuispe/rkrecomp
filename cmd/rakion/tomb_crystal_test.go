@@ -4,7 +4,6 @@ import (
 	"image/color"
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"testing"
 
@@ -16,10 +15,7 @@ func TestV292TombCrystals(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original Tomb geometry")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(480, 320, "Tomb crystals")
-	defer rl.CloseWindow()
+	openTestWindow(t, 480, 320, "Tomb crystals")
 	sh := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(sh)
 	idx, _ := arenaIndex("Tomb")

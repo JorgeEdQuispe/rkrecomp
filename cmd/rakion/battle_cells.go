@@ -10,14 +10,18 @@ import (
 
 // Give each automated seat one active companion. The default parties
 // are mirrored across the two teams. A manual choice takes priority.
-func (slot botSlot) companion(cells []rkassets.StageSpawn, seat int) (rkassets.StageSpawn, bool) {
-	n := slot.cell
-	if n == 0 {
-		if slot.difficulty == trainingBot && !slot.guest {
-			return rkassets.StageSpawn{}, false
-		}
-		n = 1 + (seat/2)%3
+func (slot botSlot) companionNumber(seat int) int {
+	if slot.cell != 0 {
+		return slot.cell
 	}
+	if slot.difficulty == trainingBot && !slot.guest {
+		return -1
+	}
+	return 1 + (seat/2)%3
+}
+
+func (slot botSlot) companion(cells []rkassets.StageSpawn, seat int) (rkassets.StageSpawn, bool) {
+	n := slot.companionNumber(seat)
 	if n <= 0 || n > len(cells) {
 		return rkassets.StageSpawn{}, false
 	}
@@ -27,7 +31,7 @@ func (slot botSlot) companion(cells []rkassets.StageSpawn, seat int) (rkassets.S
 func (a *arenaBattle) summonBot(seat int) {
 	p, slot := &a.players[seat], a.lineup[seat]
 	b, now := p.body, a.field.elapsed
-	if slot.guest || seat == 0 || now < max(p.nextCell, 1.5+.2*float32(seat)) || a.field.finished ||
+	if slot.guest || seat == 0 && !a.series.cpu || now < max(p.nextCell, 1.5+.2*float32(seat)) || a.field.finished ||
 		b.jumping || b.actor.changingWeapon() || b.level.inLava(b.pos) ||
 		b.level.duel.playerHP <= 0 || b.level.duel.playerWait > 0 || b.activeActor() != b.actor {
 		return

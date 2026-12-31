@@ -5,7 +5,6 @@ import (
 	"math"
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"testing"
 
@@ -269,10 +268,7 @@ func TestV292SecondarySight(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original v292 packs")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(640, 400, "Ranged combat test")
-	defer rl.CloseWindow()
+	openTestWindow(t, 640, 400, "Ranged combat test")
 	s := scene{mouseLook: true, radius: 5.5, progressDir: t.TempDir()}
 	s.shader = rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(s.shader)

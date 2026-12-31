@@ -4,7 +4,6 @@ import (
 	"image/color"
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"testing"
 
@@ -28,11 +27,8 @@ func TestV292MammothCavern(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original Mammoth geometry")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
 	const width, height = 640, 420 // large enough to use the passage fog atlas
-	rl.InitWindow(width, height, "Mammoth ice cavern")
-	defer rl.CloseWindow()
+	openTestWindow(t, width, height, "Mammoth ice cavern")
 	sh := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(sh)
 	idx, _ := arenaIndex("Mammoth")
@@ -188,10 +184,7 @@ func checkV292Skylight(t *testing.T, name string) {
 	if dir == "" {
 		t.Skip("requires original arena geometry")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(900, 540, name+" skylight")
-	defer rl.CloseWindow()
+	openTestWindow(t, 900, 540, name+" skylight")
 	sh := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(sh)
 	idx, _ := arenaIndex(name)

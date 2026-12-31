@@ -15,11 +15,18 @@ var battleChoices = [...]struct{ key, label string }{
 	{golemBattle, "Guerra de gólems"},
 }
 
-func battleLabel(key string) string {
-	for _, choice := range battleChoices {
+func battleModeIndex(key string) int {
+	for i, choice := range battleChoices {
 		if choice.key == key {
-			return choice.label
+			return i
 		}
+	}
+	return -1
+}
+
+func battleLabel(key string) string {
+	if i := battleModeIndex(key); i >= 0 {
+		return battleChoices[i].label
 	}
 	return ""
 }
@@ -53,6 +60,19 @@ func (o *modeOptions) modesForMap() []int {
 	return ids
 }
 
+// Quick entry from exploration can follow an odd-sized free-for-all.
+// Apply the same pairing rule as the visible participant selector.
+func (o *modeOptions) normalizeSeats(mode int) int {
+	if o.seats < 2 || o.seats > len(botLineup{}) {
+		o.seats = 6
+	}
+	if battleChoices[mode].key == soloBattle {
+		return 1
+	}
+	o.seats += o.seats % 2
+	return 2
+}
+
 func (g *gallery) selectArenaGame(x, y float32) {
 	o := &g.mode
 	choices := o.modesForMap()
@@ -75,17 +95,7 @@ func (g *gallery) selectArenaGame(x, y float32) {
 	if o.activity < len(arenaGames) {
 		return
 	}
-	choice := battleChoices[o.activity-len(arenaGames)]
-	step := 2
-	if choice.key == soloBattle {
-		step = 1
-	}
-	if o.seats < 2 || o.seats > 10 {
-		o.seats = 6
-	}
-	if o.seats%step != 0 {
-		o.seats++
-	}
+	step := o.normalizeSeats(o.activity - len(arenaGames))
 	hint := "Jugadores    -   /   +"
 	if prompts.row != 0 {
 		hint = "Jugadores    L3 / R3"

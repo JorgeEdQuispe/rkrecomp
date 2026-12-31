@@ -185,6 +185,8 @@ type Playback struct {
 	Positions      [][3]float32
 	Normals        [][3]float32
 	hasFlex        bool
+	deferMesh      bool
+	pendingMesh    bool
 	bodyMotion     jointMotion
 	spine          [3][]int // descendants attached to each successive spine joint
 	gait           aimGait
@@ -722,12 +724,34 @@ func (v *Playback) skin(dt float32, world bindMatrix) {
 			}
 		}
 	}
+	if v.deferMesh {
+		v.pendingMesh = true
+		return
+	}
 	v.skinPose()
+}
+
+// DeferMesh keeps joints, foot contacts and secondary motion live while
+// advancing several simulation ticks before a single drawing pass.
+func (v *Playback) DeferMesh() { v.deferMesh = true }
+
+// MeshPending reports whether Positions and Normals still describe an earlier tick.
+func (v *Playback) MeshPending() bool { return v.pendingMesh }
+
+// FlushMesh ends the batch. It reports whether the renderer needs a new upload.
+func (v *Playback) FlushMesh() bool {
+	v.deferMesh = false
+	if !v.pendingMesh {
+		return false
+	}
+	v.skinPose()
+	return true
 }
 
 // The current body and accessory matrices are enough to reconstruct a
 // frame. Replaying it must leave the live spring integrators untouched.
 func (v *Playback) skinPose() {
+	v.pendingMesh = false
 	start := 0
 	for _, part := range v.parts {
 		var anchor bindMatrix
@@ -753,12 +777,11 @@ func (v *Playback) skinPose() {
 				var sum, normalSum [3]float32
 				var total float32
 				for _, w := range part.mesh.Weights[i] {
-					delta := palette[part.bones[w.bone]].delta
-					point := delta.point(pos)
-					dir := delta.direction(normal)
-					for j := range sum {
-						sum[j] += w.weight * point[j]
-						normalSum[j] += w.weight * dir[j]
+					// Apply each matrix row to both attributes while it is in hand.
+					delta := &palette[part.bones[w.bone]].delta
+					for j, row := range delta {
+						sum[j] += w.weight * (row[0]*pos[0] + row[1]*pos[1] + row[2]*pos[2] + row[3])
+						normalSum[j] += w.weight * (row[0]*normal[0] + row[1]*normal[1] + row[2]*normal[2])
 					}
 					total += w.weight
 				}

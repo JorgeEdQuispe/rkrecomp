@@ -68,6 +68,17 @@ func historyTime(seconds float64) string {
 	return fmt.Sprintf("%d:%02d:%02d", s/3600, s/60%60, s%60)
 }
 
+func (t battleTotals) assistText() string {
+	if t.assistRounds == 0 {
+		return "-"
+	}
+	value := strconv.Itoa(t.assists)
+	if t.assistRounds < t.rounds {
+		return value + "*"
+	}
+	return value
+}
+
 func (g *gallery) arenaHistory() (back bool) {
 	v, h := &g.mode.history, &g.overview.arena
 	if menuPress(rl.KeyLeft, rl.GamepadButtonLeftFaceLeft) {
@@ -88,9 +99,12 @@ func (g *gallery) arenaHistory() (back bool) {
 		} else {
 			t := h.total
 			rightText(g.body, fmt.Sprintf("%d oro    /    %d EXP    /    %s", t.Gold, t.Exp, historyTime(t.seconds)), x+width, y+8, 18, .3, gold)
-			summary := fmt.Sprintf("%d rondas     ·     %d victorias     ·     %d derrotas     ·     %d empates     ·     %d bajas     ·     %d criaturas derrotadas", t.rounds, t.wins, t.rounds-t.wins-t.ties, t.ties, t.kills, t.defeats)
+			summary := fmt.Sprintf("Rondas  %d   ·   Victorias  %d   ·   Derrotas  %d   ·   Empates  %d   ·   Bajas  %d   ·   Asist.  %s   ·   Criaturas derrotadas  %d",
+				t.rounds, t.wins, t.rounds-t.wins-t.ties, t.ties, t.kills, t.assistText(), t.defeats)
 			if t.rounds == 0 {
 				summary = "Termina una batalla contra la IA para registrar tu primera ronda."
+			} else if t.assistRounds < t.rounds {
+				lettering(g.body, "Asistencias     -  Sin registro     *  Total parcial", x+182, g.height-42, 15, 0, ink)
 			}
 			lettering(g.body, fittedLabel(g.body, summary, width, 17), x, y+52, 17, 0, ink)
 			for i, title := range historyTabs {
@@ -116,8 +130,8 @@ func (g *gallery) arenaHistory() (back bool) {
 				}
 				centered(g.body, fmt.Sprintf("%d / %d", v.page+1, pages), x+792, g.height-43, 16, 0, ink)
 			}
-			columns := [...]float32{364, 451, 527, 615, 719, 802, 906}
-			titles := [...]string{"RONDAS", "VICT.", "BAJAS", "MUERTES", "DAÑO", "ORO", "EXP"}
+			columns := [...]float32{364, 442, 510, 591, 660, 742, 828, 910}
+			titles := [...]string{"RONDAS", "VICT.", "BAJAS", "MUERTES", "ASIST.", "DAÑO", "ORO", "EXP"}
 			if v.tab == historyRounds {
 				titles[0] = "RESULTADO"
 				titles[1] = "TIEMPO"
@@ -151,12 +165,12 @@ func (g *gallery) arenaHistory() (back bool) {
 					tint = hudMetal
 				}
 				lettering(g.body, name, labelX, labelY, 17, 0, tint)
-				values := [...]string{strconv.Itoa(t.rounds), strconv.Itoa(t.wins), strconv.Itoa(t.kills), strconv.Itoa(t.deaths), strconv.Itoa(t.damage), strconv.Itoa(t.Gold), strconv.Itoa(t.Exp)}
+				values := [...]string{strconv.Itoa(t.rounds), strconv.Itoa(t.wins), strconv.Itoa(t.kills), strconv.Itoa(t.deaths), t.assistText(), strconv.Itoa(t.damage), strconv.Itoa(t.Gold), strconv.Itoa(t.Exp)}
 				for j, val := range values {
 					color := tint
 					if t.rounds == 0 {
 						val = "-"
-					} else if j >= 5 {
+					} else if j >= len(values)-2 {
 						color = gold
 					}
 					if v.tab == historyRounds {

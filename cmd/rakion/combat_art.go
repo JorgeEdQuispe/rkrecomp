@@ -123,8 +123,15 @@ func (s *scene) prepareCombat(g *geometry) {
 			}
 		}
 	}
-	for _, cell := range m.data.Cells {
-		warm(cell)
+	if a := m.battle; a != nil && a.series.cpu {
+		// In an exhibition the first seat also uses the bot roster.
+		if cell, ok := a.lineup[0].companion(a.cells, 0); ok {
+			warm(cell)
+		}
+	} else {
+		for _, cell := range m.data.Cells {
+			warm(cell)
+		}
 	}
 	if p := m.party; p != nil {
 		for i := 1; i < len(p.seats); i++ {

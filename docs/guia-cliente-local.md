@@ -96,7 +96,7 @@ También puedes arrastrar el cursor por la barra, pulsar **Inicio / Fin** para i
 En la portada, la sala de héroes o la pausa, pulsa **O** y abre **General**. Elige una fila con **↑/↓** y ajusta el valor con **←/→**. Pasa a la sección siguiente con **Tab** y vuelve con **Mayús + Tab**. En el mando, usa **R1** y **L1**.
 
 - **Campo de visión** ofrece 45°, 52°, 60°, 65°, 70°, 75° y 80°. Empieza en 52°. Un ángulo mayor deja ver más entorno. Para acercarte al héroe sin cambiar el ángulo, gira la rueda durante la partida.
-- **Cámara al hombro** cambia el lado desde el que ves al héroe. Puedes alternarlo en combate pulsando la rueda del ratón. El punto de mira se conserva.
+- **Cámara al hombro** cambia el lado desde el que ves al héroe. Pulsa la rueda del ratón para alternarlo en combate. Al pasar por una esquina estrecha, la cámara puede acercarse al centro para mantener al héroe a la vista. Cuando hay espacio vuelve al hombro que elegiste. El punto de mira se conserva.
 
 Las dos filas muestran la escena con la cámara elegida. Desde la pausa puedes comparar los dos lados sin mover al personaje ni avanzar el combate. El juego recuerda el ángulo y el hombro al volver a abrirlo.
 
@@ -230,6 +230,88 @@ Elige entre 15 mapas. Además de explorar, puedes elegir un rival entre 19 criat
 | Guerra de líderes | Derrotar al líder rival y proteger al propio. |
 | Guerra de gólems | Derribar al gólem dorado para poder atacar al maestro rival. Al acabar el tiempo de la espada, el dorado vuelve. En los últimos 30 segundos todos pueden atacar al maestro. |
 
+### Ver pelear a la CPU
+
+En **Jugar**, resalta la tarjeta [**Arena libre**](arena-modos.png) con **← →** o un clic. Pulsa **V / Select** para preparar un combate sin jugadores humanos. Si la actividad dice **Exploración**, **V** elige la primera batalla disponible. **Intro** en esa misma tarjeta te llevaría a explorar el mapa.
+
+En la pantalla **CPU vs CPU**, pulsa **Intro** para ver la pelea. Si prefieres otro combate, usa **↑ ↓** para el mapa y **Re Pág / Av Pág** para la actividad antes de abrir la alineación. Con una batalla seleccionada, **− / +** o **L3 / R3** cambian el tamaño entre 1 contra 1 y 5 contra 5, o de 2 a 10 participantes en Todos contra todos.
+
+**Para ver una partida del registro**, elige un combate en el [registro interactivo](resultados-cpu-v292.html), pulsa **Preparar → Copiar código** y vuelve a **Jugar → Arena libre**. Pulsa **Ctrl + V** o haz clic en **Pegar código**. Aparecerán el mapa, el modo y los participantes del encuentro. Puedes cambiar lo que quieras antes de pulsar **Intro**. Por ejemplo, `arena-1` prepara una batalla de diez veteranos en Cage y `quintetos-8` enfrenta a cinco magos con cinco arqueras desde las bases invertidas.
+
+La pestaña [Series](resultados-cpu-v292.html#serie-lideres-1) incluye siete enfrentamientos con varias rondas. Elige una serie en la lista de **Series 5 vs 5**. El marcador junto a cada ronda muestra el acumulado después de esa pelea. Para ver la formación original, pulsa **Editar formación**. El código incluye la serie desde la primera ronda, incluso cuando estás consultando la última.
+
+Para comparar dos equipos en Cage, elige **Batalla por equipos** y sube el tamaño a **5 vs 5** antes de pulsar **V**. Pon el primer puesto en **Veterano** y pulsa **T** para que todo el equipo azul use ese nivel. Pulsa **I** para copiar las clases y las criaturas del azul al rojo. El rojo conserva su dificultad y su líder. Para enfrentar a diez veteranos, pulsa **P** sobre una fila en ese nivel.
+
+![Dos equipos con las mismas clases y niveles de IA distintos](cpu-alineacion.jpg)
+
+| En la alineación | Acción |
+| --- | --- |
+| ↑ ↓ y ← → | Elegir un puesto y cambiar su clase. El primer puesto también lo controla la CPU. |
+| Re Pág / Av Pág · L1 / R1 | Elegir Aprendiz, Normal o Veterano. |
+| P / Select · T | Aplicar el nivel de la fila a todos o solo al equipo seleccionado. |
+| U | Repetir la clase, la criatura y el nivel del bot en su equipo. Conserva al líder y los puestos del rival. |
+| B | Alternar entre salida normal e invertida en Batalla por equipos y Guerra de líderes. Las bases se intercambian en cada ronda. |
+| I | Copiar la plantilla al rival. Las opciones automáticas se fijan en las clases y criaturas que correspondían al equipo de origen. |
+| − / + · L3 / R3 | Elegir la criatura, dejarla en automático o desactivar la invocación. |
+| L / X | Cambiar el líder en Guerra de líderes. |
+| Coma / punto · L2 / R2 | Ajustar la serie de 1 a 21 rondas. |
+| Ctrl + C · Ctrl + V | Copiar tu formación o pegar un código o la tabla de una serie de CPU. |
+| R / Y · Intro / A | Restablecer la formación o empezar el combate. |
+
+Para repetir una formación otro día, pulsa **Copiar código** y guárdalo como texto. El código incluye mapa, modalidad, bases, rondas, líderes, clases, niveles e invocaciones. Fija la clase del primer puesto, aunque en otra sesión elijas un héroe diferente en la sala. Al pegarlo, puedes ajustar la formación antes de empezar o [simular la serie por comando](batallas-cpu-v292.md#simular-tu-formación).
+
+El visor recuerda la última alineación que pusiste en marcha para cada modalidad durante esta sesión. Puedes salir a mitad de una ronda. Los invitados, los perfiles, el oro, la experiencia y el historial de partidas jugadas se conservan.
+
+![Combate de cinco contra cinco en el visor de la CPU](cpu-combate.jpg)
+
+| En combate | Teclado y ratón | Mando |
+| --- | --- | --- |
+| Seguir a un luchador vivo | Clic en el personaje, en su fila o en su número del mapa. También sirven 1 a 9 y 0 para el décimo puesto. | L1 / R1 |
+| Pasar al anterior o siguiente | ← → | L1 / R1 |
+| Alternar cámara automática | C | X |
+| Girar alrededor del luchador | Arrastrar con el botón derecho o usar A / D | Stick derecho |
+| Acercar, alejar o volver a la distancia inicial | Rueda o clic central | — |
+| Pausar o reanudar | Espacio | A |
+| Avanzar un cuadro durante la pausa | F | L3 |
+| Reducir o aumentar la velocidad | ↓ ↑ | Cruceta abajo o arriba |
+| Ver el marcador o el mapa | Tab o M | Y o Select |
+| Ocultar o recuperar la interfaz | H | R3 |
+| Cerrar una vista o volver a la alineación | Esc | B |
+
+La velocidad va de 0,25× a 4×. Cada cuadro de combate avanza 1/60 de segundo. A más de 1× se silencian los efectos de los golpes. La cámara automática busca los intercambios de golpes y la lucha por el objetivo. Al girarla o elegir un personaje, pasas a control manual. Si cae el luchador que elegiste, la cámara busca a un compañero vivo y muestra cuánto falta para que reaparezca. Si todo el equipo ha caído, sigue a otro luchador con vida. Vuelve al personaje al reaparecer y conserva tu elección al cambiar de ronda. En Guerra de gólems, los caídos esperan hasta la siguiente ronda. Puedes elegir otro puesto en cualquier momento o pulsar **C** para volver a la cámara automática.
+
+Con **M / Select** puedes seguir las dos formaciones en el mapa táctico. Cada fila muestra la vida, la armadura, el movimiento actual y el objetivo del bot. El encabezado del equipo indica el puesto del líder o del portador de la espada. «Panzer de 10» es la criatura invocada por el puesto 10. «Suelo firme» indica que el personaje está intentando salir de la lava. Si hay varios luchadores en el mismo punto, pulsa la fila del que quieras seguir. Puedes hacerlo con la partida en pausa.
+
+![Mapa de combate con los diez puestos y sus objetivos](cpu-mapa.jpg)
+
+Abre el [marcador de Draco](cpu-marcador.png) para ver un ejemplo de **Tab / Y**. El estado en dorado indica quién lleva la espada, quién es el líder o cuántos segundos de Caos quedan. En el juego, pulsa la fila de un luchador vivo para seguirlo.
+
+En los modos por equipo, **Asist.** cuenta las bajas de compañeros en las que el personaje que sigues hizo daño al rival durante los seis segundos anteriores. Una misma baja puede dar una asistencia a cada colaborador. El autor del último golpe recibe la baja.
+
+**Para editar los equipos en Brave**, abre el [registro de arena](resultados-cpu-v292.html) y pulsa **Preparar → Editar formación** o pega tu código de CPU con la tabla a la vista. Puedes [cambiar los equipos](batallas-cpu-v292.md#cambiar-los-equipos-en-brave), elegir el líder de cada lado y revisar si la clase puede reunir los CP para invocar a la criatura. Pulsa **Copiar código** y vuelve a **Jugar → Arena libre → Ctrl + V**.
+
+**Para revisar los movimientos**, pulsa **T / R1** o **Recorrido** en el resultado. Se detiene la cuenta y el juego guarda las rondas terminadas en un HTML. Sin cerrar el juego, pulsa **Ctrl + L** en Brave, pega la ruta con **Ctrl + V** y pulsa **Intro**. Elige un número en el plano o un nombre en la lista y pulsa **Seguir**. En **Momentos** puedes saltar a una baja, una invocación o al daño de un puesto. Prueba el [empate de Cage](recorridos-cpu-v292.html#arena-1?t=88.721&p=2&z=1) o elige **Recorrido** en el [registro de las 1.718 peleas](resultados-cpu-v292.html). La [guía de recorridos](batallas-cpu-v292.md#revisar-los-movimientos) incluye los controles, las carpetas de guardado y [una jugada por clase](batallas-cpu-v292.md#una-jugada-por-clase).
+
+**Para seguir una invocación**, pulsa un círculo pequeño en el plano o **Seguir** junto al nombre de la criatura. En **Momentos**, elige **Criatura de 10** para ver las invocaciones y los golpes de las criaturas del puesto 10. Prueba el [relevo de BlackPanzer en Cage](recorridos-cpu-v292.html#serie-refuerzos-6?t=16.9&p=10&z=1&u=1) con **Mayús + →** o abre [una de las 18 criaturas](batallas-cpu-v292.md#seguir-a-las-18-criaturas). **Volver** centra el plano en su dueño.
+
+**Para comparar la salida de los equipos**, abre [Icefield en el registro](resultados-cpu-v292.html#equipos-16?salidas). Cada columna corresponde a una pelea. Pulsa la cifra de daño de la ninja 07 y avanza al primer minuto. Usa **B** en el plano para cambiar de salida con el mismo puesto, tiempo y zoom. Al superar la duración de la otra pelea verás su final. Puedes probarlo en las 220 parejas de **Equipos → Comparar salidas**. Las bases de Guerra de gólems son fijas.
+
+**En una selección de partidas independientes**, también puedes cambiar de base con **B** si se han guardado ambas salidas de la misma formación de una ronda. Abre [Cage con el marcador 9–9](contra-arqueras-cpu-v292.html#20?t=76.1&p=8&z=1) y pulsa **Espacio** para ver la última baja. Pulsa **B** para comparar la salida normal.
+
+**En una serie que hayas guardado**, abre el recorrido y pulsa **B** o **Ver ronda** para comparar la primera ronda con la segunda, la tercera con la cuarta y así sucesivamente. Funciona en Batalla por equipos y Guerra de líderes cuando has guardado las dos rondas. Si la vuelta acaba antes, al pulsar **B** de nuevo recuperarás el instante de la ida. Puedes probarlo siguiendo a [la ninja 05 de Snake](recorridos-cpu-v292.html#serie-lideres-1?t=10&p=5&z=1).
+
+**Para analizar tu serie**, pulsa **S / L1** o **Copiar CSV** en el resultado. Se detiene la cuenta y se copian todas las rondas terminadas de esa serie, una fila por bot y ronda. Sin cerrar el juego, abre el [registro de arena](resultados-cpu-v292.html) y pulsa **Ctrl + V** con la tabla a la vista. En **Mi CSV**, filtra las partidas y pulsa **Resumen** para ver los promedios por puesto o clase. Pulsa **CSV** para descargar la selección. Una revancha o una serie nueva empieza con la tabla vacía.
+
+**Para repetir tu serie**, también puedes pegar la tabla copiada con **Ctrl + V** en **Arena libre**. Se recuperan las condiciones de la primera ronda, incluidos los líderes y las criaturas. Si el CSV contiene varias formaciones, ábrelo en Brave y elige **Mi CSV → Editar formación** en la partida que te interesa.
+
+Entre rondas hay seis segundos para leer el resultado. **Espacio / Select** detiene o reanuda la cuenta. **G / Y** alterna los datos de la ronda y de la serie y detiene la cuenta. **Intro / A** inicia la ronda siguiente.
+
+Al terminar una serie, el marcador muestra al ganador y suma el tiempo de combate de todas las rondas. Pulsa **G / Y** para consultar la última ronda por separado. En [este ejemplo de Snake](cpu-serie.png), el rojo ganó la última ronda y el azul se llevó la serie. Con **Intro / A** empiezas otra serie desde cero. También puedes volver a la alineación con **Esc / B** o ir a Modos con **F2**.
+
+Puedes ver un [5 vs 5 en Cage](cpu-v292.mp4), seguir la [espada dorada en Altar](cpu-altar-v292.mp4), revisar la [guerra de líderes en Snake](cpu-snake-v292.mp4) o [repetir las simulaciones](batallas-cpu-v292.md#repetir-las-simulaciones).
+
+Para estudiar una decisión de equipo, abre [la partida de Castle](cpu-castle-v292.mp4) o pega **equipos-36** en Arena libre y pulsa **7** durante el combate. El espadachín azul deja atrás la pelea e insiste en destruir el gólem maestro. En [Draco](cpu-draco-v292.mp4), pega **equipos-275** y sigue al espadachín azul con **5**. Cuando caiga, pulsa **9** para ver cómo la arquera de su equipo recupera la espada y acaba con el maestro.
+
 ### Batallas para uno a cuatro jugadores locales
 
 Si te enfrentas a un mago de la IA, observa cuándo termina de cargar la bola de fuego. Durante la recarga puede lanzar una bomba que rebota. Un golpe que interrumpa el hechizo obliga al mago a iniciar otra carga.
@@ -245,7 +327,32 @@ Con dos personas la pantalla se divide en dos. Con tres, la cuarta vista muestra
 
 ![Cuatro cámaras durante una batalla por equipos en Cage](arena-cuatro-jugadores.jpg)
 
-Si tienes bots aliados, abre el chat y usa **F1** para reuniros, **F2** para defender, **F3** para atacar o **F4** para dejar que decidan. Al terminar, **G / Y** cambia entre el marcador de ronda y el de serie. En el selector de Arena libre, **G / Y** abre el historial. Las batallas usan atributos base. Los premios se guardan por separado de las victorias de campaña.
+Al terminar, **G / Y** cambia entre el marcador de ronda y el de serie. Las batallas usan atributos base. Los premios se guardan por separado de las victorias de campaña.
+
+### Consultar las asistencias
+
+Resalta **Arena libre** en el menú **Jugar** y pulsa **G / Y**. Con **← →** puedes consultar el historial por clase, modalidad, mapa o ronda. La columna **ASIST.** suma las asistencias de tu perfil. En pantalla dividida, cada jugador con perfil propio guarda las suyas. Las exhibiciones de **CPU vs CPU** dejan el historial intacto.
+
+Un **0** significa que se registraron cero asistencias. Un **–** indica que no hay datos. Un total con asterisco, como **1\***, solo incluye las rondas que guardaron ese dato. Los resultados y premios de las partidas antiguas se conservan.
+
+En [este 5 vs 5 de Cage](arena-resultado.png), la ninja consiguió una baja, una asistencia y 43 de daño. El [historial del perfil](arena-historial.png) muestra cinco rondas. La primera se jugó antes de que se guardasen las asistencias. El total **1\*** corresponde a las cuatro siguientes.
+
+### Dar órdenes a los bots
+
+J1 dirige a los bots azules cuando juega en un equipo. En **CPU vs CPU** los dos bandos toman sus propias decisiones. Con al menos un bot aliado en tu equipo, abre el chat con **Intro** si juegas solo o **R** en pantalla dividida. La tecla de función envía la orden y cierra el chat. Con mando, abre el chat con **B**, elige una frase con la cruceta y confirma con **A**.
+
+| Tecla o mensaje | Qué hacen los aliados |
+| --- | --- |
+| **F1** · `/juntos` | Se reúnen con J1 e interceptan a quien se acerque. Si caes en Guerra de gólems, se reúnen con el compañero que estás mirando. |
+| **F2** · `/defensa` | En Batalla por equipos cubren al aliado con menor porcentaje de vida. Si todos caen, retoman la defensa al reaparecer. En Guerra de líderes protegen al líder azul. En Guerra de gólems defienden al maestro azul o al aliado que lleva la espada. |
+| **F3** · `/ataque` | En Batalla por equipos atacan al rival marcado. Usa **T** ya en combate para cambiarlo. Si marcas una criatura, verás su nombre y quién la invocó, por ejemplo [«Nak de Arquera 1»](arena-objetivo.png). En Guerra de líderes buscan al líder rojo. En Guerra de gólems van a por la espada, escoltan al portador azul o interceptan al rojo. |
+| **F4** · `/libre` | Cancelan la orden y vuelven a elegir sus objetivos. |
+
+**Si te disparan mientras te escoltan**, tus aliados dan prioridad al peligro más cercano. Si no hay rivales cerca, pueden responder al tirador que te alcanzó en los últimos tres segundos. Necesitan verlo y estar a 30 m o menos de él. Si una arquera ya había tensado el arco cuando le pediste que te siguiera, termina el disparo contra un rival o baja el arco antes de volver contigo. El mago conserva la carga de curación.
+
+**En Guerra de gólems**, si pides defensa del maestro, los bots interceptan al portador rival cuando tiene línea de tiro al maestro a 30 m o menos. Así pueden defenderlo incluso contra arcos, dagas y hechizos. El portador de la espada continúa hacia el maestro enemigo. En los últimos 30 segundos de Guerra de gólems, todos los bots se lanzan contra el maestro rival. Las órdenes dejan de desviar su ruta.
+
+[Compara F1 y F3 en vídeo](cpu-ordenes-v292.mp4) o [sigue al líder azul en Lava](ordenes-cpu-v292.html#197?t=3.9&p=5&z=1). En el visor de Brave, pulsa el botón **F3 · Ataque** para comparar cómo cambia la pelea si los aliados van por la líder roja. Con **B** recorres las estrategias disponibles sin perder el puesto ni el instante. En **Momentos → Órdenes** puedes saltar a cada cambio de objetivo. [Resultados de las 310 partidas con órdenes](batallas-cpu-v292.md#cómo-responden-a-las-órdenes).
 
 ## Duelo en PC
 

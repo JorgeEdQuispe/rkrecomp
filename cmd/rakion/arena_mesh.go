@@ -176,7 +176,7 @@ func uploadSurfaceModel(world string, pack *rkassets.XFS2, parts []rkassets.Cost
 		}
 		// Upload decoded pixels directly; PNG encoding a temporary file and
 		// decoding it again on the render thread adds no information.
-		needsHeight := finish != 0 && (-finish)%arenaAtlasFlag < arenaSky
+		needsHeight := !localTextures.baseOnly && finish != 0 && (-finish)%arenaAtlasFlag < arenaSky
 		albedo := albedos[b.texture]
 		if b.texture != "" && (albedo.ID == 0 || needsHeight && heights[b.texture].ID == 0) {
 			source := packs.Find(b.texture)

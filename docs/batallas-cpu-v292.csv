@@ -1,0 +1,411 @@
+Partida;Mapa;Modo;Salida;Participantes;Segundos;Resultado;Ganador;Puesto;Equipo;Clase;Nivel;Bajas;Muertes;Asistencias;Daño;Daño al objetivo;Invocaciones;Criaturas abatidas;Bendiciones;Vida;Armadura;Marcador;Ronda;Formación
+1;Cage;Batalla por equipos;Normal;10;91,81;Meta de bajas alcanzada;Azul;1;Azul;Mago;Veterano;0;3;2;299;0;1;0;2;125;125;10;1;cpu1-Cage-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+1;Cage;Batalla por equipos;Normal;10;91,81;Meta de bajas alcanzada;Azul;2;Rojo;Espadachín;Veterano;3;3;1;784;0;1;1;0;0;44;9;1;cpu1-Cage-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+1;Cage;Batalla por equipos;Normal;10;91,81;Meta de bajas alcanzada;Azul;3;Azul;Espadachín;Veterano;1;1;9;989;0;1;0;0;64;68;10;1;cpu1-Cage-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+1;Cage;Batalla por equipos;Normal;10;91,81;Meta de bajas alcanzada;Azul;4;Rojo;Ninja;Veterano;2;2;3;1148;0;1;3;0;94;84;9;1;cpu1-Cage-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+1;Cage;Batalla por equipos;Normal;10;91,81;Meta de bajas alcanzada;Azul;5;Azul;Ninja;Veterano;7;2;1;822;0;2;0;0;130;120;10;1;cpu1-Cage-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+1;Cage;Batalla por equipos;Normal;10;91,81;Meta de bajas alcanzada;Azul;6;Rojo;Arquera;Veterano;2;1;2;675;0;1;1;0;89;90;9;1;cpu1-Cage-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+1;Cage;Batalla por equipos;Normal;10;91,81;Meta de bajas alcanzada;Azul;7;Azul;Arquera;Veterano;1;1;2;772;0;2;2;0;112;112;10;1;cpu1-Cage-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+1;Cage;Batalla por equipos;Normal;10;91,81;Meta de bajas alcanzada;Azul;8;Rojo;Herrero;Veterano;0;2;3;724;0;1;1;0;125;128;9;1;cpu1-Cage-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+1;Cage;Batalla por equipos;Normal;10;91,81;Meta de bajas alcanzada;Azul;9;Azul;Herrero;Veterano;1;2;4;414;0;1;0;0;29;35;10;1;cpu1-Cage-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+1;Cage;Batalla por equipos;Normal;10;91,81;Meta de bajas alcanzada;Azul;10;Rojo;Mago;Veterano;2;2;1;472;0;1;0;0;89;89;9;1;cpu1-Cage-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+2;Cage;Todos contra todos;Individual;10;102,62;Meta de bajas alcanzada;Puesto 02;1;Puesto 01;Mago;Veterano;1;5;0;924;0;2;1;0;0;1;1;1;cpu1-Cage-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+2;Cage;Todos contra todos;Individual;10;102,62;Meta de bajas alcanzada;Puesto 02;2;Puesto 02;Espadachín;Veterano;5;2;0;1182;0;3;4;0;42;50;5;1;cpu1-Cage-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+2;Cage;Todos contra todos;Individual;10;102,62;Meta de bajas alcanzada;Puesto 02;3;Puesto 03;Ninja;Veterano;3;4;0;1394;0;2;2;0;70;60;3;1;cpu1-Cage-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+2;Cage;Todos contra todos;Individual;10;102,62;Meta de bajas alcanzada;Puesto 02;4;Puesto 04;Arquera;Veterano;3;2;0;1208;0;2;2;0;130;130;3;1;cpu1-Cage-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+2;Cage;Todos contra todos;Individual;10;102,62;Meta de bajas alcanzada;Puesto 02;5;Puesto 05;Herrero;Veterano;3;2;0;1149;0;2;3;0;180;180;3;1;cpu1-Cage-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+2;Cage;Todos contra todos;Individual;10;102,62;Meta de bajas alcanzada;Puesto 02;6;Puesto 06;Mago;Veterano;4;3;0;1336;0;2;5;0;111;111;4;1;cpu1-Cage-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+2;Cage;Todos contra todos;Individual;10;102,62;Meta de bajas alcanzada;Puesto 02;7;Puesto 07;Espadachín;Veterano;3;2;0;1183;0;4;3;0;14;104;3;1;cpu1-Cage-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+2;Cage;Todos contra todos;Individual;10;102,62;Meta de bajas alcanzada;Puesto 02;8;Puesto 08;Ninja;Veterano;1;3;0;1024;0;2;1;0;44;36;1;1;cpu1-Cage-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+2;Cage;Todos contra todos;Individual;10;102,62;Meta de bajas alcanzada;Puesto 02;9;Puesto 09;Arquera;Veterano;2;2;0;765;0;2;1;0;130;130;2;1;cpu1-Cage-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+2;Cage;Todos contra todos;Individual;10;102,62;Meta de bajas alcanzada;Puesto 02;10;Puesto 10;Herrero;Veterano;4;4;0;1177;0;2;0;0;166;180;4;1;cpu1-Cage-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+3;Cage;Guerra de líderes;Normal;10;19,32;Cayó el líder;Azul;1;Azul;Mago;Veterano;0;0;1;154;0;1;0;0;78;79;2;1;cpu1-Cage-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+3;Cage;Guerra de líderes;Normal;10;19,32;Cayó el líder;Azul;2;Rojo;Espadachín;Veterano;0;1;0;165;0;1;0;0;0;1;0;1;cpu1-Cage-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+3;Cage;Guerra de líderes;Normal;10;19,32;Cayó el líder;Azul;3;Azul;Espadachín;Veterano;2;0;0;118;0;1;0;0;51;56;2;1;cpu1-Cage-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+3;Cage;Guerra de líderes;Normal;10;19,32;Cayó el líder;Azul;4;Rojo;Ninja;Veterano;0;1;0;430;0;1;0;0;130;120;0;1;cpu1-Cage-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+3;Cage;Guerra de líderes;Normal;10;19,32;Cayó el líder;Azul;5;Azul;Ninja;Veterano;0;0;2;186;0;1;0;0;104;96;2;1;cpu1-Cage-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+3;Cage;Guerra de líderes;Normal;10;19,32;Cayó el líder;Azul;6;Rojo;Arquera;Veterano;0;0;0;297;0;1;0;0;20;25;0;1;cpu1-Cage-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+3;Cage;Guerra de líderes;Normal;10;19,32;Cayó el líder;Azul;7;Azul;Arquera;Veterano;0;0;1;34;0;1;0;0;97;98;2;1;cpu1-Cage-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+3;Cage;Guerra de líderes;Normal;10;19,32;Cayó el líder;Azul;8;Rojo;Herrero;Veterano;0;0;0;85;0;1;1;0;169;169;0;1;cpu1-Cage-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+3;Cage;Guerra de líderes;Normal;10;19,32;Cayó el líder;Azul;9;Azul;Herrero;Veterano;0;0;2;390;0;1;0;0;45;49;2;1;cpu1-Cage-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+3;Cage;Guerra de líderes;Normal;10;19,32;Cayó el líder;Azul;10;Rojo;Mago;Veterano;0;0;0;15;0;1;1;0;125;125;0;1;cpu1-Cage-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+4;Icefield;Batalla por equipos;Normal;10;93,57;Meta de bajas alcanzada;Rojo;1;Azul;Espadachín;Veterano;1;2;2;519;0;2;2;0;0;5;5;1;cpu1-Icefield-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+4;Icefield;Batalla por equipos;Normal;10;93,57;Meta de bajas alcanzada;Rojo;2;Rojo;Arquera;Veterano;4;0;4;638;0;1;0;0;76;76;10;1;cpu1-Icefield-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+4;Icefield;Batalla por equipos;Normal;10;93,57;Meta de bajas alcanzada;Rojo;3;Azul;Arquera;Veterano;1;2;1;477;0;1;2;0;130;130;5;1;cpu1-Icefield-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+4;Icefield;Batalla por equipos;Normal;10;93,57;Meta de bajas alcanzada;Rojo;4;Rojo;Mago;Veterano;1;2;0;478;0;1;0;0;111;111;10;1;cpu1-Icefield-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+4;Icefield;Batalla por equipos;Normal;10;93,57;Meta de bajas alcanzada;Rojo;5;Azul;Mago;Veterano;1;5;1;331;0;1;0;0;89;89;5;1;cpu1-Icefield-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+4;Icefield;Batalla por equipos;Normal;10;93,57;Meta de bajas alcanzada;Rojo;6;Rojo;Ninja;Veterano;2;2;4;915;0;2;1;0;130;120;10;1;cpu1-Icefield-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+4;Icefield;Batalla por equipos;Normal;10;93,57;Meta de bajas alcanzada;Rojo;7;Azul;Ninja;Veterano;0;1;2;916;0;1;2;0;130;120;5;1;cpu1-Icefield-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+4;Icefield;Batalla por equipos;Normal;10;93,57;Meta de bajas alcanzada;Rojo;8;Rojo;Herrero;Veterano;2;1;5;597;0;3;2;0;180;180;10;1;cpu1-Icefield-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+4;Icefield;Batalla por equipos;Normal;10;93,57;Meta de bajas alcanzada;Rojo;9;Azul;Herrero;Veterano;2;0;1;390;0;1;2;0;29;39;5;1;cpu1-Icefield-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+4;Icefield;Batalla por equipos;Normal;10;93,57;Meta de bajas alcanzada;Rojo;10;Rojo;Espadachín;Veterano;1;0;6;923;0;2;2;0;58;63;10;1;cpu1-Icefield-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+5;Icefield;Guerra de gólems;Normal;10;70,95;Equipo eliminado;Azul;1;Azul;Espadachín;Veterano;1;0;3;245;75;1;0;0;104;108;4;1;cpu1-Icefield-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+5;Icefield;Guerra de gólems;Normal;10;70,95;Equipo eliminado;Azul;2;Rojo;Arquera;Veterano;1;1;0;42;13;1;1;0;0;6;1;1;cpu1-Icefield-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+5;Icefield;Guerra de gólems;Normal;10;70,95;Equipo eliminado;Azul;3;Azul;Arquera;Veterano;2;0;1;108;34;1;0;0;130;130;4;1;cpu1-Icefield-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+5;Icefield;Guerra de gólems;Normal;10;70,95;Equipo eliminado;Azul;4;Rojo;Mago;Veterano;0;1;1;277;103;1;0;1;0;1;1;1;cpu1-Icefield-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+5;Icefield;Guerra de gólems;Normal;10;70,95;Equipo eliminado;Azul;5;Azul;Mago;Veterano;0;0;3;186;49;1;0;0;103;103;4;1;cpu1-Icefield-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+5;Icefield;Guerra de gólems;Normal;10;70,95;Equipo eliminado;Azul;6;Rojo;Ninja;Veterano;0;1;1;255;161;1;0;0;0;0;1;1;cpu1-Icefield-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+5;Icefield;Guerra de gólems;Normal;10;70,95;Equipo eliminado;Azul;7;Azul;Ninja;Veterano;0;1;0;597;161;1;0;0;0;0;4;1;cpu1-Icefield-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+5;Icefield;Guerra de gólems;Normal;10;70,95;Equipo eliminado;Azul;8;Rojo;Herrero;Veterano;0;1;0;222;222;1;1;0;0;5;1;1;cpu1-Icefield-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+5;Icefield;Guerra de gólems;Normal;10;70,95;Equipo eliminado;Azul;9;Azul;Herrero;Veterano;1;0;3;190;90;1;0;0;164;164;4;1;cpu1-Icefield-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+5;Icefield;Guerra de gólems;Normal;10;70,95;Equipo eliminado;Azul;10;Rojo;Espadachín;Veterano;0;1;1;320;203;1;0;0;0;0;1;1;cpu1-Icefield-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+6;Castle;Batalla por equipos;Normal;10;87,80;Meta de bajas alcanzada;Rojo;1;Azul;Ninja;Veterano;2;2;3;573;0;1;0;0;130;120;6;1;cpu1-Castle-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+6;Castle;Batalla por equipos;Normal;10;87,80;Meta de bajas alcanzada;Rojo;2;Rojo;Mago;Veterano;2;1;2;291;0;1;1;0;125;125;10;1;cpu1-Castle-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+6;Castle;Batalla por equipos;Normal;10;87,80;Meta de bajas alcanzada;Rojo;3;Azul;Mago;Veterano;0;2;2;261;0;1;0;0;125;125;6;1;cpu1-Castle-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+6;Castle;Batalla por equipos;Normal;10;87,80;Meta de bajas alcanzada;Rojo;4;Rojo;Arquera;Veterano;2;0;7;722;0;1;0;0;117;118;10;1;cpu1-Castle-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+6;Castle;Batalla por equipos;Normal;10;87,80;Meta de bajas alcanzada;Rojo;5;Azul;Arquera;Veterano;3;1;0;513;0;1;0;0;130;130;6;1;cpu1-Castle-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+6;Castle;Batalla por equipos;Normal;10;87,80;Meta de bajas alcanzada;Rojo;6;Rojo;Espadachín;Veterano;1;1;6;442;0;1;0;0;66;68;10;1;cpu1-Castle-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+6;Castle;Batalla por equipos;Normal;10;87,80;Meta de bajas alcanzada;Rojo;7;Azul;Espadachín;Veterano;0;3;4;379;0;1;0;0;0;10;6;1;cpu1-Castle-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+6;Castle;Batalla por equipos;Normal;10;87,80;Meta de bajas alcanzada;Rojo;8;Rojo;Herrero;Veterano;3;2;5;679;0;1;0;0;167;168;10;1;cpu1-Castle-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+6;Castle;Batalla por equipos;Normal;10;87,80;Meta de bajas alcanzada;Rojo;9;Azul;Herrero;Veterano;1;2;1;247;0;1;0;0;180;180;6;1;cpu1-Castle-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+6;Castle;Batalla por equipos;Normal;10;87,80;Meta de bajas alcanzada;Rojo;10;Rojo;Ninja;Veterano;2;2;7;888;0;1;0;0;130;120;10;1;cpu1-Castle-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+7;Castle;Guerra de gólems;Normal;10;51,05;Equipo eliminado;Azul;1;Azul;Ninja;Veterano;0;1;0;241;46;1;0;0;0;0;5;1;cpu1-Castle-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+7;Castle;Guerra de gólems;Normal;10;51,05;Equipo eliminado;Azul;2;Rojo;Mago;Veterano;1;1;0;278;55;1;1;0;0;3;1;1;cpu1-Castle-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+7;Castle;Guerra de gólems;Normal;10;51,05;Equipo eliminado;Azul;3;Azul;Mago;Veterano;0;0;0;129;87;1;0;0;125;125;5;1;cpu1-Castle-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+7;Castle;Guerra de gólems;Normal;10;51,05;Equipo eliminado;Azul;4;Rojo;Arquera;Veterano;0;1;1;151;74;1;0;0;0;1;1;1;cpu1-Castle-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+7;Castle;Guerra de gólems;Normal;10;51,05;Equipo eliminado;Azul;5;Azul;Arquera;Veterano;2;0;0;329;329;1;0;0;130;130;5;1;cpu1-Castle-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+7;Castle;Guerra de gólems;Normal;10;51,05;Equipo eliminado;Azul;6;Rojo;Espadachín;Veterano;0;1;1;429;116;1;0;0;0;1;1;1;cpu1-Castle-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+7;Castle;Guerra de gólems;Normal;10;51,05;Equipo eliminado;Azul;7;Azul;Espadachín;Veterano;3;0;1;556;233;1;0;0;17;21;5;1;cpu1-Castle-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+7;Castle;Guerra de gólems;Normal;10;51,05;Equipo eliminado;Azul;8;Rojo;Herrero;Veterano;0;1;1;370;105;1;0;0;0;2;1;1;cpu1-Castle-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+7;Castle;Guerra de gólems;Normal;10;51,05;Equipo eliminado;Azul;9;Azul;Herrero;Veterano;0;0;4;485;141;1;0;0;7;0;5;1;cpu1-Castle-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+7;Castle;Guerra de gólems;Normal;10;51,05;Equipo eliminado;Azul;10;Rojo;Ninja;Veterano;0;1;0;90;90;1;1;0;0;0;1;1;cpu1-Castle-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+8;Tomb;Batalla por equipos;Normal;10;71,72;Meta de bajas alcanzada;Rojo;1;Azul;Arquera;Veterano;2;1;4;750;0;3;3;0;85;88;8;1;cpu1-Tomb-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+8;Tomb;Batalla por equipos;Normal;10;71,72;Meta de bajas alcanzada;Rojo;2;Rojo;Ninja;Veterano;3;1;6;1072;0;3;2;0;130;120;10;1;cpu1-Tomb-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+8;Tomb;Batalla por equipos;Normal;10;71,72;Meta de bajas alcanzada;Rojo;3;Azul;Ninja;Veterano;2;2;4;1126;0;2;2;0;25;20;8;1;cpu1-Tomb-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+8;Tomb;Batalla por equipos;Normal;10;71,72;Meta de bajas alcanzada;Rojo;4;Rojo;Espadachín;Veterano;3;2;3;695;0;2;3;0;65;72;10;1;cpu1-Tomb-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+8;Tomb;Batalla por equipos;Normal;10;71,72;Meta de bajas alcanzada;Rojo;5;Azul;Espadachín;Veterano;3;2;1;736;0;2;1;0;128;130;8;1;cpu1-Tomb-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+8;Tomb;Batalla por equipos;Normal;10;71,72;Meta de bajas alcanzada;Rojo;6;Rojo;Mago;Veterano;1;2;3;576;0;1;0;1;125;125;10;1;cpu1-Tomb-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+8;Tomb;Batalla por equipos;Normal;10;71,72;Meta de bajas alcanzada;Rojo;7;Azul;Mago;Veterano;0;3;2;441;0;1;1;0;0;3;8;1;cpu1-Tomb-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+8;Tomb;Batalla por equipos;Normal;10;71,72;Meta de bajas alcanzada;Rojo;8;Rojo;Herrero;Veterano;0;2;5;901;0;1;1;0;54;63;10;1;cpu1-Tomb-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+8;Tomb;Batalla por equipos;Normal;10;71,72;Meta de bajas alcanzada;Rojo;9;Azul;Herrero;Veterano;1;2;4;571;0;1;1;0;180;180;8;1;cpu1-Tomb-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+8;Tomb;Batalla por equipos;Normal;10;71,72;Meta de bajas alcanzada;Rojo;10;Rojo;Arquera;Veterano;3;1;2;716;0;2;1;0;130;130;10;1;cpu1-Tomb-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+9;Tomb;Todos contra todos;Individual;10;78,70;Meta de bajas alcanzada;Puesto 10;1;Puesto 01;Arquera;Veterano;3;1;0;1126;0;3;1;0;9;12;3;1;cpu1-Tomb-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+9;Tomb;Todos contra todos;Individual;10;78,70;Meta de bajas alcanzada;Puesto 10;2;Puesto 02;Ninja;Veterano;4;3;0;1240;0;4;1;0;130;120;4;1;cpu1-Tomb-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+9;Tomb;Todos contra todos;Individual;10;78,70;Meta de bajas alcanzada;Puesto 10;3;Puesto 03;Espadachín;Veterano;2;3;0;1156;0;2;1;0;136;150;2;1;cpu1-Tomb-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+9;Tomb;Todos contra todos;Individual;10;78,70;Meta de bajas alcanzada;Puesto 10;4;Puesto 04;Mago;Veterano;1;2;0;473;0;1;2;0;125;125;1;1;cpu1-Tomb-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+9;Tomb;Todos contra todos;Individual;10;78,70;Meta de bajas alcanzada;Puesto 10;5;Puesto 05;Herrero;Veterano;3;3;0;931;0;2;3;0;0;6;3;1;cpu1-Tomb-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+9;Tomb;Todos contra todos;Individual;10;78,70;Meta de bajas alcanzada;Puesto 10;6;Puesto 06;Arquera;Veterano;2;2;0;715;0;1;3;0;58;58;2;1;cpu1-Tomb-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+9;Tomb;Todos contra todos;Individual;10;78,70;Meta de bajas alcanzada;Puesto 10;7;Puesto 07;Ninja;Veterano;2;3;0;1121;0;3;3;0;130;120;2;1;cpu1-Tomb-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+9;Tomb;Todos contra todos;Individual;10;78,70;Meta de bajas alcanzada;Puesto 10;8;Puesto 08;Espadachín;Veterano;1;4;0;1042;0;2;2;0;0;1;1;1;cpu1-Tomb-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+9;Tomb;Todos contra todos;Individual;10;78,70;Meta de bajas alcanzada;Puesto 10;9;Puesto 09;Mago;Veterano;2;2;0;458;0;1;0;0;125;125;2;1;cpu1-Tomb-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+9;Tomb;Todos contra todos;Individual;10;78,70;Meta de bajas alcanzada;Puesto 10;10;Puesto 10;Herrero;Veterano;5;2;0;1469;0;2;4;0;102;104;5;1;cpu1-Tomb-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+10;Tomb;Guerra de líderes;Normal;10;12,32;Cayó el líder;Azul;1;Azul;Arquera;Veterano;0;0;1;103;0;1;0;0;93;96;1;1;cpu1-Tomb-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+10;Tomb;Guerra de líderes;Normal;10;12,32;Cayó el líder;Azul;2;Rojo;Ninja;Veterano;0;1;0;184;0;1;0;0;0;0;1;1;cpu1-Tomb-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+10;Tomb;Guerra de líderes;Normal;10;12,32;Cayó el líder;Azul;3;Azul;Ninja;Veterano;0;0;1;349;0;1;1;0;101;92;1;1;cpu1-Tomb-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+10;Tomb;Guerra de líderes;Normal;10;12,32;Cayó el líder;Azul;4;Rojo;Espadachín;Veterano;0;0;1;149;0;1;0;0;138;139;1;1;cpu1-Tomb-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+10;Tomb;Guerra de líderes;Normal;10;12,32;Cayó el líder;Azul;5;Azul;Espadachín;Veterano;0;1;0;0;0;1;0;0;0;6;1;1;cpu1-Tomb-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+10;Tomb;Guerra de líderes;Normal;10;12,32;Cayó el líder;Azul;6;Rojo;Mago;Veterano;1;0;0;120;0;1;0;0;125;125;1;1;cpu1-Tomb-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+10;Tomb;Guerra de líderes;Normal;10;12,32;Cayó el líder;Azul;7;Azul;Mago;Veterano;0;0;0;0;0;1;0;0;125;125;1;1;cpu1-Tomb-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+10;Tomb;Guerra de líderes;Normal;10;12,32;Cayó el líder;Azul;8;Rojo;Herrero;Veterano;0;0;1;50;0;1;0;0;180;180;1;1;cpu1-Tomb-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+10;Tomb;Guerra de líderes;Normal;10;12,32;Cayó el líder;Azul;9;Azul;Herrero;Veterano;1;0;0;114;0;1;0;0;64;70;1;1;cpu1-Tomb-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+10;Tomb;Guerra de líderes;Normal;10;12,32;Cayó el líder;Azul;10;Rojo;Arquera;Veterano;0;0;0;145;0;1;0;0;130;130;1;1;cpu1-Tomb-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+11;Tomb;Guerra de gólems;Normal;10;45,48;Equipo eliminado;Rojo;1;Azul;Arquera;Veterano;1;1;0;333;111;1;0;0;0;2;1;1;cpu1-Tomb-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+11;Tomb;Guerra de gólems;Normal;10;45,48;Equipo eliminado;Rojo;2;Rojo;Ninja;Veterano;1;0;3;264;101;1;0;0;30;24;5;1;cpu1-Tomb-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+11;Tomb;Guerra de gólems;Normal;10;45,48;Equipo eliminado;Rojo;3;Azul;Ninja;Veterano;0;1;0;245;0;1;0;0;0;0;1;1;cpu1-Tomb-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+11;Tomb;Guerra de gólems;Normal;10;45,48;Equipo eliminado;Rojo;4;Rojo;Espadachín;Veterano;0;1;5;309;50;1;0;0;0;2;5;1;cpu1-Tomb-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+11;Tomb;Guerra de gólems;Normal;10;45,48;Equipo eliminado;Rojo;5;Azul;Espadachín;Veterano;0;1;0;256;174;1;0;0;0;3;1;1;cpu1-Tomb-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+11;Tomb;Guerra de gólems;Normal;10;45,48;Equipo eliminado;Rojo;6;Rojo;Mago;Veterano;2;0;2;228;0;1;0;1;55;57;5;1;cpu1-Tomb-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+11;Tomb;Guerra de gólems;Normal;10;45,48;Equipo eliminado;Rojo;7;Azul;Mago;Veterano;0;1;0;9;9;1;1;0;0;3;1;1;cpu1-Tomb-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+11;Tomb;Guerra de gólems;Normal;10;45,48;Equipo eliminado;Rojo;8;Rojo;Herrero;Veterano;1;0;4;276;60;1;0;0;117;120;5;1;cpu1-Tomb-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+11;Tomb;Guerra de gólems;Normal;10;45,48;Equipo eliminado;Rojo;9;Azul;Herrero;Veterano;0;1;0;271;0;1;0;0;0;7;1;1;cpu1-Tomb-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+11;Tomb;Guerra de gólems;Normal;10;45,48;Equipo eliminado;Rojo;10;Rojo;Arquera;Veterano;1;0;4;398;142;1;0;0;122;98;5;1;cpu1-Tomb-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+12;Draco;Guerra de gólems;Normal;10;66,80;Gólem maestro destruido;Azul;1;Azul;Herrero;Veterano;1;0;1;502;269;2;2;0;129;129;2;1;cpu1-Draco-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+12;Draco;Guerra de gólems;Normal;10;66,80;Gólem maestro destruido;Azul;2;Rojo;Mago;Veterano;2;0;1;275;55;2;0;2;81;59;3;1;cpu1-Draco-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+12;Draco;Guerra de gólems;Normal;10;66,80;Gólem maestro destruido;Azul;3;Azul;Mago;Veterano;1;1;0;358;0;1;1;0;0;5;2;1;cpu1-Draco-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+12;Draco;Guerra de gólems;Normal;10;66,80;Gólem maestro destruido;Azul;4;Rojo;Espadachín;Veterano;0;0;2;295;100;1;1;0;34;40;3;1;cpu1-Draco-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+12;Draco;Guerra de gólems;Normal;10;66,80;Gólem maestro destruido;Azul;5;Azul;Espadachín;Veterano;0;0;2;644;232;1;2;0;138;138;2;1;cpu1-Draco-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+12;Draco;Guerra de gólems;Normal;10;66,80;Gólem maestro destruido;Azul;6;Rojo;Ninja;Veterano;0;1;0;246;115;1;4;0;0;0;3;1;cpu1-Draco-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+12;Draco;Guerra de gólems;Normal;10;66,80;Gólem maestro destruido;Azul;7;Azul;Ninja;Veterano;0;1;1;709;115;1;3;0;0;0;2;1;cpu1-Draco-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+12;Draco;Guerra de gólems;Normal;10;66,80;Gólem maestro destruido;Azul;8;Rojo;Arquera;Veterano;1;0;2;491;72;2;1;0;94;97;3;1;cpu1-Draco-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+12;Draco;Guerra de gólems;Normal;10;66,80;Gólem maestro destruido;Azul;9;Azul;Arquera;Veterano;0;1;0;174;84;1;1;0;0;3;2;1;cpu1-Draco-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+12;Draco;Guerra de gólems;Normal;10;66,80;Gólem maestro destruido;Azul;10;Rojo;Herrero;Veterano;0;1;0;264;30;1;0;0;0;3;3;1;cpu1-Draco-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+13;Snake;Batalla por equipos;Normal;10;42,87;Meta de bajas alcanzada;Azul;1;Azul;Mago;Veterano;0;0;7;607;0;1;1;0;113;114;10;1;cpu1-Snake-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+13;Snake;Batalla por equipos;Normal;10;42,87;Meta de bajas alcanzada;Azul;2;Rojo;Ninja;Veterano;0;2;2;295;0;1;0;0;130;120;4;1;cpu1-Snake-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+13;Snake;Batalla por equipos;Normal;10;42,87;Meta de bajas alcanzada;Azul;3;Azul;Ninja;Veterano;3;1;5;969;0;2;2;0;130;120;10;1;cpu1-Snake-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+13;Snake;Batalla por equipos;Normal;10;42,87;Meta de bajas alcanzada;Azul;4;Rojo;Herrero;Veterano;1;2;2;403;0;1;2;0;0;2;4;1;cpu1-Snake-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+13;Snake;Batalla por equipos;Normal;10;42,87;Meta de bajas alcanzada;Azul;5;Azul;Herrero;Veterano;1;1;8;567;0;1;1;0;180;180;10;1;cpu1-Snake-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+13;Snake;Batalla por equipos;Normal;10;42,87;Meta de bajas alcanzada;Azul;6;Rojo;Espadachín;Veterano;1;2;2;310;0;1;1;0;0;2;4;1;cpu1-Snake-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+13;Snake;Batalla por equipos;Normal;10;42,87;Meta de bajas alcanzada;Azul;7;Azul;Espadachín;Veterano;2;2;7;691;0;2;0;0;0;2;10;1;cpu1-Snake-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+13;Snake;Batalla por equipos;Normal;10;42,87;Meta de bajas alcanzada;Azul;8;Rojo;Arquera;Veterano;2;2;2;631;0;2;2;0;0;0;4;1;cpu1-Snake-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+13;Snake;Batalla por equipos;Normal;10;42,87;Meta de bajas alcanzada;Azul;9;Azul;Arquera;Veterano;4;0;5;590;0;1;0;0;130;130;10;1;cpu1-Snake-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+13;Snake;Batalla por equipos;Normal;10;42,87;Meta de bajas alcanzada;Azul;10;Rojo;Mago;Veterano;0;2;1;177;0;1;0;0;125;125;4;1;cpu1-Snake-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+14;Snake;Todos contra todos;Individual;10;74,95;Meta de bajas alcanzada;Puesto 04;1;Puesto 01;Mago;Veterano;2;1;0;578;0;2;1;1;125;125;2;1;cpu1-Snake-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+14;Snake;Todos contra todos;Individual;10;74,95;Meta de bajas alcanzada;Puesto 04;2;Puesto 02;Ninja;Veterano;2;2;0;1008;0;3;2;0;52;120;2;1;cpu1-Snake-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+14;Snake;Todos contra todos;Individual;10;74,95;Meta de bajas alcanzada;Puesto 04;3;Puesto 03;Herrero;Veterano;1;2;0;819;0;2;4;0;180;180;1;1;cpu1-Snake-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+14;Snake;Todos contra todos;Individual;10;74,95;Meta de bajas alcanzada;Puesto 04;4;Puesto 04;Espadachín;Veterano;5;2;0;1207;0;2;2;0;122;122;5;1;cpu1-Snake-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+14;Snake;Todos contra todos;Individual;10;74,95;Meta de bajas alcanzada;Puesto 04;5;Puesto 05;Arquera;Veterano;2;3;0;843;0;2;3;0;130;130;2;1;cpu1-Snake-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+14;Snake;Todos contra todos;Individual;10;74,95;Meta de bajas alcanzada;Puesto 04;6;Puesto 06;Mago;Veterano;0;3;0;690;0;1;1;0;125;125;0;1;cpu1-Snake-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+14;Snake;Todos contra todos;Individual;10;74,95;Meta de bajas alcanzada;Puesto 04;7;Puesto 07;Ninja;Veterano;4;2;0;1258;0;4;2;0;94;87;4;1;cpu1-Snake-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+14;Snake;Todos contra todos;Individual;10;74,95;Meta de bajas alcanzada;Puesto 04;8;Puesto 08;Herrero;Veterano;2;3;0;806;0;3;1;0;0;2;2;1;cpu1-Snake-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+14;Snake;Todos contra todos;Individual;10;74,95;Meta de bajas alcanzada;Puesto 04;9;Puesto 09;Espadachín;Veterano;3;1;0;954;0;2;4;0;73;75;3;1;cpu1-Snake-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+14;Snake;Todos contra todos;Individual;10;74,95;Meta de bajas alcanzada;Puesto 04;10;Puesto 10;Arquera;Veterano;1;3;0;599;0;1;0;0;72;75;1;1;cpu1-Snake-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+15;Snake;Guerra de líderes;Normal;10;11,45;Cayó el líder;Azul;1;Azul;Mago;Veterano;0;0;1;66;0;1;0;0;55;57;1;1;cpu1-Snake-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+15;Snake;Guerra de líderes;Normal;10;11,45;Cayó el líder;Azul;2;Rojo;Ninja;Veterano;0;1;0;75;0;1;0;0;0;0;0;1;cpu1-Snake-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+15;Snake;Guerra de líderes;Normal;10;11,45;Cayó el líder;Azul;3;Azul;Ninja;Veterano;0;0;1;46;0;1;0;0;58;51;1;1;cpu1-Snake-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+15;Snake;Guerra de líderes;Normal;10;11,45;Cayó el líder;Azul;4;Rojo;Herrero;Veterano;0;0;0;90;0;1;0;0;180;180;0;1;cpu1-Snake-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+15;Snake;Guerra de líderes;Normal;10;11,45;Cayó el líder;Azul;5;Azul;Herrero;Veterano;1;0;0;28;0;1;0;0;180;180;1;1;cpu1-Snake-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+15;Snake;Guerra de líderes;Normal;10;11,45;Cayó el líder;Azul;6;Rojo;Espadachín;Veterano;0;0;0;75;0;1;0;0;150;150;0;1;cpu1-Snake-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+15;Snake;Guerra de líderes;Normal;10;11,45;Cayó el líder;Azul;7;Azul;Espadachín;Veterano;0;0;1;82;0;1;0;0;136;136;1;1;cpu1-Snake-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+15;Snake;Guerra de líderes;Normal;10;11,45;Cayó el líder;Azul;8;Rojo;Arquera;Veterano;0;0;0;72;0;1;0;0;130;130;0;1;cpu1-Snake-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+15;Snake;Guerra de líderes;Normal;10;11,45;Cayó el líder;Azul;9;Azul;Arquera;Veterano;0;0;1;28;0;1;0;0;92;93;1;1;cpu1-Snake-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+15;Snake;Guerra de líderes;Normal;10;11,45;Cayó el líder;Azul;10;Rojo;Mago;Veterano;0;0;0;70;0;1;0;0;125;125;0;1;cpu1-Snake-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+16;Snake;Guerra de gólems;Normal;10;29,98;Equipo eliminado;Azul;1;Azul;Mago;Veterano;1;0;1;209;0;1;0;0;56;58;5;1;cpu1-Snake-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+16;Snake;Guerra de gólems;Normal;10;29,98;Equipo eliminado;Azul;2;Rojo;Ninja;Veterano;1;1;0;192;0;1;0;0;0;0;1;1;cpu1-Snake-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+16;Snake;Guerra de gólems;Normal;10;29,98;Equipo eliminado;Azul;3;Azul;Ninja;Veterano;3;0;1;284;0;1;0;0;100;92;5;1;cpu1-Snake-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+16;Snake;Guerra de gólems;Normal;10;29,98;Equipo eliminado;Azul;4;Rojo;Herrero;Veterano;0;1;0;201;0;1;0;0;0;4;1;1;cpu1-Snake-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+16;Snake;Guerra de gólems;Normal;10;29,98;Equipo eliminado;Azul;5;Azul;Herrero;Veterano;1;0;2;433;0;1;0;0;70;54;5;1;cpu1-Snake-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+16;Snake;Guerra de gólems;Normal;10;29,98;Equipo eliminado;Azul;6;Rojo;Espadachín;Veterano;0;1;0;85;0;1;0;0;0;2;1;1;cpu1-Snake-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+16;Snake;Guerra de gólems;Normal;10;29,98;Equipo eliminado;Azul;7;Azul;Espadachín;Veterano;0;1;1;129;0;1;0;0;0;8;5;1;cpu1-Snake-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+16;Snake;Guerra de gólems;Normal;10;29,98;Equipo eliminado;Azul;8;Rojo;Arquera;Veterano;0;1;1;272;0;1;0;0;0;9;1;1;cpu1-Snake-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+16;Snake;Guerra de gólems;Normal;10;29,98;Equipo eliminado;Azul;9;Azul;Arquera;Veterano;0;0;3;349;0;1;0;0;98;98;5;1;cpu1-Snake-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+16;Snake;Guerra de gólems;Normal;10;29,98;Equipo eliminado;Azul;10;Rojo;Mago;Veterano;0;1;0;216;0;1;0;0;0;1;1;1;cpu1-Snake-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+17;Altar;Batalla por equipos;Normal;10;60,93;Meta de bajas alcanzada;Azul;1;Azul;Espadachín;Veterano;0;2;6;616;0;1;0;0;136;150;10;1;cpu1-Altar-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+17;Altar;Batalla por equipos;Normal;10;60,93;Meta de bajas alcanzada;Azul;2;Rojo;Herrero;Veterano;1;2;3;323;0;2;0;0;180;180;8;1;cpu1-Altar-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+17;Altar;Batalla por equipos;Normal;10;60,93;Meta de bajas alcanzada;Azul;3;Azul;Herrero;Veterano;1;3;4;343;0;1;0;0;180;180;10;1;cpu1-Altar-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+17;Altar;Batalla por equipos;Normal;10;60,93;Meta de bajas alcanzada;Azul;4;Rojo;Ninja;Veterano;5;3;3;1130;0;2;2;0;0;26;8;1;cpu1-Altar-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+17;Altar;Batalla por equipos;Normal;10;60,93;Meta de bajas alcanzada;Azul;5;Azul;Ninja;Veterano;7;1;2;1206;0;2;4;0;73;92;10;1;cpu1-Altar-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+17;Altar;Batalla por equipos;Normal;10;60,93;Meta de bajas alcanzada;Azul;6;Rojo;Mago;Veterano;0;2;3;233;0;1;0;0;125;125;8;1;cpu1-Altar-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+17;Altar;Batalla por equipos;Normal;10;60,93;Meta de bajas alcanzada;Azul;7;Azul;Mago;Veterano;1;1;4;554;0;1;0;0;60;74;10;1;cpu1-Altar-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+17;Altar;Batalla por equipos;Normal;10;60,93;Meta de bajas alcanzada;Azul;8;Rojo;Arquera;Veterano;1;0;6;698;0;1;0;0;116;130;8;1;cpu1-Altar-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+17;Altar;Batalla por equipos;Normal;10;60,93;Meta de bajas alcanzada;Azul;9;Azul;Arquera;Veterano;1;1;4;639;0;1;1;0;130;130;10;1;cpu1-Altar-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+17;Altar;Batalla por equipos;Normal;10;60,93;Meta de bajas alcanzada;Azul;10;Rojo;Espadachín;Veterano;1;3;6;594;0;1;0;0;150;150;8;1;cpu1-Altar-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+18;Altar;Todos contra todos;Individual;10;69,37;Meta de bajas alcanzada;Puesto 03;1;Puesto 01;Espadachín;Veterano;0;2;0;690;0;1;4;0;12;14;0;1;cpu1-Altar-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+18;Altar;Todos contra todos;Individual;10;69,37;Meta de bajas alcanzada;Puesto 03;2;Puesto 02;Herrero;Veterano;2;1;0;595;0;3;2;0;167;168;2;1;cpu1-Altar-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+18;Altar;Todos contra todos;Individual;10;69,37;Meta de bajas alcanzada;Puesto 03;3;Puesto 03;Ninja;Veterano;5;2;0;1309;0;2;1;0;76;66;5;1;cpu1-Altar-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+18;Altar;Todos contra todos;Individual;10;69,37;Meta de bajas alcanzada;Puesto 03;4;Puesto 04;Mago;Veterano;3;2;0;709;0;2;2;1;125;125;3;1;cpu1-Altar-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+18;Altar;Todos contra todos;Individual;10;69,37;Meta de bajas alcanzada;Puesto 03;5;Puesto 05;Arquera;Veterano;3;2;0;787;0;2;1;0;51;56;3;1;cpu1-Altar-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+18;Altar;Todos contra todos;Individual;10;69,37;Meta de bajas alcanzada;Puesto 03;6;Puesto 06;Espadachín;Veterano;1;3;0;812;0;1;2;0;150;150;1;1;cpu1-Altar-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+18;Altar;Todos contra todos;Individual;10;69,37;Meta de bajas alcanzada;Puesto 03;7;Puesto 07;Herrero;Veterano;2;2;0;1107;0;3;2;0;180;180;2;1;cpu1-Altar-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+18;Altar;Todos contra todos;Individual;10;69,37;Meta de bajas alcanzada;Puesto 03;8;Puesto 08;Ninja;Veterano;3;2;0;885;0;3;2;0;107;98;3;1;cpu1-Altar-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+18;Altar;Todos contra todos;Individual;10;69,37;Meta de bajas alcanzada;Puesto 03;9;Puesto 09;Mago;Veterano;1;2;0;616;0;1;2;0;99;101;1;1;cpu1-Altar-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+18;Altar;Todos contra todos;Individual;10;69,37;Meta de bajas alcanzada;Puesto 03;10;Puesto 10;Arquera;Veterano;1;3;0;853;0;2;0;0;0;9;1;1;cpu1-Altar-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+19;Altar;Guerra de líderes;Normal;10;19,23;Cayó el líder;Rojo;1;Azul;Espadachín;Veterano;0;1;1;135;0;1;1;0;0;8;1;1;cpu1-Altar-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+19;Altar;Guerra de líderes;Normal;10;19,23;Cayó el líder;Rojo;2;Rojo;Herrero;Veterano;1;0;0;67;0;1;0;0;10;17;2;1;cpu1-Altar-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+19;Altar;Guerra de líderes;Normal;10;19,23;Cayó el líder;Rojo;3;Azul;Herrero;Veterano;0;1;1;218;0;1;0;0;180;180;1;1;cpu1-Altar-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+19;Altar;Guerra de líderes;Normal;10;19,23;Cayó el líder;Rojo;4;Rojo;Ninja;Veterano;1;0;1;403;0;1;0;0;75;66;2;1;cpu1-Altar-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+19;Altar;Guerra de líderes;Normal;10;19,23;Cayó el líder;Rojo;5;Azul;Ninja;Veterano;1;0;0;388;0;1;0;0;48;40;1;1;cpu1-Altar-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+19;Altar;Guerra de líderes;Normal;10;19,23;Cayó el líder;Rojo;6;Rojo;Mago;Veterano;0;0;1;135;0;1;0;0;113;114;2;1;cpu1-Altar-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+19;Altar;Guerra de líderes;Normal;10;19,23;Cayó el líder;Rojo;7;Azul;Mago;Veterano;0;0;1;171;0;1;1;0;88;89;1;1;cpu1-Altar-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+19;Altar;Guerra de líderes;Normal;10;19,23;Cayó el líder;Rojo;8;Rojo;Arquera;Veterano;0;0;1;145;0;1;0;0;130;130;2;1;cpu1-Altar-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+19;Altar;Guerra de líderes;Normal;10;19,23;Cayó el líder;Rojo;9;Azul;Arquera;Veterano;0;0;1;209;0;1;0;0;130;130;1;1;cpu1-Altar-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+19;Altar;Guerra de líderes;Normal;10;19,23;Cayó el líder;Rojo;10;Rojo;Espadachín;Veterano;0;1;1;212;0;1;0;0;150;150;2;1;cpu1-Altar-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+20;Altar;Guerra de gólems;Normal;10;38,73;Gólem maestro destruido;Rojo;1;Azul;Espadachín;Veterano;0;1;1;181;0;1;0;0;0;1;2;1;cpu1-Altar-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+20;Altar;Guerra de gólems;Normal;10;38,73;Gólem maestro destruido;Rojo;2;Rojo;Herrero;Veterano;3;0;1;522;0;2;0;0;94;97;4;1;cpu1-Altar-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+20;Altar;Guerra de gólems;Normal;10;38,73;Gólem maestro destruido;Rojo;3;Azul;Herrero;Veterano;0;1;1;301;0;1;0;0;0;2;2;1;cpu1-Altar-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+20;Altar;Guerra de gólems;Normal;10;38,73;Gólem maestro destruido;Rojo;4;Rojo;Ninja;Veterano;1;1;2;496;184;1;1;0;0;0;4;1;cpu1-Altar-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+20;Altar;Guerra de gólems;Normal;10;38,73;Gólem maestro destruido;Rojo;5;Azul;Ninja;Veterano;0;1;1;304;0;1;0;0;0;0;2;1;cpu1-Altar-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+20;Altar;Guerra de gólems;Normal;10;38,73;Gólem maestro destruido;Rojo;6;Rojo;Mago;Veterano;0;1;0;180;0;1;0;0;0;5;4;1;cpu1-Altar-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+20;Altar;Guerra de gólems;Normal;10;38,73;Gólem maestro destruido;Rojo;7;Azul;Mago;Veterano;0;0;0;220;108;1;0;0;125;125;2;1;cpu1-Altar-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+20;Altar;Guerra de gólems;Normal;10;38,73;Gólem maestro destruido;Rojo;8;Rojo;Arquera;Veterano;0;0;0;296;296;1;2;0;74;78;4;1;cpu1-Altar-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+20;Altar;Guerra de gólems;Normal;10;38,73;Gólem maestro destruido;Rojo;9;Azul;Arquera;Veterano;2;1;0;401;0;1;3;0;0;5;2;1;cpu1-Altar-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+20;Altar;Guerra de gólems;Normal;10;38,73;Gólem maestro destruido;Rojo;10;Rojo;Espadachín;Veterano;0;0;4;468;0;1;1;0;30;33;4;1;cpu1-Altar-golem-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+21;Covolt;Batalla por equipos;Normal;10;76,12;Meta de bajas alcanzada;Rojo;1;Azul;Ninja;Veterano;2;3;1;771;0;3;3;0;130;120;7;1;cpu1-Covolt-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+21;Covolt;Batalla por equipos;Normal;10;76,12;Meta de bajas alcanzada;Rojo;2;Rojo;Espadachín;Veterano;1;2;1;622;0;2;1;0;28;34;10;1;cpu1-Covolt-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+21;Covolt;Batalla por equipos;Normal;10;76,12;Meta de bajas alcanzada;Rojo;3;Azul;Espadachín;Veterano;1;3;0;483;0;1;1;0;115;116;7;1;cpu1-Covolt-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+21;Covolt;Batalla por equipos;Normal;10;76,12;Meta de bajas alcanzada;Rojo;4;Rojo;Mago;Veterano;1;1;5;602;0;1;2;0;56;58;10;1;cpu1-Covolt-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+21;Covolt;Batalla por equipos;Normal;10;76,12;Meta de bajas alcanzada;Rojo;5;Azul;Mago;Veterano;0;2;2;728;0;1;1;0;0;3;7;1;cpu1-Covolt-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+21;Covolt;Batalla por equipos;Normal;10;76,12;Meta de bajas alcanzada;Rojo;6;Rojo;Herrero;Veterano;2;2;2;660;0;1;1;0;136;138;10;1;cpu1-Covolt-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+21;Covolt;Batalla por equipos;Normal;10;76,12;Meta de bajas alcanzada;Rojo;7;Azul;Herrero;Veterano;0;2;4;656;0;1;1;0;180;180;7;1;cpu1-Covolt-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+21;Covolt;Batalla por equipos;Normal;10;76,12;Meta de bajas alcanzada;Rojo;8;Rojo;Arquera;Veterano;1;0;5;744;0;2;1;0;59;64;10;1;cpu1-Covolt-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+21;Covolt;Batalla por equipos;Normal;10;76,12;Meta de bajas alcanzada;Rojo;9;Azul;Arquera;Veterano;4;0;0;938;0;2;2;0;80;82;7;1;cpu1-Covolt-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+21;Covolt;Batalla por equipos;Normal;10;76,12;Meta de bajas alcanzada;Rojo;10;Rojo;Ninja;Veterano;5;2;1;1269;0;2;3;0;109;100;10;1;cpu1-Covolt-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+22;Covolt;Guerra de líderes;Normal;10;11,93;Cayó el líder;Azul;1;Azul;Ninja;Veterano;0;0;1;161;0;1;0;0;76;66;1;1;cpu1-Covolt-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+22;Covolt;Guerra de líderes;Normal;10;11,93;Cayó el líder;Azul;2;Rojo;Espadachín;Veterano;0;1;0;222;0;1;0;0;0;0;0;1;cpu1-Covolt-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+22;Covolt;Guerra de líderes;Normal;10;11,93;Cayó el líder;Azul;3;Azul;Espadachín;Veterano;1;0;0;139;0;1;0;0;98;98;1;1;cpu1-Covolt-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+22;Covolt;Guerra de líderes;Normal;10;11,93;Cayó el líder;Azul;4;Rojo;Mago;Veterano;0;0;0;0;0;1;0;0;125;125;0;1;cpu1-Covolt-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+22;Covolt;Guerra de líderes;Normal;10;11,93;Cayó el líder;Azul;5;Azul;Mago;Veterano;0;0;0;95;0;1;0;0;125;125;1;1;cpu1-Covolt-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+22;Covolt;Guerra de líderes;Normal;10;11,93;Cayó el líder;Azul;6;Rojo;Herrero;Veterano;0;0;0;97;0;1;0;0;149;149;0;1;cpu1-Covolt-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+22;Covolt;Guerra de líderes;Normal;10;11,93;Cayó el líder;Azul;7;Azul;Herrero;Veterano;0;0;0;286;0;1;1;0;47;54;1;1;cpu1-Covolt-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+22;Covolt;Guerra de líderes;Normal;10;11,93;Cayó el líder;Azul;8;Rojo;Arquera;Veterano;0;0;0;145;0;1;0;0;130;130;0;1;cpu1-Covolt-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+22;Covolt;Guerra de líderes;Normal;10;11,93;Cayó el líder;Azul;9;Azul;Arquera;Veterano;0;0;0;34;0;1;0;0;130;130;1;1;cpu1-Covolt-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+22;Covolt;Guerra de líderes;Normal;10;11,93;Cayó el líder;Azul;10;Rojo;Ninja;Veterano;0;0;0;162;0;1;0;0;42;35;0;1;cpu1-Covolt-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+23;Covolt;Guerra de gólems;Normal;10;33,43;Equipo eliminado;Rojo;1;Azul;Ninja;Veterano;0;1;0;483;360;1;2;0;0;0;1;1;cpu1-Covolt-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+23;Covolt;Guerra de gólems;Normal;10;33,43;Equipo eliminado;Rojo;2;Rojo;Espadachín;Veterano;2;0;0;453;106;2;3;0;130;106;5;1;cpu1-Covolt-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+23;Covolt;Guerra de gólems;Normal;10;33,43;Equipo eliminado;Rojo;3;Azul;Espadachín;Veterano;0;1;0;256;29;1;1;0;0;2;1;1;cpu1-Covolt-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+23;Covolt;Guerra de gólems;Normal;10;33,43;Equipo eliminado;Rojo;4;Rojo;Mago;Veterano;1;1;0;389;0;1;1;0;0;5;5;1;cpu1-Covolt-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+23;Covolt;Guerra de gólems;Normal;10;33,43;Equipo eliminado;Rojo;5;Azul;Mago;Veterano;1;1;0;363;0;1;1;1;0;0;1;1;cpu1-Covolt-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+23;Covolt;Guerra de gólems;Normal;10;33,43;Equipo eliminado;Rojo;6;Rojo;Herrero;Veterano;1;0;2;485;70;1;1;0;39;46;5;1;cpu1-Covolt-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+23;Covolt;Guerra de gólems;Normal;10;33,43;Equipo eliminado;Rojo;7;Azul;Herrero;Veterano;0;1;0;161;0;1;0;0;0;0;1;1;cpu1-Covolt-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+23;Covolt;Guerra de gólems;Normal;10;33,43;Equipo eliminado;Rojo;8;Rojo;Arquera;Veterano;0;0;3;347;80;1;0;0;98;98;5;1;cpu1-Covolt-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+23;Covolt;Guerra de gólems;Normal;10;33,43;Equipo eliminado;Rojo;9;Azul;Arquera;Veterano;0;1;0;419;0;1;1;0;0;2;1;1;cpu1-Covolt-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+23;Covolt;Guerra de gólems;Normal;10;33,43;Equipo eliminado;Rojo;10;Rojo;Ninja;Veterano;1;0;1;533;190;1;0;0;106;98;5;1;cpu1-Covolt-golem-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+24;Lava;Batalla por equipos;Normal;10;62,05;Meta de bajas alcanzada;Azul;1;Azul;Arquera;Veterano;4;0;0;952;0;3;2;0;22;26;10;1;cpu1-Lava-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+24;Lava;Batalla por equipos;Normal;10;62,05;Meta de bajas alcanzada;Azul;2;Rojo;Herrero;Veterano;1;3;3;458;0;2;2;0;0;8;8;1;cpu1-Lava-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+24;Lava;Batalla por equipos;Normal;10;62,05;Meta de bajas alcanzada;Azul;3;Azul;Herrero;Veterano;1;3;2;700;0;1;1;0;180;180;10;1;cpu1-Lava-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+24;Lava;Batalla por equipos;Normal;10;62,05;Meta de bajas alcanzada;Azul;4;Rojo;Mago;Veterano;1;2;1;641;0;1;3;0;125;125;8;1;cpu1-Lava-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+24;Lava;Batalla por equipos;Normal;10;62,05;Meta de bajas alcanzada;Azul;5;Azul;Mago;Veterano;1;2;0;517;0;1;2;0;0;2;10;1;cpu1-Lava-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+24;Lava;Batalla por equipos;Normal;10;62,05;Meta de bajas alcanzada;Azul;6;Rojo;Espadachín;Veterano;1;1;4;716;0;1;0;0;5;13;8;1;cpu1-Lava-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+24;Lava;Batalla por equipos;Normal;10;62,05;Meta de bajas alcanzada;Azul;7;Azul;Espadachín;Veterano;1;1;3;701;0;2;0;0;43;50;10;1;cpu1-Lava-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+24;Lava;Batalla por equipos;Normal;10;62,05;Meta de bajas alcanzada;Azul;8;Rojo;Ninja;Veterano;4;2;1;859;0;3;1;0;0;0;8;1;cpu1-Lava-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+24;Lava;Batalla por equipos;Normal;10;62,05;Meta de bajas alcanzada;Azul;9;Azul;Ninja;Veterano;1;2;4;904;0;2;3;0;130;120;10;1;cpu1-Lava-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+24;Lava;Batalla por equipos;Normal;10;62,05;Meta de bajas alcanzada;Azul;10;Rojo;Arquera;Veterano;1;2;4;745;0;1;2;0;130;130;8;1;cpu1-Lava-teamdeath-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+25;Lava;Todos contra todos;Individual;10;53,40;Meta de bajas alcanzada;Puesto 06;1;Puesto 01;Arquera;Veterano;0;2;0;497;0;1;1;0;130;130;0;1;cpu1-Lava-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+25;Lava;Todos contra todos;Individual;10;53,40;Meta de bajas alcanzada;Puesto 06;2;Puesto 02;Herrero;Veterano;1;1;0;671;0;2;2;0;3;12;1;1;cpu1-Lava-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+25;Lava;Todos contra todos;Individual;10;53,40;Meta de bajas alcanzada;Puesto 06;3;Puesto 03;Mago;Veterano;1;1;0;440;0;1;2;0;125;125;1;1;cpu1-Lava-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+25;Lava;Todos contra todos;Individual;10;53,40;Meta de bajas alcanzada;Puesto 06;4;Puesto 04;Espadachín;Veterano;2;1;0;812;0;2;4;0;66;67;2;1;cpu1-Lava-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+25;Lava;Todos contra todos;Individual;10;53,40;Meta de bajas alcanzada;Puesto 06;5;Puesto 05;Ninja;Veterano;2;2;0;1087;0;2;0;0;109;99;2;1;cpu1-Lava-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+25;Lava;Todos contra todos;Individual;10;53,40;Meta de bajas alcanzada;Puesto 06;6;Puesto 06;Arquera;Veterano;5;2;0;752;0;1;1;0;94;94;5;1;cpu1-Lava-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+25;Lava;Todos contra todos;Individual;10;53,40;Meta de bajas alcanzada;Puesto 06;7;Puesto 07;Herrero;Veterano;3;1;0;672;0;3;1;0;154;156;3;1;cpu1-Lava-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+25;Lava;Todos contra todos;Individual;10;53,40;Meta de bajas alcanzada;Puesto 06;8;Puesto 08;Mago;Veterano;0;4;0;513;0;1;1;0;0;0;0;1;cpu1-Lava-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+25;Lava;Todos contra todos;Individual;10;53,40;Meta de bajas alcanzada;Puesto 06;9;Puesto 09;Espadachín;Veterano;3;2;0;940;0;2;1;0;0;4;3;1;cpu1-Lava-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+25;Lava;Todos contra todos;Individual;10;53,40;Meta de bajas alcanzada;Puesto 06;10;Puesto 10;Ninja;Veterano;1;2;0;1161;0;2;3;0;109;100;1;1;cpu1-Lava-deathmatch-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+26;Lava;Guerra de líderes;Normal;10;9,62;Cayó el líder;Azul;1;Azul;Arquera;Veterano;0;0;1;130;0;1;0;0;100;101;1;1;cpu1-Lava-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+26;Lava;Guerra de líderes;Normal;10;9,62;Cayó el líder;Azul;2;Rojo;Herrero;Veterano;0;1;1;28;0;1;0;0;0;5;1;1;cpu1-Lava-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+26;Lava;Guerra de líderes;Normal;10;9,62;Cayó el líder;Azul;3;Azul;Herrero;Veterano;0;0;0;135;0;1;0;0;180;180;1;1;cpu1-Lava-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+26;Lava;Guerra de líderes;Normal;10;9,62;Cayó el líder;Azul;4;Rojo;Mago;Veterano;1;0;0;55;0;1;0;0;49;51;1;1;cpu1-Lava-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+26;Lava;Guerra de líderes;Normal;10;9,62;Cayó el líder;Azul;5;Azul;Mago;Veterano;0;1;1;90;0;1;0;0;125;125;1;1;cpu1-Lava-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+26;Lava;Guerra de líderes;Normal;10;9,62;Cayó el líder;Azul;6;Rojo;Espadachín;Veterano;0;0;1;108;0;1;0;0;150;150;1;1;cpu1-Lava-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+26;Lava;Guerra de líderes;Normal;10;9,62;Cayó el líder;Azul;7;Azul;Espadachín;Veterano;1;0;0;87;0;1;0;0;150;150;1;1;cpu1-Lava-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+26;Lava;Guerra de líderes;Normal;10;9,62;Cayó el líder;Azul;8;Rojo;Ninja;Veterano;0;0;1;309;0;1;2;0;107;98;1;1;cpu1-Lava-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+26;Lava;Guerra de líderes;Normal;10;9,62;Cayó el líder;Azul;9;Azul;Ninja;Veterano;0;0;1;188;0;1;1;0;130;120;1;1;cpu1-Lava-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+26;Lava;Guerra de líderes;Normal;10;9,62;Cayó el líder;Azul;10;Rojo;Arquera;Veterano;0;0;0;171;0;1;0;0;130;130;1;1;cpu1-Lava-boss-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+27;Lava2;Batalla por equipos;Normal;10;74,02;Meta de bajas alcanzada;Rojo;1;Azul;Herrero;Veterano;0;2;4;362;0;1;0;0;180;180;6;1;cpu1-Lava2-teamdeath-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+27;Lava2;Batalla por equipos;Normal;10;74,02;Meta de bajas alcanzada;Rojo;2;Rojo;Espadachín;Veterano;2;1;6;753;0;1;0;0;14;14;10;1;cpu1-Lava2-teamdeath-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+27;Lava2;Batalla por equipos;Normal;10;74,02;Meta de bajas alcanzada;Rojo;3;Azul;Espadachín;Veterano;4;1;2;828;0;1;0;0;150;150;6;1;cpu1-Lava2-teamdeath-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+27;Lava2;Batalla por equipos;Normal;10;74,02;Meta de bajas alcanzada;Rojo;4;Rojo;Arquera;Veterano;4;0;4;697;0;1;0;0;95;95;10;1;cpu1-Lava2-teamdeath-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+27;Lava2;Batalla por equipos;Normal;10;74,02;Meta de bajas alcanzada;Rojo;5;Azul;Arquera;Veterano;1;1;3;397;0;1;0;0;112;112;6;1;cpu1-Lava2-teamdeath-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+27;Lava2;Batalla por equipos;Normal;10;74,02;Meta de bajas alcanzada;Rojo;6;Rojo;Mago;Veterano;1;1;3;243;0;1;0;0;125;125;10;1;cpu1-Lava2-teamdeath-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+27;Lava2;Batalla por equipos;Normal;10;74,02;Meta de bajas alcanzada;Rojo;7;Azul;Mago;Veterano;1;3;2;283;0;1;0;0;0;5;6;1;cpu1-Lava2-teamdeath-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+27;Lava2;Batalla por equipos;Normal;10;74,02;Meta de bajas alcanzada;Rojo;8;Rojo;Ninja;Veterano;1;2;2;723;0;1;0;0;101;92;10;1;cpu1-Lava2-teamdeath-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+27;Lava2;Batalla por equipos;Normal;10;74,02;Meta de bajas alcanzada;Rojo;9;Azul;Ninja;Veterano;0;3;4;285;0;1;0;0;130;120;6;1;cpu1-Lava2-teamdeath-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+27;Lava2;Batalla por equipos;Normal;10;74,02;Meta de bajas alcanzada;Rojo;10;Rojo;Herrero;Veterano;2;2;4;375;0;1;0;0;180;180;10;1;cpu1-Lava2-teamdeath-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+28;Lava2;Todos contra todos;Individual;10;72,12;Meta de bajas alcanzada;Puesto 05;1;Puesto 01;Herrero;Veterano;3;2;0;1163;0;3;3;0;8;14;3;1;cpu1-Lava2-deathmatch-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+28;Lava2;Todos contra todos;Individual;10;72,12;Meta de bajas alcanzada;Puesto 05;2;Puesto 02;Espadachín;Veterano;1;3;0;846;0;2;1;0;127;128;1;1;cpu1-Lava2-deathmatch-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+28;Lava2;Todos contra todos;Individual;10;72,12;Meta de bajas alcanzada;Puesto 05;3;Puesto 03;Arquera;Veterano;3;2;0;1025;0;2;2;0;0;1;3;1;cpu1-Lava2-deathmatch-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+28;Lava2;Todos contra todos;Individual;10;72,12;Meta de bajas alcanzada;Puesto 05;4;Puesto 04;Mago;Veterano;1;1;0;636;0;1;0;1;26;2;1;1;cpu1-Lava2-deathmatch-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+28;Lava2;Todos contra todos;Individual;10;72,12;Meta de bajas alcanzada;Puesto 05;5;Puesto 05;Ninja;Veterano;5;1;0;1432;0;2;2;0;41;6;5;1;cpu1-Lava2-deathmatch-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+28;Lava2;Todos contra todos;Individual;10;72,12;Meta de bajas alcanzada;Puesto 05;6;Puesto 06;Herrero;Veterano;0;2;0;598;0;1;2;0;180;180;0;1;cpu1-Lava2-deathmatch-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+28;Lava2;Todos contra todos;Individual;10;72,12;Meta de bajas alcanzada;Puesto 05;7;Puesto 07;Espadachín;Veterano;3;1;0;846;0;3;2;0;36;44;3;1;cpu1-Lava2-deathmatch-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+28;Lava2;Todos contra todos;Individual;10;72,12;Meta de bajas alcanzada;Puesto 05;8;Puesto 08;Arquera;Veterano;0;4;0;614;0;1;2;0;0;6;0;1;cpu1-Lava2-deathmatch-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+28;Lava2;Todos contra todos;Individual;10;72,12;Meta de bajas alcanzada;Puesto 05;9;Puesto 09;Mago;Veterano;0;1;0;449;0;1;1;0;47;53;0;1;cpu1-Lava2-deathmatch-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+28;Lava2;Todos contra todos;Individual;10;72,12;Meta de bajas alcanzada;Puesto 05;10;Puesto 10;Ninja;Veterano;3;3;0;964;0;2;3;0;130;120;3;1;cpu1-Lava2-deathmatch-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+29;Lava2;Guerra de líderes;Normal;10;23,40;Cayó el líder;Azul;1;Azul;Herrero;Veterano;0;0;0;0;0;1;0;0;66;71;1;1;cpu1-Lava2-boss-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+29;Lava2;Guerra de líderes;Normal;10;23,40;Cayó el líder;Azul;2;Rojo;Espadachín;Veterano;0;1;0;159;0;1;0;0;0;2;1;1;cpu1-Lava2-boss-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+29;Lava2;Guerra de líderes;Normal;10;23,40;Cayó el líder;Azul;3;Azul;Espadachín;Veterano;0;0;1;246;0;1;0;0;35;39;1;1;cpu1-Lava2-boss-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+29;Lava2;Guerra de líderes;Normal;10;23,40;Cayó el líder;Azul;4;Rojo;Arquera;Veterano;0;0;1;101;0;1;0;0;130;130;1;1;cpu1-Lava2-boss-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+29;Lava2;Guerra de líderes;Normal;10;23,40;Cayó el líder;Azul;5;Azul;Arquera;Veterano;0;0;1;130;0;1;0;0;130;130;1;1;cpu1-Lava2-boss-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+29;Lava2;Guerra de líderes;Normal;10;23,40;Cayó el líder;Azul;6;Rojo;Mago;Veterano;0;0;0;90;0;1;0;0;79;82;1;1;cpu1-Lava2-boss-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+29;Lava2;Guerra de líderes;Normal;10;23,40;Cayó el líder;Azul;7;Azul;Mago;Veterano;1;0;0;201;0;1;0;0;9;13;1;1;cpu1-Lava2-boss-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+29;Lava2;Guerra de líderes;Normal;10;23,40;Cayó el líder;Azul;8;Rojo;Ninja;Veterano;1;0;0;294;0;1;0;0;44;41;1;1;cpu1-Lava2-boss-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+29;Lava2;Guerra de líderes;Normal;10;23,40;Cayó el líder;Azul;9;Azul;Ninja;Veterano;0;1;0;161;0;1;0;0;130;120;1;1;cpu1-Lava2-boss-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+29;Lava2;Guerra de líderes;Normal;10;23,40;Cayó el líder;Azul;10;Rojo;Herrero;Veterano;0;0;1;283;0;1;0;0;85;89;1;1;cpu1-Lava2-boss-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+30;Gravity;Batalla por equipos;Normal;10;65,95;Meta de bajas alcanzada;Azul;1;Azul;Mago;Veterano;2;1;8;674;0;3;0;0;125;125;10;1;cpu1-Gravity-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+30;Gravity;Batalla por equipos;Normal;10;65,95;Meta de bajas alcanzada;Azul;2;Rojo;Arquera;Veterano;1;0;6;765;0;1;2;0;130;130;8;1;cpu1-Gravity-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+30;Gravity;Batalla por equipos;Normal;10;65,95;Meta de bajas alcanzada;Azul;3;Azul;Arquera;Veterano;2;0;6;595;0;1;3;0;130;130;10;1;cpu1-Gravity-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+30;Gravity;Batalla por equipos;Normal;10;65,95;Meta de bajas alcanzada;Azul;4;Rojo;Espadachín;Veterano;5;3;1;939;0;2;0;0;0;2;8;1;cpu1-Gravity-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+30;Gravity;Batalla por equipos;Normal;10;65,95;Meta de bajas alcanzada;Azul;5;Azul;Espadachín;Veterano;2;2;6;515;0;1;0;0;150;150;10;1;cpu1-Gravity-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+30;Gravity;Batalla por equipos;Normal;10;65,95;Meta de bajas alcanzada;Azul;6;Rojo;Herrero;Veterano;1;3;3;310;0;1;2;0;180;180;8;1;cpu1-Gravity-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+30;Gravity;Batalla por equipos;Normal;10;65,95;Meta de bajas alcanzada;Azul;7;Azul;Herrero;Veterano;0;3;7;589;0;1;1;0;0;2;10;1;cpu1-Gravity-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+30;Gravity;Batalla por equipos;Normal;10;65,95;Meta de bajas alcanzada;Azul;8;Rojo;Ninja;Veterano;1;2;5;977;0;2;2;0;130;120;8;1;cpu1-Gravity-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+30;Gravity;Batalla por equipos;Normal;10;65,95;Meta de bajas alcanzada;Azul;9;Azul;Ninja;Veterano;4;2;5;1145;0;2;0;0;8;0;10;1;cpu1-Gravity-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+30;Gravity;Batalla por equipos;Normal;10;65,95;Meta de bajas alcanzada;Azul;10;Rojo;Mago;Veterano;0;2;4;306;0;1;0;0;125;125;8;1;cpu1-Gravity-teamdeath-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+31;Gravity;Todos contra todos;Individual;10;91,56;Meta de bajas alcanzada;Puesto 10;1;Puesto 01;Mago;Veterano;2;4;0;585;0;2;1;0;89;89;2;1;cpu1-Gravity-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+31;Gravity;Todos contra todos;Individual;10;91,56;Meta de bajas alcanzada;Puesto 10;2;Puesto 02;Arquera;Veterano;3;3;0;1321;0;4;1;0;130;130;3;1;cpu1-Gravity-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+31;Gravity;Todos contra todos;Individual;10;91,56;Meta de bajas alcanzada;Puesto 10;3;Puesto 03;Espadachín;Veterano;3;3;0;1354;0;2;1;0;0;3;3;1;cpu1-Gravity-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+31;Gravity;Todos contra todos;Individual;10;91,56;Meta de bajas alcanzada;Puesto 10;4;Puesto 04;Herrero;Veterano;3;3;0;966;0;2;3;0;166;180;3;1;cpu1-Gravity-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+31;Gravity;Todos contra todos;Individual;10;91,56;Meta de bajas alcanzada;Puesto 10;5;Puesto 05;Ninja;Veterano;3;3;0;897;0;2;2;0;28;20;3;1;cpu1-Gravity-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+31;Gravity;Todos contra todos;Individual;10;91,56;Meta de bajas alcanzada;Puesto 10;6;Puesto 06;Mago;Veterano;2;4;0;654;0;1;3;0;125;125;2;1;cpu1-Gravity-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+31;Gravity;Todos contra todos;Individual;10;91,56;Meta de bajas alcanzada;Puesto 10;7;Puesto 07;Arquera;Veterano;4;1;0;1326;0;4;4;0;58;58;4;1;cpu1-Gravity-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+31;Gravity;Todos contra todos;Individual;10;91,56;Meta de bajas alcanzada;Puesto 10;8;Puesto 08;Espadachín;Veterano;2;3;0;1261;0;3;0;0;88;90;2;1;cpu1-Gravity-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+31;Gravity;Todos contra todos;Individual;10;91,56;Meta de bajas alcanzada;Puesto 10;9;Puesto 09;Herrero;Veterano;2;3;0;1409;0;2;2;0;0;49;2;1;cpu1-Gravity-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+31;Gravity;Todos contra todos;Individual;10;91,56;Meta de bajas alcanzada;Puesto 10;10;Puesto 10;Ninja;Veterano;5;2;0;1281;0;2;4;0;130;120;5;1;cpu1-Gravity-deathmatch-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+32;Gravity;Guerra de líderes;Normal;10;20,92;Cayó el líder;Rojo;1;Azul;Mago;Veterano;1;1;0;148;0;1;0;0;0;2;1;1;cpu1-Gravity-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+32;Gravity;Guerra de líderes;Normal;10;20,92;Cayó el líder;Rojo;2;Rojo;Arquera;Veterano;1;0;0;201;0;1;0;0;104;106;1;1;cpu1-Gravity-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+32;Gravity;Guerra de líderes;Normal;10;20,92;Cayó el líder;Rojo;3;Azul;Arquera;Veterano;0;0;0;0;0;1;0;0;130;130;1;1;cpu1-Gravity-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+32;Gravity;Guerra de líderes;Normal;10;20,92;Cayó el líder;Rojo;4;Rojo;Espadachín;Veterano;0;1;1;82;0;1;0;0;150;150;1;1;cpu1-Gravity-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+32;Gravity;Guerra de líderes;Normal;10;20,92;Cayó el líder;Rojo;5;Azul;Espadachín;Veterano;0;0;1;195;0;1;0;0;77;78;1;1;cpu1-Gravity-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+32;Gravity;Guerra de líderes;Normal;10;20,92;Cayó el líder;Rojo;6;Rojo;Herrero;Veterano;0;0;0;326;0;1;0;0;3;12;1;1;cpu1-Gravity-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+32;Gravity;Guerra de líderes;Normal;10;20,92;Cayó el líder;Rojo;7;Azul;Herrero;Veterano;0;0;1;202;0;1;0;0;24;31;1;1;cpu1-Gravity-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+32;Gravity;Guerra de líderes;Normal;10;20,92;Cayó el líder;Rojo;8;Rojo;Ninja;Veterano;0;0;0;275;0;1;0;0;66;56;1;1;cpu1-Gravity-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+32;Gravity;Guerra de líderes;Normal;10;20,92;Cayó el líder;Rojo;9;Azul;Ninja;Veterano;0;0;1;370;0;1;0;0;46;37;1;1;cpu1-Gravity-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+32;Gravity;Guerra de líderes;Normal;10;20,92;Cayó el líder;Rojo;10;Rojo;Mago;Veterano;0;0;1;110;0;1;0;0;74;78;1;1;cpu1-Gravity-boss-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+33;Gravity;Guerra de gólems;Normal;10;54,38;Equipo eliminado;Azul;1;Azul;Mago;Veterano;1;1;2;448;21;1;1;0;0;4;5;1;cpu1-Gravity-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+33;Gravity;Guerra de gólems;Normal;10;54,38;Equipo eliminado;Azul;2;Rojo;Arquera;Veterano;0;1;0;63;0;1;0;0;0;3;2;1;cpu1-Gravity-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+33;Gravity;Guerra de gólems;Normal;10;54,38;Equipo eliminado;Azul;3;Azul;Arquera;Veterano;1;1;3;323;99;1;0;0;0;8;5;1;cpu1-Gravity-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+33;Gravity;Guerra de gólems;Normal;10;54,38;Equipo eliminado;Azul;4;Rojo;Espadachín;Veterano;0;1;0;224;224;1;1;0;0;2;2;1;cpu1-Gravity-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+33;Gravity;Guerra de gólems;Normal;10;54,38;Equipo eliminado;Azul;5;Azul;Espadachín;Veterano;1;0;2;291;116;1;0;0;35;37;5;1;cpu1-Gravity-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+33;Gravity;Guerra de gólems;Normal;10;54,38;Equipo eliminado;Azul;6;Rojo;Herrero;Veterano;2;1;0;713;281;1;0;0;0;4;2;1;cpu1-Gravity-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+33;Gravity;Guerra de gólems;Normal;10;54,38;Equipo eliminado;Azul;7;Azul;Herrero;Veterano;1;0;3;550;186;1;2;0;102;107;5;1;cpu1-Gravity-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+33;Gravity;Guerra de gólems;Normal;10;54,38;Equipo eliminado;Azul;8;Rojo;Ninja;Veterano;0;1;0;489;0;1;0;0;0;0;2;1;cpu1-Gravity-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+33;Gravity;Guerra de gólems;Normal;10;54,38;Equipo eliminado;Azul;9;Azul;Ninja;Veterano;1;0;3;313;72;1;1;0;51;44;5;1;cpu1-Gravity-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+33;Gravity;Guerra de gólems;Normal;10;54,38;Equipo eliminado;Azul;10;Rojo;Mago;Veterano;0;1;0;126;0;1;0;0;0;4;2;1;cpu1-Gravity-golem-1-1v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+34;Mammoth;Batalla por equipos;Normal;10;73,87;Meta de bajas alcanzada;Azul;1;Azul;Espadachín;Veterano;2;3;4;662;0;2;2;0;150;150;10;1;cpu1-Mammoth-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+34;Mammoth;Batalla por equipos;Normal;10;73,87;Meta de bajas alcanzada;Azul;2;Rojo;Mago;Veterano;0;3;3;416;0;1;0;0;0;2;8;1;cpu1-Mammoth-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+34;Mammoth;Batalla por equipos;Normal;10;73,87;Meta de bajas alcanzada;Azul;3;Azul;Mago;Veterano;0;1;4;432;0;1;3;0;125;125;10;1;cpu1-Mammoth-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+34;Mammoth;Batalla por equipos;Normal;10;73,87;Meta de bajas alcanzada;Azul;4;Rojo;Herrero;Veterano;1;3;6;474;0;1;0;0;0;1;8;1;cpu1-Mammoth-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+34;Mammoth;Batalla por equipos;Normal;10;73,87;Meta de bajas alcanzada;Azul;5;Azul;Herrero;Veterano;1;2;6;517;0;1;0;0;9;14;10;1;cpu1-Mammoth-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+34;Mammoth;Batalla por equipos;Normal;10;73,87;Meta de bajas alcanzada;Azul;6;Rojo;Arquera;Veterano;1;0;5;797;0;2;1;0;112;112;8;1;cpu1-Mammoth-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+34;Mammoth;Batalla por equipos;Normal;10;73,87;Meta de bajas alcanzada;Azul;7;Azul;Arquera;Veterano;5;0;5;1127;0;2;2;0;130;130;10;1;cpu1-Mammoth-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+34;Mammoth;Batalla por equipos;Normal;10;73,87;Meta de bajas alcanzada;Azul;8;Rojo;Ninja;Veterano;4;2;3;1037;0;3;1;0;130;120;8;1;cpu1-Mammoth-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+34;Mammoth;Batalla por equipos;Normal;10;73,87;Meta de bajas alcanzada;Azul;9;Azul;Ninja;Veterano;2;2;6;1037;0;2;0;0;24;19;10;1;cpu1-Mammoth-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+34;Mammoth;Batalla por equipos;Normal;10;73,87;Meta de bajas alcanzada;Azul;10;Rojo;Espadachín;Veterano;2;2;4;818;0;2;3;0;150;150;8;1;cpu1-Mammoth-teamdeath-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+35;Mammoth;Todos contra todos;Individual;10;63,57;Meta de bajas alcanzada;Puesto 10;1;Puesto 01;Espadachín;Veterano;2;2;0;825;0;3;1;0;128;130;2;1;cpu1-Mammoth-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+35;Mammoth;Todos contra todos;Individual;10;63,57;Meta de bajas alcanzada;Puesto 10;2;Puesto 02;Mago;Veterano;0;2;0;399;0;1;0;0;50;52;0;1;cpu1-Mammoth-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+35;Mammoth;Todos contra todos;Individual;10;63,57;Meta de bajas alcanzada;Puesto 10;3;Puesto 03;Herrero;Veterano;2;2;0;681;0;2;0;0;113;115;2;1;cpu1-Mammoth-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+35;Mammoth;Todos contra todos;Individual;10;63,57;Meta de bajas alcanzada;Puesto 10;4;Puesto 04;Arquera;Veterano;3;1;0;877;0;2;1;0;130;130;3;1;cpu1-Mammoth-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+35;Mammoth;Todos contra todos;Individual;10;63,57;Meta de bajas alcanzada;Puesto 10;5;Puesto 05;Ninja;Veterano;1;2;0;1191;0;1;4;0;12;4;1;1;cpu1-Mammoth-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+35;Mammoth;Todos contra todos;Individual;10;63,57;Meta de bajas alcanzada;Puesto 10;6;Puesto 06;Espadachín;Veterano;2;3;0;837;0;2;3;0;0;4;2;1;cpu1-Mammoth-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+35;Mammoth;Todos contra todos;Individual;10;63,57;Meta de bajas alcanzada;Puesto 10;7;Puesto 07;Mago;Veterano;0;2;0;782;0;1;3;0;114;115;0;1;cpu1-Mammoth-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+35;Mammoth;Todos contra todos;Individual;10;63,57;Meta de bajas alcanzada;Puesto 10;8;Puesto 08;Herrero;Veterano;2;2;0;402;0;2;1;0;0;9;2;1;cpu1-Mammoth-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+35;Mammoth;Todos contra todos;Individual;10;63,57;Meta de bajas alcanzada;Puesto 10;9;Puesto 09;Arquera;Veterano;2;1;0;693;0;2;1;0;130;130;2;1;cpu1-Mammoth-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+35;Mammoth;Todos contra todos;Individual;10;63,57;Meta de bajas alcanzada;Puesto 10;10;Puesto 10;Ninja;Veterano;5;2;0;1307;0;2;2;0;112;102;5;1;cpu1-Mammoth-deathmatch-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+36;Mammoth;Guerra de líderes;Normal;10;14,12;Cayó el líder;Azul;1;Azul;Espadachín;Veterano;0;0;1;90;0;1;0;0;58;60;1;1;cpu1-Mammoth-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+36;Mammoth;Guerra de líderes;Normal;10;14,12;Cayó el líder;Azul;2;Rojo;Mago;Veterano;0;1;0;105;0;1;0;0;0;4;0;1;cpu1-Mammoth-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+36;Mammoth;Guerra de líderes;Normal;10;14,12;Cayó el líder;Azul;3;Azul;Mago;Veterano;0;0;1;65;0;1;0;0;125;125;1;1;cpu1-Mammoth-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+36;Mammoth;Guerra de líderes;Normal;10;14,12;Cayó el líder;Azul;4;Rojo;Herrero;Veterano;0;0;0;103;0;1;0;0;115;116;0;1;cpu1-Mammoth-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+36;Mammoth;Guerra de líderes;Normal;10;14,12;Cayó el líder;Azul;5;Azul;Herrero;Veterano;0;0;0;140;0;1;0;0;12;19;1;1;cpu1-Mammoth-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+36;Mammoth;Guerra de líderes;Normal;10;14,12;Cayó el líder;Azul;6;Rojo;Arquera;Veterano;0;0;0;108;0;1;0;0;130;130;0;1;cpu1-Mammoth-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+36;Mammoth;Guerra de líderes;Normal;10;14,12;Cayó el líder;Azul;7;Azul;Arquera;Veterano;0;0;1;126;0;1;1;0;130;130;1;1;cpu1-Mammoth-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+36;Mammoth;Guerra de líderes;Normal;10;14,12;Cayó el líder;Azul;8;Rojo;Ninja;Veterano;0;0;0;50;0;1;0;0;34;29;0;1;cpu1-Mammoth-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+36;Mammoth;Guerra de líderes;Normal;10;14,12;Cayó el líder;Azul;9;Azul;Ninja;Veterano;1;0;0;401;0;1;0;0;117;108;1;1;cpu1-Mammoth-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+36;Mammoth;Guerra de líderes;Normal;10;14,12;Cayó el líder;Azul;10;Rojo;Espadachín;Veterano;0;0;0;170;0;1;0;0;150;150;0;1;cpu1-Mammoth-boss-1-2v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+37;Underground;Batalla por equipos;Normal;10;60,78;Meta de bajas alcanzada;Rojo;1;Azul;Ninja;Veterano;1;3;4;912;0;2;1;0;0;0;8;1;cpu1-Underground-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+37;Underground;Batalla por equipos;Normal;10;60,78;Meta de bajas alcanzada;Rojo;2;Rojo;Arquera;Veterano;1;1;3;674;0;2;1;0;53;54;10;1;cpu1-Underground-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+37;Underground;Batalla por equipos;Normal;10;60,78;Meta de bajas alcanzada;Rojo;3;Azul;Arquera;Veterano;1;1;3;755;0;1;2;0;130;130;8;1;cpu1-Underground-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+37;Underground;Batalla por equipos;Normal;10;60,78;Meta de bajas alcanzada;Rojo;4;Rojo;Herrero;Veterano;2;2;1;666;0;1;0;0;180;180;10;1;cpu1-Underground-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+37;Underground;Batalla por equipos;Normal;10;60,78;Meta de bajas alcanzada;Rojo;5;Azul;Herrero;Veterano;1;2;1;433;0;1;2;0;141;141;8;1;cpu1-Underground-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+37;Underground;Batalla por equipos;Normal;10;60,78;Meta de bajas alcanzada;Rojo;6;Rojo;Mago;Veterano;1;1;8;502;0;1;2;1;125;125;10;1;cpu1-Underground-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+37;Underground;Batalla por equipos;Normal;10;60,78;Meta de bajas alcanzada;Rojo;7;Azul;Mago;Veterano;0;2;3;445;0;1;1;1;125;125;8;1;cpu1-Underground-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+37;Underground;Batalla por equipos;Normal;10;60,78;Meta de bajas alcanzada;Rojo;8;Rojo;Espadachín;Veterano;3;1;6;873;0;3;0;0;42;47;10;1;cpu1-Underground-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+37;Underground;Batalla por equipos;Normal;10;60,78;Meta de bajas alcanzada;Rojo;9;Azul;Espadachín;Veterano;5;2;0;752;0;2;1;0;111;111;8;1;cpu1-Underground-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+37;Underground;Batalla por equipos;Normal;10;60,78;Meta de bajas alcanzada;Rojo;10;Rojo;Ninja;Veterano;3;3;3;731;0;2;1;0;130;120;10;1;cpu1-Underground-teamdeath-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+38;Underground;Todos contra todos;Individual;10;50,33;Meta de bajas alcanzada;Puesto 09;1;Puesto 01;Ninja;Veterano;1;2;0;700;0;2;2;0;117;108;1;1;cpu1-Underground-deathmatch-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+38;Underground;Todos contra todos;Individual;10;50,33;Meta de bajas alcanzada;Puesto 09;2;Puesto 02;Arquera;Veterano;0;1;0;838;0;1;0;0;56;60;0;1;cpu1-Underground-deathmatch-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+38;Underground;Todos contra todos;Individual;10;50,33;Meta de bajas alcanzada;Puesto 09;3;Puesto 03;Herrero;Veterano;2;2;0;754;0;2;3;0;180;180;2;1;cpu1-Underground-deathmatch-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+38;Underground;Todos contra todos;Individual;10;50,33;Meta de bajas alcanzada;Puesto 09;4;Puesto 04;Mago;Veterano;0;2;0;689;0;1;3;0;86;89;0;1;cpu1-Underground-deathmatch-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+38;Underground;Todos contra todos;Individual;10;50,33;Meta de bajas alcanzada;Puesto 09;5;Puesto 05;Espadachín;Veterano;3;2;0;732;0;2;2;0;87;89;3;1;cpu1-Underground-deathmatch-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+38;Underground;Todos contra todos;Individual;10;50,33;Meta de bajas alcanzada;Puesto 09;6;Puesto 06;Ninja;Veterano;3;2;0;1004;0;2;0;0;23;13;3;1;cpu1-Underground-deathmatch-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+38;Underground;Todos contra todos;Individual;10;50,33;Meta de bajas alcanzada;Puesto 09;7;Puesto 07;Arquera;Veterano;2;1;0;935;0;3;2;0;46;53;2;1;cpu1-Underground-deathmatch-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+38;Underground;Todos contra todos;Individual;10;50,33;Meta de bajas alcanzada;Puesto 09;8;Puesto 08;Herrero;Veterano;0;2;0;784;0;1;2;0;0;1;0;1;cpu1-Underground-deathmatch-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+38;Underground;Todos contra todos;Individual;10;50,33;Meta de bajas alcanzada;Puesto 09;9;Puesto 09;Mago;Veterano;5;2;0;779;0;2;1;0;52;53;5;1;cpu1-Underground-deathmatch-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+38;Underground;Todos contra todos;Individual;10;50,33;Meta de bajas alcanzada;Puesto 09;10;Puesto 10;Espadachín;Veterano;2;2;0;841;0;2;2;0;150;150;2;1;cpu1-Underground-deathmatch-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+39;Underground;Guerra de líderes;Normal;10;14,78;Cayó el líder;Azul;1;Azul;Ninja;Veterano;0;0;1;170;0;1;0;0;130;120;1;1;cpu1-Underground-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+39;Underground;Guerra de líderes;Normal;10;14,78;Cayó el líder;Azul;2;Rojo;Arquera;Veterano;0;1;1;278;0;1;0;0;0;3;1;1;cpu1-Underground-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+39;Underground;Guerra de líderes;Normal;10;14,78;Cayó el líder;Azul;3;Azul;Arquera;Veterano;1;0;0;269;0;1;1;0;130;130;1;1;cpu1-Underground-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+39;Underground;Guerra de líderes;Normal;10;14,78;Cayó el líder;Azul;4;Rojo;Herrero;Veterano;0;0;0;132;0;1;0;0;77;81;1;1;cpu1-Underground-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+39;Underground;Guerra de líderes;Normal;10;14,78;Cayó el líder;Azul;5;Azul;Herrero;Veterano;0;0;1;255;0;1;0;0;104;107;1;1;cpu1-Underground-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+39;Underground;Guerra de líderes;Normal;10;14,78;Cayó el líder;Azul;6;Rojo;Mago;Veterano;1;0;0;134;0;1;0;0;98;98;1;1;cpu1-Underground-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+39;Underground;Guerra de líderes;Normal;10;14,78;Cayó el líder;Azul;7;Azul;Mago;Veterano;0;0;1;187;0;1;0;0;68;71;1;1;cpu1-Underground-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+39;Underground;Guerra de líderes;Normal;10;14,78;Cayó el líder;Azul;8;Rojo;Espadachín;Veterano;0;0;0;186;0;1;2;0;121;121;1;1;cpu1-Underground-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+39;Underground;Guerra de líderes;Normal;10;14,78;Cayó el líder;Azul;9;Azul;Espadachín;Veterano;0;1;1;204;0;1;0;0;0;6;1;1;cpu1-Underground-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+39;Underground;Guerra de líderes;Normal;10;14,78;Cayó el líder;Azul;10;Rojo;Ninja;Veterano;0;0;0;232;0;1;0;0;39;31;1;1;cpu1-Underground-boss-1-3v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+40;EightArenas;Guerra de gólems;Normal;10;35,52;Equipo eliminado;Azul;1;Azul;Arquera;Veterano;4;0;0;513;0;2;0;0;25;27;5;1;cpu1-EightArenas-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+40;EightArenas;Guerra de gólems;Normal;10;35,52;Equipo eliminado;Azul;2;Rojo;Mago;Veterano;0;1;0;98;0;1;0;0;0;1;3;1;cpu1-EightArenas-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+40;EightArenas;Guerra de gólems;Normal;10;35,52;Equipo eliminado;Azul;3;Azul;Mago;Veterano;0;1;1;505;0;1;3;0;0;1;5;1;cpu1-EightArenas-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+40;EightArenas;Guerra de gólems;Normal;10;35,52;Equipo eliminado;Azul;4;Rojo;Ninja;Veterano;1;1;0;268;0;1;0;0;0;0;3;1;cpu1-EightArenas-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+40;EightArenas;Guerra de gólems;Normal;10;35,52;Equipo eliminado;Azul;5;Azul;Ninja;Veterano;0;1;0;398;0;1;1;0;0;0;5;1;cpu1-EightArenas-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+40;EightArenas;Guerra de gólems;Normal;10;35,52;Equipo eliminado;Azul;6;Rojo;Herrero;Veterano;1;1;0;413;0;1;3;0;0;5;3;1;cpu1-EightArenas-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+40;EightArenas;Guerra de gólems;Normal;10;35,52;Equipo eliminado;Azul;7;Azul;Herrero;Veterano;1;0;0;235;220;2;1;0;99;102;5;1;cpu1-EightArenas-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+40;EightArenas;Guerra de gólems;Normal;10;35,52;Equipo eliminado;Azul;8;Rojo;Espadachín;Veterano;0;1;2;288;0;1;1;0;0;2;3;1;cpu1-EightArenas-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+40;EightArenas;Guerra de gólems;Normal;10;35,52;Equipo eliminado;Azul;9;Azul;Espadachín;Veterano;0;1;0;464;0;1;0;0;0;6;5;1;cpu1-EightArenas-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+40;EightArenas;Guerra de gólems;Normal;10;35,52;Equipo eliminado;Azul;10;Rojo;Arquera;Veterano;1;1;1;407;0;1;1;0;0;2;3;1;cpu1-EightArenas-golem-1-4v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+41;AnotherTomb;Guerra de gólems;Normal;10;32,95;Equipo eliminado;Rojo;1;Azul;Herrero;Veterano;1;1;1;386;0;1;1;0;0;5;3;1;cpu1-AnotherTomb-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+41;AnotherTomb;Guerra de gólems;Normal;10;32,95;Equipo eliminado;Rojo;2;Rojo;Ninja;Veterano;1;1;3;375;0;1;0;0;0;0;5;1;cpu1-AnotherTomb-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+41;AnotherTomb;Guerra de gólems;Normal;10;32,95;Equipo eliminado;Rojo;3;Azul;Ninja;Veterano;0;1;0;100;0;1;0;0;0;0;3;1;cpu1-AnotherTomb-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+41;AnotherTomb;Guerra de gólems;Normal;10;32,95;Equipo eliminado;Rojo;4;Rojo;Mago;Veterano;0;1;1;171;0;1;0;0;0;3;5;1;cpu1-AnotherTomb-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+41;AnotherTomb;Guerra de gólems;Normal;10;32,95;Equipo eliminado;Rojo;5;Azul;Mago;Veterano;0;1;2;454;0;1;0;0;0;4;3;1;cpu1-AnotherTomb-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+41;AnotherTomb;Guerra de gólems;Normal;10;32,95;Equipo eliminado;Rojo;6;Rojo;Arquera;Veterano;1;0;3;318;0;1;0;0;10;10;5;1;cpu1-AnotherTomb-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+41;AnotherTomb;Guerra de gólems;Normal;10;32,95;Equipo eliminado;Rojo;7;Azul;Arquera;Veterano;2;1;1;325;0;1;0;0;0;5;3;1;cpu1-AnotherTomb-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+41;AnotherTomb;Guerra de gólems;Normal;10;32,95;Equipo eliminado;Rojo;8;Rojo;Espadachín;Veterano;2;0;3;306;0;1;0;0;59;62;5;1;cpu1-AnotherTomb-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+41;AnotherTomb;Guerra de gólems;Normal;10;32,95;Equipo eliminado;Rojo;9;Azul;Espadachín;Veterano;0;1;0;188;0;1;0;0;0;4;3;1;cpu1-AnotherTomb-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0
+41;AnotherTomb;Guerra de gólems;Normal;10;32,95;Equipo eliminado;Rojo;10;Rojo;Herrero;Veterano;1;1;1;232;0;1;0;0;0;3;5;1;cpu1-AnotherTomb-golem-1-5v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0-0v0

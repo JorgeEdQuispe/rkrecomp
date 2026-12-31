@@ -4,7 +4,6 @@ import (
 	"image/color"
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"testing"
 
@@ -16,10 +15,7 @@ func TestV292HealthVialSpill(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original arena")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(720, 480, "Health pickup lighting")
-	defer rl.CloseWindow()
+	openTestWindow(t, 720, 480, "Health pickup lighting")
 	sh := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(sh)
 	s := scene{level: &geometry{}, shader: sh, lights: newSceneLights(sh), smoothModels: true}

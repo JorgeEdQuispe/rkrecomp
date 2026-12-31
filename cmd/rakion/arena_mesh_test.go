@@ -4,7 +4,6 @@ import (
 	"math"
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -81,10 +80,7 @@ func TestV292ExteriorWallCoverage(t *testing.T) {
 		return pack
 	}
 	levels, textures, models := open("LevelsSV.xfs"), open("TexturesSV.xfs"), open("ModelsSV.xfs")
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(64, 64, "Exterior wall coverage")
-	defer rl.CloseWindow()
+	openTestWindow(t, 64, 64, "Exterior wall coverage")
 	target := rl.LoadRenderTexture(64, 64)
 	defer rl.UnloadRenderTexture(target)
 	previous := localTextures

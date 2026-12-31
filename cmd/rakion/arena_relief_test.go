@@ -5,7 +5,6 @@ import (
 	"image/color"
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"testing"
 
@@ -84,10 +83,7 @@ func TestV292ArenaRelief(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original arena textures and geometry")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(480, 320, "Arena parallax comparison")
-	defer rl.CloseWindow()
+	openTestWindow(t, 480, 320, "Arena parallax comparison")
 	shader := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(shader)
 	s := scene{shader: shader, lights: newSceneLights(shader), smoothModels: true}

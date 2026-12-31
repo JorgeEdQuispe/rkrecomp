@@ -294,7 +294,15 @@ func (c *skirtContact) freeTravel(p [3]float32, travel, clearance float32) float
 	}
 	limit := travel + clearance
 	nearest := limit * limit
-	for _, face := range c.bodyFaces {
+	for i := range c.bodyFaces {
+		face := &c.bodyFaces[i]
+		// A gap of at least limit on any axis cannot shorten the travel.
+		// The vertical test rules out most faces above a skirt vertex.
+		if face.lo[1]-p[1] >= limit || p[1]-face.hi[1] >= limit ||
+			face.lo[0]-p[0] >= limit || p[0]-face.hi[0] >= limit ||
+			face.lo[2]-p[2] >= limit || p[2]-face.hi[2] >= limit {
+			continue
+		}
 		var distance float32
 		for k, x := range p {
 			gap := max(0, face.lo[k]-x, x-face.hi[k])

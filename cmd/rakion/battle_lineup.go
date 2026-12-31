@@ -2,8 +2,8 @@ package main
 
 import "slices"
 
-// Slot zero always belongs to the human. The empty lineup keeps the
-// balanced automatic selection and original cadence for both teams.
+// Slot zero uses the selected hero in a playable match. The empty lineup
+// keeps the balanced automatic selection for both teams.
 type botLineup [10]botSlot
 
 type botSlot struct {
@@ -26,6 +26,80 @@ type lineupEditor struct {
 	draft      botLineup
 	seat, mode int
 	rounds     int
+	cpu        bool
+	reverse    bool
+}
+
+// An exhibition can borrow a local formation without binding controllers
+// or profiles. Return a copy so the next playable match keeps every guest.
+func (l botLineup) automated() botLineup {
+	for i := range l {
+		l[i].guest, l[i].order, l[i].profile = false, 0, 0
+	}
+	return l
+}
+
+func (l botLineup) exhibitionHero(hero int) int {
+	if n := l[0].classNumber; n > 0 && n <= len(classes) {
+		return n - 1
+	}
+	return hero
+}
+
+func (o *modeOptions) editExhibition(mode int) {
+	o.normalizeSeats(mode)
+	draft := o.exhibitions[mode]
+	if draft.rounds == 0 {
+		draft = lineupEditor{cpu: true, mode: mode, rounds: max(1, o.rounds[mode]), draft: o.lineups[mode].automated()}
+	}
+	draft.seat = min(draft.seat, o.seats-1)
+	o.editor = &draft
+}
+
+// Resolve automatic classes against the original hero before mirroring
+// the red side, which can also change the first blue slot. Leave the
+// selected AI levels alone so the same squad can face different skills.
+func (e *lineupEditor) mirrorRoster(arena, hero, count int) {
+	for i := e.seat % 2; i < count; i += 2 {
+		class := e.draft.class(arena, battleChoices[e.mode].key, count, hero, i) + 1
+		// An automatic apprentice has no summon. Freeze the actual choice,
+		// so both sides still match when their difficulty changes.
+		cell := e.draft[i].companionNumber(i)
+		e.draft[i].classNumber, e.draft[i].cell = class, cell
+		opponent := &e.draft[i^1]
+		opponent.classNumber, opponent.cell = class, cell
+	}
+}
+
+// Repeat the selected fighter on one side, leaving the nominated leader
+// and inactive seats alone. Automatic classes depend on seat zero. Keep
+// the opponents on their displayed classes if that reference changes.
+func (e *lineupEditor) repeatBot(arena, hero, count int) {
+	source := e.draft[e.seat]
+	mode := battleChoices[e.mode].key
+	class := e.draft.class(arena, mode, count, hero, e.seat) + 1
+	cell := source.companionNumber(e.seat)
+	for i := range count {
+		slot := &e.draft[i]
+		if i%2 == e.seat%2 {
+			slot.classNumber, slot.cell, slot.difficulty = class, cell, source.difficulty
+		} else if e.seat%2 == 0 && class != hero+1 && slot.classNumber == 0 {
+			slot.classNumber = e.draft.class(arena, mode, count, hero, i) + 1
+		}
+	}
+}
+
+func (e *lineupEditor) setSideLevel(count int) {
+	for i := e.seat % 2; i < count; i += 2 {
+		e.draft[i].difficulty = e.draft[e.seat].difficulty
+	}
+}
+
+func (e *lineupEditor) setTeamLevels(count int) {
+	skill := e.draft[e.seat].difficulty
+	for i := range count {
+		e.draft[i].difficulty = skill
+	}
 }
 
 func (s botSlot) level() string {

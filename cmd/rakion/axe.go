@@ -68,7 +68,7 @@ func (s *scene) newBallisticFlight(weapon string) ballisticFlight {
 	pos, dir := s.shotRay()
 	if weapon == "Bow" {
 		tension := s.level.duel.bowHeld / bowDrawTime
-		v := rl.Vector3Scale(dir, 9+66*tension*tension)
+		v := rl.Vector3Scale(dir, arrowSpeed(tension))
 		if g := s.actor; g.motion != nil && (g.arrow.MeshCount != 0 || g.integratedWeapon && len(g.weaponBounds[1]) > 0) {
 			// Start at the bow, along the player's free aim. Do not
 			// steer the arrow towards a creature under the crosshair.
@@ -90,6 +90,8 @@ func (s *scene) newBallisticFlight(weapon string) ballisticFlight {
 	v.Y += 4
 	return ballisticFlight{weapon: weapon, pos: pos, velocity: v, strength: 25, shooter: s.combatClass()}
 }
+
+func arrowSpeed(tension float32) float32 { return 9 + 66*tension*tension }
 
 func (a *ballisticFlight) tick(s *scene) (*encounter, bool) {
 	if a.weapon == "Bow" {

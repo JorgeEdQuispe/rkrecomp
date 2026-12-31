@@ -28,6 +28,7 @@ type battleReceipt struct {
 	Result  string            `json:"resultado"`
 	Kills   int               `json:"bajas"`
 	Deaths  int               `json:"muertes"`
+	Assists *int              `json:"asistencias,omitempty"` // Older rounds didn't record assists, even when earned.
 	Defeats int               `json:"criaturas_derrotadas"`
 	Damage  int               `json:"dano"`
 	Seconds float32           `json:"segundos"`
@@ -38,10 +39,11 @@ func (a *arenaBattle) receipt(seat int) battleReceipt {
 	earned := a.standings().scores[seat].pay
 	earned.Gold -= a.series.scores[seat].pay.Gold
 	earned.Exp -= a.series.scores[seat].pay.Exp
+	assists := p.assists
 	outcome := [...]string{"victoria", "derrota", "empate", "victoria"}[a.outcome(seat)]
 	r := battleReceipt{arenaPay: earned, Arena: arenas[a.arena], Mode: a.mode, Class: p.body.actor.class.id,
 		Seats: len(a.players), Round: a.roundNumber(), Total: a.rounds(), Result: outcome, Seconds: a.field.elapsed,
-		Kills: p.kills, Deaths: p.deaths, Defeats: p.cellKills, Damage: p.damage}
+		Kills: p.kills, Deaths: p.deaths, Assists: &assists, Defeats: p.cellKills, Damage: p.damage}
 	if seat > 0 {
 		r.Team = p.body.cellTeam
 	} else {
@@ -53,7 +55,7 @@ func (a *arenaBattle) receipt(seat int) battleReceipt {
 }
 
 func (a *arenaBattle) saveRound(s *scene) error {
-	if a.saved || !a.field.finished || s.level == nil || s.level.waves != a.field || s.guide != nil {
+	if a.series.cpu || a.saved || !a.field.finished || s.level == nil || s.level.waves != a.field || s.guide != nil {
 		return nil
 	}
 	a.saveError = nil
@@ -88,6 +90,7 @@ func (a *arenaBattle) saveRound(s *scene) error {
 type battleTotals struct {
 	arenaPay
 	rounds, wins, ties, kills, deaths, defeats, damage int
+	assists, assistRounds                              int
 	seconds                                            float64
 }
 
@@ -102,6 +105,10 @@ func (t *battleTotals) add(r battleReceipt) {
 	t.Exp += r.Exp
 	t.kills += r.Kills
 	t.deaths += r.Deaths
+	if r.Assists != nil {
+		t.assists += *r.Assists
+		t.assistRounds++
+	}
 	t.defeats += r.Defeats
 	t.damage += r.Damage
 	t.seconds += float64(r.Seconds)
@@ -118,12 +125,7 @@ type battleHistory struct {
 
 func (h *battleHistory) record(r battleReceipt) error {
 	arena, err := arenaIndex(r.Arena)
-	mode, hero := -1, -1
-	for i, c := range battleChoices {
-		if c.key == r.Mode {
-			mode = i
-		}
-	}
+	mode, hero := battleModeIndex(r.Mode), -1
 	for i, c := range classes {
 		if c.id == r.Class {
 			hero = i
@@ -132,7 +134,8 @@ func (h *battleHistory) record(r battleReceipt) error {
 	if err != nil || mode < 0 || hero < 0 || r.Seats < 2 || r.Seats > 10 || r.Mode != soloBattle && r.Seats%2 != 0 ||
 		r.Round < 1 || r.Round > r.Total || r.Total > maxArenaRounds || !r.Team.Valid() ||
 		r.Result != "victoria" && r.Result != "derrota" && r.Result != "empate" ||
-		r.Seconds < 0 || min(r.Kills, r.Deaths, r.Defeats, r.Damage, r.Gold, r.Exp) < 0 {
+		r.Seconds < 0 || r.Assists != nil && *r.Assists < 0 ||
+		min(r.Kills, r.Deaths, r.Defeats, r.Damage, r.Gold, r.Exp) < 0 {
 		return errors.New("resultado de arena inválido")
 	}
 	h.total.add(r)

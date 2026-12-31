@@ -5,7 +5,6 @@ import (
 	"image/color"
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"testing"
 
@@ -38,10 +37,7 @@ func TestV292CageCeilingLights(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original Cage and ceiling fixtures")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(900, 580, "Cage panel lighting")
-	defer rl.CloseWindow()
+	openTestWindow(t, 900, 580, "Cage panel lighting")
 	sh := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(sh)
 	s := scene{arenaIndex: 0, shader: sh, lights: newSceneLights(sh), smoothModels: true, filter: trilinear, smc: classes[1].body()}
@@ -119,10 +115,7 @@ func TestV292EightArenasCeilingLights(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original EightArenas and ceiling fixtures")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(320, 240, "EightArenas ceiling panels")
-	defer rl.CloseWindow()
+	openTestWindow(t, 320, 240, "EightArenas ceiling panels")
 	sh := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(sh)
 	index, err := arenaIndex("EightArenas")
@@ -192,10 +185,7 @@ func TestV292SnakeWindows(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original Snake brushwork and beam placements")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(320, 240, "Snake windows")
-	defer rl.CloseWindow()
+	openTestWindow(t, 320, 240, "Snake windows")
 	sh := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(sh)
 	index, err := arenaIndex("Snake")

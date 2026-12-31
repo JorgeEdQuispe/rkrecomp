@@ -4,13 +4,14 @@
 
 <p align="center">
   <strong>Cliente local para Rakion Internacional v292</strong><br>
-  Campaña, práctica y combates de hasta cuatro jugadores en una PC.
+  Campaña, práctica y arenas para hasta cuatro jugadores locales o diez bots.
 </p>
 
 <p align="center">
   <a href="https://github.com/JorgeEdQuispe/rkrecomp/releases/latest"><strong>Descargar</strong></a> ·
   <a href="docs/guia-cliente-local.md">Guía de juego</a> ·
-  <a href="docs/campana-cinco-clases-v292.mp4">Vídeo</a> ·
+  <a href="docs/campana-cinco-clases-v292.mp4">Campaña</a> ·
+  <a href="docs/cpu-v292.mp4">5 vs 5 en Cage</a> ·
   <a href="#compilar">Compilar</a>
 </p>
 
@@ -28,7 +29,7 @@ Necesitas **Linux o Windows x64**, una GPU compatible con **OpenGL 3.3** y tu pr
 | Windows x64 | [Descargar ZIP](https://github.com/JorgeEdQuispe/rkrecomp/releases/download/v1.0.0/RKRecomp-Windows-x64-v1.0.0.zip) | Extrae el ZIP y abre `rakion.exe`. |
 | Linux x64 | [Descargar tar.gz](https://github.com/JorgeEdQuispe/rkrecomp/releases/download/v1.0.0/RKRecomp-Linux-x64-v1.0.0.tar.gz) | Extrae el archivo y ejecuta `./rakion` desde la carpeta extraída. |
 
-También puedes descargar el ejecutable sin comprimir para [Windows](bin/rakion.exe?raw=1) o [Linux](bin/rakion?raw=1). En Linux, usa `chmod +x rakion` si faltan permisos de ejecución.
+Para probar los **combates de CPU de `main`**, descarga el ejecutable actualizado de [Windows](bin/rakion.exe?raw=1) o [Linux](bin/rakion?raw=1). En Linux, usa `chmod +x rakion` si faltan permisos de ejecución.
 
 1. Al abrir el cliente, elige la **carpeta** que contiene `ModelsSV.xfs`, `LevelsSV.xfs` y `TexturesSV.xfs`. Pulsa **Usar esta carpeta y jugar**.
 2. Elige un héroe y entra en **Jugar → Práctica → Tutorial de clase**. Pulsa **Intro** para jugar o **G** para ver la demostración.
@@ -41,8 +42,13 @@ Para la campaña y el equipo necesitas también `DataSetup.xfs`. El sonido se le
 | --- | --- |
 | [Campaña](docs/campana-v292.md) | Recorrer 48 etapas con cinco clases. En 33 etapas puedes invitar a otros jugadores locales. |
 | [Arena libre](docs/guia-cliente-local.md#arena-libre) | Elegir entre 15 arenas, repartir los equipos y jugar en pantalla dividida. |
+| [CPU vs CPU](docs/guia-cliente-local.md#ver-pelear-a-la-cpu) | Preparar equipos de hasta cinco bots por lado, seguir a un personaje y revisar la pelea. |
 | [Duelo en PC](docs/guia-cliente-local.md#duelo-en-pc) | Abrir dos ventanas independientes en el mismo equipo con **F6** desde la portada. |
 | [Práctica](docs/guia-cliente-local.md#revisar-tu-propia-jugada) | Aprender un ataque, probarlo contra varios rivales y revisar la jugada cuadro a cuadro. |
+
+Para ver un **5 contra 5**, entra en **Jugar**, resalta **Arena libre** y pulsa **Ctrl + V** después de copiar `arena-1`. Pulsa **Intro** para empezar. También puedes pulsar **V** en Arena libre para elegir tu propia formación.
+
+[Combates de ejemplo](docs/batallas-cpu-v292.md) · [Órdenes de equipo](docs/guia-cliente-local.md#dar-órdenes-a-los-bots) · [Simular una formación](docs/batallas-cpu-v292.md#simular-tu-formación)
 
 [Controles y mandos](docs/guia-cliente-local.md#movimiento-y-combate) · [Juego en pantalla dividida](docs/guia-cliente-local.md#jugar-en-pantalla-dividida) · [Manual completo](docs/manual.md)
 

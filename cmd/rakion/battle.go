@@ -29,6 +29,8 @@ type battlePlayer struct {
 	foe                     opponent
 	brain                   battleBrain
 	kills, deaths, damage   int
+	assists                 int
+	assistUntil             [len(botLineup{})]float32
 	revive, shield          float32
 	burnAfter, staggerAfter float32
 	chaosUnavailable        bool
@@ -39,27 +41,31 @@ type battlePlayer struct {
 }
 
 type arenaBattle struct {
-	guests     []*splitArena // J2..J4 in local screen order
-	keyboard   int
-	devices    [4]int32
-	order      battleOrder
-	series     battleSeries
-	totalsView bool
-	saved      bool
-	receipts   localReceipts
-	saveError  error
-	cells      []rkassets.StageSpawn
-	lineup     botLineup
-	guide      arenaGuide
-	arena      int
-	mode       string
-	field      *waveRun
-	route      *arenaPath
-	players    []battlePlayer
-	human      stageCreature
-	target     int
-	score      [2]int
-	soloLeader int // first seat to reach the leading kill count
+	guests         []*splitArena // J2..J4 in local screen order
+	keyboard       int
+	devices        [4]int32
+	order          battleOrder
+	series         battleSeries
+	totalsView     bool
+	csvCopied      bool
+	recordingURL   string
+	recordingError bool
+	trace          *cpuTrace
+	saved          bool
+	receipts       localReceipts
+	saveError      error
+	cells          []rkassets.StageSpawn
+	lineup         botLineup
+	guide          arenaGuide
+	arena          int
+	mode           string
+	field          *waveRun
+	route          *arenaPath
+	players        []battlePlayer
+	human          stageCreature
+	target         int
+	score          [2]int
+	soloLeader     int // first seat to reach the leading kill count
 	// In Golem War, three NPCs follow the player bodies in the field.
 	// One neutral body presents a different health pool to each team.
 	gold           int
@@ -102,6 +108,9 @@ func (s *scene) startBattleRound(arena int, mode string, count int, lineup botLi
 	if count > len(lineup) || count < meta.Minimum || count > meta.Maximum || mode != soloBattle && count%2 != 0 {
 		return fmt.Errorf("cantidad de jugadores inválida")
 	}
+	if series.cpu {
+		lineup = lineup.automated()
+	}
 	seats := lineup.guests(count)
 	if len(seats) > 3 {
 		return fmt.Errorf("se admiten hasta cuatro jugadores locales")
@@ -131,24 +140,59 @@ func (s *scene) startBattleRound(arena int, mode string, count int, lineup botLi
 	s.loading.begin(battleBrief(arenas[arena], mode, count, series))
 	defer s.loading.end()
 	err = s.loadScene(s.level.levelPack, true, arenas[arena], func(g *geometry) error {
-		m := &waveRun{data: stage, target: -1, skins: map[string]*creatureSkin{}}
-		g.waves = m
-		match := &arenaBattle{series: series, lineup: lineup, cells: roster, field: m, arena: arena, mode: mode, players: make([]battlePlayer, count), gold: -1, carrier: -1, winner: -1}
-		m.battle = match
-		return match.prepare(s, g)
+		match := newBattleRound(stage, roster, arena, count, lineup, series)
+		g.waves = match.field
+		return match.prepare(s, g, nil)
 	})
 	if err == nil {
 		s.arenaIndex = arena
-		s.actor.equip(0)
+		s.resetBattlePose()
 		s.showHitboxes = false
-		s.guarding = false
 	}
 	return err
 }
 
-func (a *arenaBattle) prepare(s *scene, g *geometry) error {
+func newBattleRound(stage *rkassets.WaveStage, cells []rkassets.StageSpawn, arena, count int, lineup botLineup, series battleSeries) *arenaBattle {
+	m := &waveRun{data: stage, target: -1, skins: map[string]*creatureSkin{}}
+	a := &arenaBattle{series: series, lineup: lineup, cells: cells, field: m, arena: arena,
+		mode: stage.Mode, players: make([]battlePlayer, count), gold: -1, carrier: -1, winner: -1}
+	m.battle = a
+	return a
+}
+
+// A spectator cannot change the map, rig or seat order within a series.
+// Reuse their meshes, but give every player a fresh brain and combat state.
+func (s *scene) restartExhibition(last *arenaBattle, series battleSeries) error {
+	g := s.level
+	old := last.field
+	stage := *old.data
+	next := newBattleRound(&stage, last.cells, last.arena, len(last.players), last.lineup, series)
+	next.field.skins = old.skins
+	duel := g.duel
+	g.waves, g.duel = next.field, encounter{}
+	if err := next.prepare(s, g, last); err != nil {
+		g.waves, g.duel = old, duel
+		return err
+	}
+	// Transfer ownership before releasing the previous round's effects.
+	for i := 1; i < len(last.players); i++ {
+		last.players[i].body.actor = nil
+	}
+	old.skins = nil
+	old.unload()
+	g.items.pickupProgress = g.items.fresh()
+	g.items.vialAngle = 0
+	g.cast, g.blessings = mageCast{}, blessingRound{}
+	g.combatFX, g.hitChain = combatEffects{}, hitChain{}
+	g.scenerySeconds, g.skySeconds = 0, 0
+	s.spawn()
+	s.resetBattlePose()
+	s.showHitboxes = false
+	return nil
+}
+
+func (a *arenaBattle) prepare(s *scene, g *geometry, last *arenaBattle) error {
 	m, n := a.field, len(a.players)
-	a.route = buildArenaPath(g)
 	sites := &g.sites
 	if a.mode == soloBattle {
 		if len(sites.Solo) < n {
@@ -165,12 +209,15 @@ func (a *arenaBattle) prepare(s *scene, g *geometry) error {
 		a.guests = append(a.guests, &splitArena{seat: seat, watching: seat})
 	}
 	a.keyboard, a.devices = 1, [4]int32{-1, -1, -1, -1}
-	modelFile, models, err := openPack(s.actor.actorPack)
-	if err != nil {
-		return err
+	var models *rkassets.XFS2
+	if last == nil {
+		f, pack, err := openPack(s.actor.actorPack)
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+		models = pack.WithAnimationCache()
 	}
-	defer modelFile.Close()
-	models = models.WithAnimationCache()
 	m.enemies = make([]stageCreature, n-1, n+12)
 	for i := range a.players {
 		p := &a.players[i]
@@ -212,7 +259,9 @@ func (a *arenaBattle) prepare(s *scene, g *geometry) error {
 			if a.lineup[i].guest {
 				number = a.lineup[i].profile
 			}
-			if err := s.loadSeat(models, p.body, number, c); err != nil {
+			if last != nil {
+				p.body.actor = last.players[i].body.actor
+			} else if err := s.loadSeat(models, p.body, number, c); err != nil {
 				return err
 			}
 			p.name = fmt.Sprintf("%s %d", classes[c].label, i)
@@ -226,6 +275,9 @@ func (a *arenaBattle) prepare(s *scene, g *geometry) error {
 				b.filter, b.smoothModels, b.classicLight = s.filter, s.smoothModels, s.classicLight
 			}
 			level.waves.addCP(800, p.body.actor.class)
+		}
+		if a.series.cpu {
+			p.name = fmt.Sprintf("%s %02d", p.body.actor.class.label, i+1)
 		}
 		if a.series.played > 0 {
 			w := g.waves
@@ -257,14 +309,19 @@ func (a *arenaBattle) prepare(s *scene, g *geometry) error {
 		a.addGolem(sites.RedMaster, "Maestro rojo", 260, rl.NewColor(255, 132, 105, 255))
 		a.restoreGold()
 	}
+	a.route = buildArenaPath(g)
 	return nil
 }
 
-// Alternate sides in successive rounds so both teams get the same terrain.
-// Golem teams must always start at their own master.
+// Changing the opening side does not consume a round or carry over
+// resources. Golem teams always start at their own master.
+func (a *arenaBattle) reversedStart() bool {
+	return (a.mode == teamBattle || a.mode == leaderBattle) && a.series.reverse != (a.series.played%2 == 1)
+}
+
 func (a *arenaBattle) startLine(sites *rkassets.BattleSites, team int) []rkassets.BattlePoint {
-	if a.mode != golemBattle {
-		team ^= a.series.played % 2
+	if a.reversedStart() {
+		team ^= 1
 	}
 	if team == 1 {
 		return sites.Red
@@ -306,19 +363,35 @@ func (a *arenaBattle) close() {
 	}
 }
 
+// Reused rigs must start at rest. A leftover sprint blend changes the
+// first stride and the body boxes that opponents aim at.
+func (b *scene) resetBattlePose() {
+	b.guarding, b.padForwardHeld, b.padSprinting = false, false, false
+	b.moveDirection = rl.Vector3{}
+	reset := func(g *geometry, slot int) {
+		g.equip(slot)
+		m := g.motion
+		m.hasPoseYaw, m.sprintBlend, m.bowTension = false, 0, 0
+		m.aimTravel, m.stepContacts = rl.Vector3{}, [2]bool{}
+	}
+	reset(b.actor, 0)
+	if form := b.actor.chaosForm; form != nil && form.motion != nil {
+		reset(form, form.weaponSlot)
+	}
+}
+
 func (p *battlePlayer) reset(pt rkassets.BattlePoint) {
 	b := p.body
 	b.pos, b.facing = worldPoint(pt.Position), pt.Heading
 	b.yaw, b.pitch = float64(b.facing)*math.Pi/180, restingPitch
-	b.cameraFollowing, b.guarding, b.jumping = false, false, false
+	b.cameraFollowing, b.jumping = false, false
 	b.verticalSpeed, b.stepOffset, b.jumpBuffer, b.ledgeGrace = 0, 0, 0, 0
 	b.level.duel = encounter{}
 	b.level.duel.startVitals(b.actor.class)
 	b.level.cast = mageCast{}
 	b.level.waves.chaosUntil = 0
 	b.level.duel.cancelDraw()
-	b.actor.equip(0)
-	b.actor.motion.hasPoseYaw = false
+	b.resetBattlePose()
 	p.brain = battleBrain{}
 	p.revive, p.burnAfter, p.staggerAfter = 0, 0, 0
 }
@@ -340,6 +413,7 @@ func (a *arenaBattle) restoreGold() {
 	g.reactionClip, g.knockedDown, g.stunLeft = "", false, 0
 	a.goldHP = [2]int{g.enemyHP, g.enemyHP}
 	a.carrier, a.expires = -1, 0
+	a.refreshGolemRoutes()
 }
 
 func (a *arenaBattle) announce(message string) {
@@ -351,6 +425,8 @@ func (a *arenaBattle) finish(winner int, reason string) {
 		return
 	}
 	a.winner, a.reason, a.field.finished = winner, reason, true
+	// The last round can have a different winner from the series.
+	a.totalsView = a.rounds() > 1 && a.finalRound()
 }
 
 func bestScore(scores []int) int {
@@ -391,6 +467,14 @@ func (a *arenaBattle) timeout() {
 func (a *arenaBattle) onKill(attacker, victim int) {
 	p := &a.players[victim]
 	p.deaths++
+	if attacker >= 0 && attacker != victim && a.mode != soloBattle {
+		for i := range a.players {
+			if i != attacker && a.players[i].team == a.players[attacker].team && p.assistUntil[i] > a.field.elapsed {
+				a.players[i].assists++
+			}
+		}
+	}
+	clear(p.assistUntil[:])
 	p.body.level.setChaosTime(0)
 	if attacker >= 0 && attacker != victim {
 		p.spendDeathCP()

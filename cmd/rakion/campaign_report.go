@@ -127,6 +127,8 @@ const (
 	reportArenas
 	reportPause
 	reportSave
+	reportCopyCPU
+	reportCPUTrack
 	reportModes
 	reportRematch
 	reportTemple

@@ -18,6 +18,8 @@ const (
 	practiceLab
 )
 
+const arenaCard = 1
+
 var lessonNames = [...]string{"Demostración", "Un blanco", "Seis blancos", "Movimiento libre", "Tutorial de clase", "Primera misión", "Visor de movimientos"}
 var arenaGames = [...]string{"Exploración", "Duelo con criatura", "Desafío de tres rondas"}
 var duelDelays = [...]int{0, 50, 100, 200, 350, 500}
@@ -25,7 +27,9 @@ var duelDelays = [...]int{0, 50, 100, 200, 350, 500}
 type modeOptions struct {
 	lineups         [len(battleChoices)]botLineup
 	rounds          [len(battleChoices)]int
+	exhibitions     [len(battleChoices)]lineupEditor
 	editor          *lineupEditor
+	codeCopiedUntil float64
 	history         arenaHistoryView
 	arena, activity int
 	lesson, target  int
@@ -125,7 +129,7 @@ func (g *gallery) selectMode() (dest string) {
 		crop                            rl.Rectangle
 	}{
 		{"etapas", "01    /    CAMPAÑA", "Stages", "48 misiones, 33 con", "modo cooperativo.", &g.worldMap, rl.NewRectangle(60, 50, 860, 610)},
-		{"arena", "02    /    1–4 JUGADORES", "Arena libre", "15 mapas con IA y", "pantalla dividida.", &g.hall, rl.NewRectangle(160, 85, 700, 495)},
+		{"arena", "02    /    1–4 JUGADORES", "Arena libre", "15 mapas, CPU vs CPU", "y pantalla dividida.", &g.hall, rl.NewRectangle(160, 85, 700, 495)},
 		{"duelo", "03    /    DOS JUGADORES", "Duelo en PC", "Elige tu clase y enfrenta", "a otro jugador local.", &g.titleArt, rl.NewRectangle(257, 165, 562, 426)},
 		{"practica", "04    /    ENTRENAMIENTO", "Práctica", "Tutoriales de clase y", "combate con 29 blancos.", &g.titleArt, rl.NewRectangle(590, 14, 430, 322)},
 	}
@@ -218,6 +222,21 @@ func (g *gallery) selectMode() (dest string) {
 					dest = "historial"
 				}
 				g.selectArenaGame(left, y)
+				if g.button(rl.NewRectangle(left+total-443, top-64, 231, 37), "Código o CSV   Ctrl + V", false) || controlPress(rl.KeyV) {
+					g.pasteCPUCode()
+				} else if modes := opt.modesForMap(); len(modes) > len(arenaGames) {
+					key := "V"
+					if prompts.row != 0 {
+						key = "Select"
+					}
+					if g.button(rl.NewRectangle(left+174, g.height-48, 207, 35), key+"    CPU vs CPU", false) || menuPress(rl.KeyV, rl.GamepadButtonMiddleLeft) {
+						g.notice = ""
+						if opt.activity < len(arenaGames) {
+							opt.activity = modes[len(arenaGames)]
+						}
+						opt.editExhibition(opt.activity - len(arenaGames))
+					}
+				}
 				if i := opt.activity - len(arenaGames); i >= 0 {
 					if g.button(rl.NewRectangle(left+total-395, g.height-48, 192, 35), "Alineación", false, cellsPrompt) || menuPress(rl.KeyK, rl.GamepadButtonRightFaceLeft) {
 						opt.editor = &lineupEditor{draft: opt.lineups[i], seat: 1, mode: i, rounds: max(1, opt.rounds[i])}

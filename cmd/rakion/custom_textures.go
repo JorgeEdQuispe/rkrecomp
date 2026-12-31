@@ -118,11 +118,12 @@ func (b *reliefBinding) restore() {
 // Material maps are shared by the model and all its draw views. Register
 // their albedo slots for their lifetime, exclusively on the GL thread.
 type textureLibrary struct {
-	root    string
-	enabled bool
-	filter  textureFilter
-	slots   map[*rl.Texture2D]*colorBinding
-	cache   map[string]*replacement
+	baseOnly bool // CSV simulation loads base materials without baking relief or light maps.
+	root     string
+	enabled  bool
+	filter   textureFilter
+	slots    map[*rl.Texture2D]*colorBinding
+	cache    map[string]*replacement
 }
 
 var localTextures textureLibrary

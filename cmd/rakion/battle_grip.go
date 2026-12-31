@@ -36,7 +36,9 @@ func (a *arenaBattle) holdTarget(m *waveRun, target *encounter, move movementSta
 			b.guarding, b.facing, b.jumpBuffer = false, c.facing, 0
 			b.actor.motion.hasPoseYaw = false
 			p := &a.players[b.level.waves.seat]
-			p.brain = battleBrain{lastDamage: p.damage}
+			// Discard the interrupted inputs. Retain the recovery cooldown
+			// so a grab cannot force the same wake-up attack every time.
+			p.brain = battleBrain{lastDamage: p.damage, nextCounter: p.brain.nextCounter}
 		}
 		return
 	}

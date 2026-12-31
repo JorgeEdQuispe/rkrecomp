@@ -5,7 +5,6 @@ import (
 	"image/color"
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"testing"
 
@@ -58,10 +57,7 @@ func TestV292PlayerDisplacement(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires v292 player models")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(400, 400, "Player displacement")
-	defer rl.CloseWindow()
+	openTestWindow(t, 400, 400, "Player displacement")
 	sh := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(sh)
 	lights := newSceneLights(sh)

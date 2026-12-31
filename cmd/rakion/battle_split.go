@@ -57,6 +57,9 @@ func (m *waveRun) guest() *splitArena {
 }
 
 func (a *arenaBattle) number(seat int) int {
+	if a.series.cpu {
+		return 0
+	}
 	if seat == 0 {
 		return 1
 	}

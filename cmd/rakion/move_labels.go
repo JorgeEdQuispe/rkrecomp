@@ -20,6 +20,73 @@ var chaosTechniques = map[string][3]string{
 	"mage":       {"Abanico de púas", "Fuego convergente", "Plegaria para aliados"},
 }
 
+// Bow draws, thrown weapons and spells share poses. Use the class and
+// form at the time of the pose, including when reviewing an older frame.
+func combatActionLabel(state movementState, hero *playerClass, chaos bool) string {
+	if hero == nil {
+		return motionLabel(state)
+	}
+	id := hero.id
+	if chaos {
+		moves := chaosTechniques[id]
+		switch state {
+		case drawingStrike, drawingFireBall:
+			return "Cargar técnica"
+		case attacking, meleeStrike, comboTwo, comboThree:
+			return moves[0]
+		case chargedStrike, castingFireBall:
+			return moves[1]
+		case guardSpecial, chaosPrayer, phoenix:
+			return moves[2]
+		}
+		return motionLabel(state)
+	}
+	switch state {
+	case drawingBow:
+		switch id {
+		case "mage":
+			return "Cargar bomba"
+		case "swordman", "blacksmith":
+			return "Apuntar " + hero.gear[1].label
+		}
+	case drawingFireBall:
+		if id == "ninja" {
+			return "Cargar lluvia"
+		}
+	case attacking, runningThrow:
+		switch id {
+		case "mage":
+			return "Lanzar bomba"
+		case "ninja":
+			return "Abanico de shurikens"
+		case "battlebow":
+			return "Disparar flecha"
+		case "swordman", "blacksmith":
+			return "Lanzar " + hero.gear[1].label
+		}
+	case airThrow:
+		return "Shurikens en el aire"
+	case fallingStars:
+		return "Lluvia de shurikens"
+	case drawingStrike:
+		if id == "mage" {
+			return "Cargar curación"
+		}
+	case chargedStrike:
+		if id == "mage" {
+			return "Bendición curativa"
+		}
+	case projection:
+		return "Púas de hielo"
+	case guardSpecial:
+		if id == "mage" {
+			return "Tornado"
+		}
+		return guardMoves[id]
+	}
+	return motionLabel(state)
+}
+
 func (r *moveRun) lesson(c *playerClass, device int) (title, keys string) {
 	a, b, grip, guard, jump, forward := "Clic izq.", "Clic der.", "X", "E", "Espacio", "W"
 	if device != 0 {

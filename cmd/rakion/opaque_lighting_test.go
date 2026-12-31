@@ -4,7 +4,6 @@ import (
 	"image/color"
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"testing"
 
@@ -18,10 +17,7 @@ func TestV292OpaqueLighting(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original v292 packs")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(576, 360, "Luz sobre escenario y jugadores")
-	defer rl.CloseWindow()
+	openTestWindow(t, 576, 360, "Luz sobre escenario y jugadores")
 	sh := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(sh)
 	l := newSceneLights(sh)

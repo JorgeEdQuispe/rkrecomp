@@ -20,6 +20,9 @@ func splitViews(w, h int32) [2]rl.Rectangle {
 }
 
 func (a *arenaBattle) mapGoal(seat int) *stageCreature {
+	if a.series.cpu {
+		return nil
+	}
 	team := a.players[seat].team
 	switch a.mode {
 	case teamBattle:
@@ -195,11 +198,16 @@ func (a *arenaBattle) drawSeatHUD(seat int, w, h int32) {
 				action = "Espada dorada   ·   "
 			}
 		}
-		instruction = fmt.Sprintf("%s%s    ·    %.0f m", action, goal.name, rl.Vector3Distance(goal.pos, b.pos))
+		instruction = fmt.Sprintf("%s%s    ·    %.0f m", action, a.targetName(goal), rl.Vector3Distance(goal.pos, b.pos))
 	}
 	hudInscription(instruction, 16, 66, 15, gold)
 	if a.order != orderFree && p.team == 0 {
-		hudInscription(a.orderLabel(), 16, 89, 14, tint)
+		order := a.orderLabel()
+		size := int32(14)
+		for size > 11 && textWidth(order, size) > w-32 {
+			size--
+		}
+		hudInscription(order, 16, 89, size, tint)
 	}
 	if d.playerHP <= 0 {
 		msg := "Fuera de combate"

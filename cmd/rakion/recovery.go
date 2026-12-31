@@ -164,6 +164,18 @@ func (s *scene) advanceRecovery(d *encounter, previous float32) bool {
 	if move == fallFront || move == fallBack {
 		if d.playerWait == 0 {
 			if s.jumping {
+				// In the low-gravity shaft the floor can be more than ten
+				// seconds away. After the full knockdown clip, let both
+				// players and bots steer again if landing is still distant.
+				// A queued wake-up strike requires ground contact.
+				if accel := s.level.accelerationAt(s.pos); accel < gravity {
+					// Look one second ahead and keep at least a metre for landing.
+					drop := max(float32(1), -s.verticalSpeed+accel/2)
+					if !s.level.hitWithin(rl.Vector3Add(s.pos, up), down, 1+drop).Hit {
+						d.playerAttack, d.wakeChoice = standing, riseInPlace
+						return false
+					}
+				}
 				d.playerWait = .001 // hold the final fallen pose until grounded
 			} else if !s.startRecovery(d.wakeChoice) {
 				d.playerAttack = standing

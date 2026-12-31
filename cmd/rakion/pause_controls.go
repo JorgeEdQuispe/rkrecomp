@@ -15,10 +15,13 @@ func (s *scene) restartRun() error {
 				series := a.series
 				if m.finished {
 					if a.finalRound() {
-						series = battleSeries{total: a.rounds()}
+						series = battleSeries{total: a.rounds(), cpu: a.series.cpu, reverse: a.series.reverse}
 					} else {
 						series = a.standings()
 					}
+				}
+				if series.cpu {
+					return s.restartExhibition(a, series)
 				}
 				return s.startBattleRound(a.arena, a.mode, len(a.players), a.lineup, series)
 			}

@@ -441,6 +441,8 @@ type scene struct {
 	onFloor                bool
 	jumping                bool
 	verticalSpeed          float32
+	cornerSlide            rl.Vector3
+	timeOnBody             float32
 	cameraFollowing        bool
 	cameraFloorY           float32
 	cameraLiftSpeed        float32
@@ -725,6 +727,25 @@ func (g *geometry) wallContact(pos, dir rl.Vector3, step, radius, low, high floa
 	return nearest
 }
 
+// Some meshes are two-sided. In Covolt a downward face can instead be
+// the bottom of a solid bridge, up to eight metres below the actual deck.
+func (g *geometry) bridgeUnderside(hit rl.RayCollision) bool {
+	return g.name == "Covolt" && hit.Normal.Y < -.55
+}
+
+const jumpHeadroom = 1.8
+
+// The sloping ridge under Covolt's bridge rises right into its underside.
+// A horizontal wall check alone cannot catch the loss of headroom while
+// walking uphill. Check the same height as the upward jump sweep.
+func (g *geometry) lowBridge(pos rl.Vector3) bool {
+	if g.name != "Covolt" {
+		return false
+	}
+	h := g.hitWithin(rl.Vector3Add(pos, rl.Vector3{Y: .01}), up, jumpHeadroom-.01)
+	return h.Hit && g.bridgeUnderside(h)
+}
+
 // Find a suspended slab between the two horizontal wall probes. Looking
 // from both sides distinguishes a slab from a single walkable ramp face.
 func (g *geometry) insideShelf(pos rl.Vector3, low float32) bool {
@@ -883,6 +904,11 @@ func (s *scene) travel(dir rl.Vector3, dt, speed float32, jump bool) {
 	step := dt / float32(steps)
 	for i := range steps {
 		slide := s.jumpStep(step, jump && i == 0)
+		// A committed exit has used this step's horizontal travel.
+		// Steering into the same corner would undo it before gravity acts.
+		if s.timeOnBody >= bodySlideDelay && s.cornerSlide != (rl.Vector3{}) {
+			continue
+		}
 		walk := dir
 		pace := speed
 		if inward := rl.Vector3DotProduct(dir, slide); inward < 0 {
@@ -978,6 +1004,9 @@ func (s *scene) stepOnMap(dir rl.Vector3, step, low float32) {
 		return
 	}
 	if s.jumping {
+		if s.level.lowBridge(pos) {
+			return
+		}
 		// Vertical integration checked the floor at the OLD x/z. Even on
 		// the way up, horizontal travel can meet a rising ramp before
 		// the next gravity step. Probe only the rise reachable in this
@@ -994,7 +1023,9 @@ func (s *scene) stepOnMap(dir rl.Vector3, step, low float32) {
 			// flat landings to gravity; a bridge just above or behind the
 			// feet is not a contact along this path.
 			if rl.Vector3DotProduct(dir, n) < 0 && rl.Vector3DotProduct(rl.Vector3Subtract(s.pos, floor.Point), n) >= -skin {
-				s.land(floor.Point)
+				if !s.level.lowBridge(floor.Point) {
+					s.land(floor.Point)
+				}
 				return
 			}
 			// At a ramp's side the top can be a few centimetres above
@@ -1031,6 +1062,9 @@ func (s *scene) stepOnMap(dir rl.Vector3, step, low float32) {
 			if !edge.Hit || edge.Normal.Y < .55 || rl.Vector3DotProduct(dir, edge.Normal) >= 0 {
 				return
 			}
+		}
+		if s.level.lowBridge(hit.Point) || s.level.bridgeUnderside(hit) {
+			return
 		}
 		s.pos = hit.Point
 	}
@@ -1089,11 +1123,13 @@ func (s *scene) jumpLaunchSpeed() float32 {
 // Vertical motion is local to the walkable scene. A landing uses the same
 // terrain and solid props as walking, including the tops of Cage's platforms.
 func (s *scene) jumpStep(dt float32, pressed bool) rl.Vector3 {
+	slide, contact := s.cornerSlide, s.timeOnBody
+	s.cornerSlide, s.timeOnBody = rl.Vector3{}, 0
 	dt = min(dt, .05)
 	if pressed {
 		s.jumpBuffer = .12
 	}
-	if s.jumpBuffer > 0 && (!s.jumping || s.ledgeGrace > 0) {
+	if s.jumpBuffer > 0 && (!s.jumping || s.ledgeGrace > 0) && !s.level.lowBridge(s.pos) {
 		// A cut from the ground or the previous jump cannot carry its
 		// contact window or recovery into a new jump.
 		d := &s.level.duel
@@ -1136,7 +1172,7 @@ func (s *scene) jumpStep(dt float32, pressed bool) rl.Vector3 {
 	bodyTime, normal, obstacle := s.sweepCreatures(rl.Vector3Scale(up, dy))
 	dy *= bodyTime
 	if dy > 0 {
-		head := rl.Vector3Add(s.pos, rl.NewVector3(0, 1.8, 0))
+		head := rl.Vector3Add(s.pos, rl.NewVector3(0, jumpHeadroom, 0))
 		if ceiling := s.level.hit(head, up); ceiling.Hit && ceiling.Distance <= dy {
 			s.verticalSpeed = 0
 			dy = max(0, ceiling.Distance-.01)
@@ -1153,25 +1189,12 @@ func (s *scene) jumpStep(dt float32, pressed bool) rl.Vector3 {
 	if bodyTime < 1 {
 		s.verticalSpeed = 0
 		if normal.Y > 0 {
-			// A creature can block the fall but is not a platform. Slide
-			// off its footprint while airborne; only terrain can land us.
-			away := rl.NewVector3(s.pos.X-obstacle.pos.X, 0, s.pos.Z-obstacle.pos.Z)
-			if rl.Vector3Length(away) < .001 {
-				away = cameraDirection(float64(s.facing)*rl.Deg2rad, 0)
+			// Battle crowds can pin a fighter between opponents. Campaign
+			// guides depend on the original timing of creature collisions.
+			if m := s.level.waves; m != nil && m.battle != nil {
+				s.timeOnBody = contact + dt
 			}
-			away = rl.Vector3Normalize(away)
-			step := dt * travelSpeed
-			before := s.pos
-			s.moveOnMap(away, step)
-			if floorDistance(s.pos, before) < .001 {
-				// A wall can close the shortest exit: follow its side.
-				side := rl.NewVector3(-away.Z, 0, away.X)
-				s.moveOnMap(side, step)
-				if floorDistance(s.pos, before) < .001 {
-					s.moveOnMap(rl.Vector3Negate(side), step)
-				}
-			}
-			return away
+			return s.slideOffBody(obstacle, slide, dt*travelSpeed)
 		}
 	}
 	if s.pos.Y < s.level.bounds.Min.Y-2 {
@@ -1621,22 +1644,20 @@ func (s *scene) placeCamera(subject *scene, desired, dt float32, shoulder bool) 
 	if shoulder {
 		// The shoulder ray can clear a slope or pillar while the lower
 		// half of the character is hidden. Keep both sides in view.
-		right := rl.Vector3Normalize(rl.Vector3CrossProduct(up, eyeRay))
 		low := rl.Vector3Add(subject.playerDrawPos(), rl.NewVector3(0, .32, 0))
 		if !subject.jumping {
 			// A tread may hide a boot without hiding the player. Keep the
 			// sight probes above a walkable lip even during stair smoothing.
 			low.Y = subject.pos.Y + maxStepUp + .02
 		}
-		for _, side := range [...]float32{-.24, .24} {
-			from := rl.Vector3Add(low, rl.Vector3Scale(right, side))
-			eye := rl.Vector3Add(collisionPivot, rl.Vector3Scale(eyeRay, clearance/desired))
-			ray := rl.Vector3Subtract(eye, from)
-			length := rl.Vector3Length(ray)
-			if hit := s.level.hitWithin(from, rl.Vector3Normalize(ray), length); hit.Hit {
-				clearance = max(.15, clearance*hit.Distance/length-.2)
+		limit := s.level.lowerClearance(low, collisionPivot, eyeRay, desired, clearance)
+		if (limit < min(3, clearance) || s.framing.inset > .001) && clearance == desired &&
+			lift == 0 && s.framing.aim < .01 && rl.Vector3LengthSqr(s.cameraDeflection) <= .000001 {
+			if ray, fits := s.fitShoulder(low, collisionPivot, desired, limit < clearance); fits {
+				eyeRay, limit = ray, desired
 			}
 		}
+		clearance = limit
 	}
 	if !s.cameraFollowing || clearance < s.cameraDistance {
 		s.cameraDistance = clearance
@@ -1668,8 +1689,6 @@ func (s *scene) placeCamera(subject *scene, desired, dt float32, shoulder bool) 
 
 func (s *scene) cameraBoom() rl.Vector3 {
 	if s.shoulderCamera() {
-		pitch := s.pitch
-		back := cameraDirection(s.yaw, pitch)
 		side := s.framing.side
 		if s.framing.distance == 0 {
 			side = restingShoulderOffset
@@ -1677,14 +1696,7 @@ func (s *scene) cameraBoom() rl.Vector3 {
 				side = -side
 			}
 		}
-		// Offset along screen-right even when looking almost straight down.
-		right := cameraDirection(s.yaw+math.Pi/2, 0)
-		boom := rl.Vector3Add(back, rl.Vector3Scale(right, side))
-		// Looking down over a ledge leaves the player lower in frame, so
-		// their head doesn't cover the patch of ground being inspected.
-		downLook := float32(max(0, math.Sin(pitch)))
-		screenUp := rl.Vector3CrossProduct(back, right)
-		return rl.Vector3Normalize(rl.Vector3Add(boom, rl.Vector3Scale(screenUp, .18*downLook*downLook)))
+		return s.shoulderBoom(side)
 	}
 	return cameraDirection(s.yaw, s.pitch)
 }
@@ -1830,7 +1842,7 @@ func (s *scene) drawWorld(camera rl.Camera3D, shadow bool, dt float32) {
 			if sight.subject == s && s.jumping && s.shoulderCamera() {
 				s.drawJumpFootprint()
 			}
-			if view != s && sight.subject != s && s.level.duel.playerHP > 0 {
+			if sight.subject != s && s.level.duel.playerHP > 0 && (view != s || s.level.waves != nil && s.level.waves.battle != nil && s.level.waves.battle.series.cpu) {
 				tint := partyColor(0)
 				if a := s.level.waves.battle; a != nil {
 					tint = a.ringColor(0, sight.subject.level.waves.seat)

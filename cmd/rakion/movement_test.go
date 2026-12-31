@@ -4,7 +4,6 @@ import (
 	"math"
 	"os"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"testing"
 
@@ -162,10 +161,7 @@ func TestIcefieldStairTraversal(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original Icefield collision meshes")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(640, 400, "Icefield stair traversal")
-	defer rl.CloseWindow()
+	openTestWindow(t, 640, 400, "Icefield stair traversal")
 	id, err := arenaIndex("Icefield")
 	if err != nil {
 		t.Fatal(err)
@@ -208,10 +204,7 @@ func TestCageRampContact(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires Cage and the v292 mage")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(640, 400, "Cage ramp contact")
-	defer rl.CloseWindow()
+	openTestWindow(t, 640, 400, "Cage ramp contact")
 	s := scene{smc: standardMage, radius: 5, pitch: .2}
 	if err := s.load(filepath.Join(dir, "LevelsSV.xfs"), true); err != nil {
 		t.Fatal(err)
@@ -268,10 +261,7 @@ func TestUndergroundRampSideEntry(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires the original Underground bridge")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(400, 320, "Underground ramp contact")
-	defer rl.CloseWindow()
+	openTestWindow(t, 400, 320, "Underground ramp contact")
 	id, err := arenaIndex("Underground")
 	if err != nil {
 		t.Fatal(err)
@@ -397,10 +387,7 @@ func TestCageGuardMovement(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original v292 packs")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(640, 400, "Cage guard test")
-	defer rl.CloseWindow()
+	openTestWindow(t, 640, 400, "Cage guard test")
 	shader := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(shader)
 	s := scene{shader: shader, progressDir: t.TempDir()}
@@ -514,10 +501,7 @@ func initCageScene(t *testing.T, s *scene) string {
 	if dir == "" {
 		t.Skip("requires original v292 packs")
 	}
-	runtime.LockOSThread()
-	t.Cleanup(runtime.UnlockOSThread)
-	rl.InitWindow(640, 400, "Cage movement test")
-	t.Cleanup(rl.CloseWindow)
+	openTestWindow(t, 640, 400, "Cage movement test")
 	shader := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	t.Cleanup(func() { rl.UnloadShader(shader) })
 	*s = scene{shader: shader, smc: standardMage, pitch: .28, progressDir: t.TempDir()}

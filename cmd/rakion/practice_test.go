@@ -4,7 +4,6 @@ import (
 	"math"
 	"os"
 	"path/filepath"
-	"runtime"
 	"testing"
 
 	rl "github.com/gen2brain/raylib-go/raylib"
@@ -16,10 +15,7 @@ func TestV292Practice(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original v292 packs")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(960, 620, "Sala de ataques")
-	defer rl.CloseWindow()
+	openTestWindow(t, 960, 620, "Sala de ataques")
 	shader := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(shader)
 	s := scene{smc: classes[2].body(), shader: shader, progressDir: t.TempDir(), mouseLook: true}

@@ -254,3 +254,37 @@ func checkWakeMovement(t *testing.T, s *scene) {
 		}
 	}
 }
+
+// Both a player and a bot use this recovery. A long fall through the
+// low-gravity shaft must not pin either to the last frame of a hit.
+func TestV292GravityRecovery(t *testing.T) {
+	g := loadRouteMap(t, "Gravity")
+	for _, move := range []movementState{fallFront, fallBack} {
+		for _, sample := range []struct {
+			y, speed float32
+			steer    bool
+		}{
+			{-12, -3, true},    // more than a second to the floor
+			{-12, 4, true},     // still rising
+			{-31.8, -3, false}, // about to land
+			{2.1, -3, false},   // normal gravity above the rim
+		} {
+			s := scene{level: g, pos: rl.NewVector3(-1.35, sample.y, .85), jumping: true, verticalSpeed: sample.speed}
+			d := encounter{playerAttack: move, playerWait: .25, wakeChoice: riseAttack}
+			if s.advanceRecovery(&d, .3) || !d.recovering() || d.playerAttack != move {
+				t.Fatal("interrupted the knockdown clip", sample)
+			}
+			d.advanceSwing(.25)
+			if s.advanceRecovery(&d, .25) || !s.jumping || s.verticalSpeed != sample.speed || d.blade != nil {
+				t.Fatal("changed the fall or started a wake-up strike in midair", sample)
+			}
+			if sample.steer {
+				if d.recovering() || d.playerAttack != standing || d.wakeChoice != riseInPlace {
+					t.Errorf("stuck in a long fall: %+v", sample)
+				}
+			} else if !d.recovering() || d.playerAttack != move || d.wakeChoice != riseAttack {
+				t.Errorf("lost the queued recovery: %+v", sample)
+			}
+		}
+	}
+}

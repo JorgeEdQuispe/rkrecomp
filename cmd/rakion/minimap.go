@@ -135,12 +135,144 @@ type duelRadar struct {
 	key   string
 }
 
-func (m *arenaMinimap) drawMap(s *scene, width, height int32, mode mapMode, room *duelRadar) {
+// Leave both rosters room for a full name, three-digit vitals
+// and their margins even at the largest interface scale.
+func exhibitionMapSide(w, h int32) int32 {
+	return min(h-240, w-2*(268+44), 540)
+}
+
+func exhibitionRosterWidth(w, side int32) int32 {
+	return min(294, (w-side)/2-44)
+}
+
+type battleMapPins [len(botLineup{})]struct {
+	point rl.Vector2
+	label rl.Rectangle
+	shown bool
+}
+
+// Use the final label placement. In a crowd the number can be several
+// rows away from its dot, and either one can be clicked.
+func (pins *battleMapPins) pick(at rl.Vector2) int {
+	seat, best := -1, float32(10*10)
+	for i, p := range pins {
+		if !p.shown {
+			continue
+		}
+		if p.label.Width > 0 && rl.CheckCollisionPointRec(at, p.label) {
+			return i
+		}
+		if d := rl.Vector2DistanceSqr(at, p.point); d < best {
+			best, seat = d, i
+		}
+	}
+	return seat
+}
+
+// Reserve the dots first. Number plates may move aside but must stay
+// inside the map and leave every actual position available for clicks.
+func (pins *battleMapPins) arrange(area rl.Rectangle) {
+	for i := range pins {
+		p := &pins[i]
+		p.label = rl.Rectangle{}
+		if !p.shown {
+			continue
+		}
+		for radius := 1; radius <= 8 && p.label.Width == 0; radius++ {
+			best := float32(1e9)
+			for row := -radius; row <= radius; row++ {
+				for col := -radius; col <= radius; col++ {
+					if row != -radius && row != radius && col != -radius && col != radius {
+						continue
+					}
+					dx, dy := 28*float32(col), 23*float32(row)
+					cost := dx*dx + dy*dy
+					if cost >= best {
+						continue
+					}
+					box := rl.NewRectangle(p.point.X+dx-12, p.point.Y+dy-10, 24, 20)
+					if box.X < area.X+1 || box.Y < area.Y+1 ||
+						box.X+box.Width > area.X+area.Width-1 || box.Y+box.Height > area.Y+area.Height-1 {
+						continue
+					}
+					if pins.free(i, box) {
+						best, p.label = cost, box
+					}
+				}
+			}
+		}
+	}
+}
+
+func (pins *battleMapPins) free(seat int, box rl.Rectangle) bool {
+	for j, p := range pins {
+		if !p.shown {
+			continue
+		}
+		if abs32(p.point.X-(box.X+12)) < 21 && abs32(p.point.Y-(box.Y+10)) < 19 {
+			return false
+		}
+		if j < seat && p.label.Width > 0 && abs32(p.label.X-box.X) < 26 && abs32(p.label.Y-box.Y) < 22 {
+			return false
+		}
+	}
+	return true
+}
+
+func (pins *battleMapPins) draw(a *arenaBattle, area rl.Rectangle, focus int) {
+	pins.arrange(area)
+	// Put all leader lines under the plates, even across team colours.
+	for seat, p := range pins {
+		if !p.shown || p.label.Width == 0 {
+			continue
+		}
+		to := rl.NewVector2(p.label.X+12, p.label.Y+10)
+		rl.DrawLineEx(p.point, to, 2.5, slate)
+		rl.DrawLineEx(p.point, to, 1.25, a.ringColor(seat, 0))
+	}
+	for seat, p := range pins {
+		if !p.shown {
+			continue
+		}
+		tint := a.ringColor(seat, 0)
+		if seat != focus {
+			rl.DrawCircleV(p.point, 6, slate)
+			rl.DrawCircleV(p.point, 4.5, tint)
+		}
+		if p.label.Width == 0 {
+			continue
+		}
+		fill, border := hudWell, tint
+		if seat == focus {
+			fill, border, tint = gold, slate, slate
+		}
+		rl.DrawRectangleRounded(p.label, .3, 6, fill)
+		rl.DrawRectangleRoundedLines(p.label, .3, 6, border)
+		label := fmt.Sprintf("%02d", seat+1)
+		uiText(label, int32(p.label.X)+12-textWidth(label, 14)/2, int32(p.label.Y)+3, 14, tint)
+	}
+}
+
+func markBattleTarget(from, to rl.Vector2) {
+	dist := rl.Vector2Distance(from, to)
+	if dist > 12 {
+		for at := float32(8); at < dist-7; at += 11 {
+			begin := rl.Vector2Lerp(from, to, at/dist)
+			end := rl.Vector2Lerp(from, to, min(at+6, dist-7)/dist)
+			rl.DrawLineEx(begin, end, 3.5, slate)
+			rl.DrawLineEx(begin, end, 1.8, gold)
+		}
+	}
+	rl.DrawCircleLinesV(to, 8, gold)
+}
+
+func (m *arenaMinimap) drawMap(s *scene, width, height int32, mode mapMode, room *duelRadar) (pins battleMapPins) {
 	dx, dz := m.BottomRight[0]-m.UpperLeft[0], m.BottomRight[1]-m.UpperLeft[1]
 	if dx == 0 || dz == 0 {
 		return
 	}
 	subject := s.cameraSubject()
+	exhibition := s.level.waves != nil && s.level.waves.battle != nil && s.level.waves.battle.series.cpu
 	full := mode == tacticalMap || mode == teamMap
 	radius, zoom := float32(70), radarZoom(dx, dz)
 	center := rl.NewVector2(float32(width)-radius-22, float32(height)-radius-43)
@@ -150,6 +282,9 @@ func (m *arenaMinimap) drawMap(s *scene, width, height int32, mode mapMode, room
 		center = rl.NewVector2(float32(width)/2, float32(height)/2)
 	} else if full {
 		side := min(height-152, width-84, int32(540))
+		if exhibition {
+			side = exhibitionMapSide(width, height)
+		}
 		radius = float32(side) / 2
 		zoom = 1
 		center = rl.NewVector2(float32(width)/2, float32(height)/2+3)
@@ -175,8 +310,20 @@ func (m *arenaMinimap) drawMap(s *scene, width, height int32, mode mapMode, room
 			uiText("CP", x+side-21, y-46, 13, ink)
 		}
 		ly := y + side + 8
-		drawMapLegend(x, ly, side, room != nil)
-		if room != nil {
+		if !exhibition {
+			drawMapLegend(x, ly, side, room != nil)
+		}
+		if exhibition {
+			m := subject.level.waves
+			p := &m.battle.players[m.seat]
+			label := p.name + "   " + p.exhibitionTarget()
+			uiText(fittedLabel(uiFont, label, float32(side), 15), x, ly, 15, gold)
+			hint := "Clic   Seguir     ·     M / Esc   Volver"
+			if prompts.row != 0 {
+				hint = "Select / B    Volver al combate"
+			}
+			uiText(hint, x, ly+28, 14, ink)
+		} else if room != nil {
 			uiText(room.key+"   Ocultar    ·    Esc   Radar", x, ly+29, 14, ink)
 			rightText(uiFont, "En juego", float32(x+side), float32(ly+29), 13, .1, gold)
 		} else if s.splitRound() != nil {
@@ -354,6 +501,9 @@ func (m *arenaMinimap) drawMap(s *scene, width, height int32, mode mapMode, room
 		}
 		for i := range m.enemies {
 			c := &m.enemies[i]
+			if exhibition && i < len(m.battle.players)-1 {
+				continue // draw the numbered roster, including seat zero, below
+			}
 			if c.enemyHP > 0 {
 				color := rl.Red
 				if c.friendly {
@@ -370,7 +520,21 @@ func (m *arenaMinimap) drawMap(s *scene, width, height int32, mode mapMode, room
 			}
 		}
 		if a := m.battle; a != nil {
-			if len(a.guests) > 0 {
+			if full && exhibition {
+				for seat, p := range a.players {
+					if p.body.level.duel.playerHP > 0 {
+						pins[seat].point = rl.Vector2Add(center, objectiveOffset(offset(p.body.pos), radius, true))
+						pins[seat].shown = true
+					}
+				}
+				focus := subject.level.waves.seat
+				if c := a.players[focus].exhibitionFocus(); c != nil {
+					from := pins[focus].point
+					to := rl.Vector2Add(center, objectiveOffset(offset(c.pos), radius, true))
+					markBattleTarget(from, to)
+				}
+				pins.draw(a, dst, focus)
+			} else if len(a.guests) > 0 {
 				for seat, p := range a.players {
 					num := a.number(seat)
 					if num == 0 || p.body == subject || p.body.level.duel.playerHP <= 0 {
@@ -446,10 +610,15 @@ func (m *arenaMinimap) drawMap(s *scene, width, height int32, mode mapMode, room
 	center = rl.Vector2Add(center, rl.NewVector2(max(-radius, min(radius, player.X)), max(-radius, min(radius, player.Y))))
 	tip := rl.NewVector2(center.X+7*dir.X, center.Y+7*dir.Y)
 	rl.DrawCircleV(center, 8, hudWell)
+	tint := rl.SkyBlue
+	if exhibition {
+		tint = gold
+	}
 	for _, side := range [...]float32{-1, 1} {
 		wing := rl.NewVector2(center.X-4*dir.X+side*5*dir.Y, center.Y-4*dir.Y-side*5*dir.X)
-		rl.DrawLineEx(wing, tip, 3, rl.SkyBlue)
+		rl.DrawLineEx(wing, tip, 3, tint)
 	}
+	return pins
 }
 
 func drawMapLegend(x, ly, side int32, duel bool) {

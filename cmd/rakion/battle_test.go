@@ -171,9 +171,23 @@ func TestBattleRosters(t *testing.T) {
 	}
 }
 
+// Drive the local player through the normal input path. Leave the first
+// three ticks neutral, as in the frame rate test.
+func stepBattleHost(s *scene, tick int, dt float32) {
+	var keys rl.Vector3
+	var pad padMotion
+	var jump bool
+	if tick > 2 && s.level.duel.playerHP > 0 {
+		var speed float32
+		pad, speed, jump = s.level.waves.battle.botInput(0, dt)
+		keys = rl.Vector3Scale(pad.walk, speed/s.classSpeed(runSpeed))
+		pad.walk = rl.Vector3{}
+	}
+	s.stepPlayer(dt, keys, pad, nil, jump, false)
+}
+
 // Exercise real input, simulation, scoring and cleanup for all the combinations
-// of the mode selector. The pilot uses the same buttons as a human; there
-// are no writes to scores, health or positions once a round starts.
+// of the mode selector. Never write scores, health or positions during play.
 func TestV292BattleMatches(t *testing.T) {
 	if testing.Short() {
 		t.Skip("full rounds")
@@ -208,16 +222,7 @@ func TestV292BattleMatches(t *testing.T) {
 			}
 			limit := int(float32(m.data.Limit+2) / dt)
 			for tick := 0; tick < limit && !m.finished; tick++ {
-				var keys rl.Vector3
-				var pad padMotion
-				var jump bool
-				if tick > 2 && s.level.duel.playerHP > 0 {
-					var speed float32
-					pad, speed, jump = a.botInput(0, dt)
-					keys = rl.Vector3Scale(pad.walk, speed/s.classSpeed(runSpeed))
-					pad.walk = rl.Vector3{}
-				}
-				s.stepPlayer(dt, keys, pad, nil, jump, false)
+				stepBattleHost(&s, tick, dt)
 				for j := range a.players {
 					b := a.players[j].body
 					if math.IsNaN(float64(rl.Vector3LengthSqr(b.pos))) || b.pos.Y < s.level.bounds.Min.Y-10 {

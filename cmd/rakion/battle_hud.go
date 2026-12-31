@@ -41,6 +41,10 @@ func (a *arenaBattle) scoreText() string {
 	case teamBattle:
 		return fmt.Sprintf("Azul    %d    /    %d    Rojo", a.score[0], a.score[1])
 	case soloBattle:
+		if a.series.cpu {
+			lead := &a.players[a.soloLeader]
+			return fmt.Sprintf("%s    ·    %d / %d bajas", lead.name, lead.kills, a.target)
+		}
 		if len(a.guests) > 0 {
 			score := fmt.Sprintf("Bajas   J1 %d", a.players[0].kills)
 			for j, g := range a.guests {
@@ -147,7 +151,39 @@ func (a *arenaBattle) table(x, y, step int32) {
 	a.drawScores(x, y, step, nil)
 }
 
-func (a *arenaBattle) drawScores(x, y, step int32, series *battleSeries) {
+// Leave room for three-digit series totals after the role column.
+const scoreRoleEdge = 220
+
+func (a *arenaBattle) scoreRole(id int, live bool) string {
+	role := ""
+	switch {
+	case a.isLeader(id):
+		role = "Líder"
+	case a.mode == golemBattle && a.carrier == id:
+		role = "Espada"
+	}
+	if live {
+		if remaining := a.players[id].body.level.chaosTime(); remaining > 0 {
+			if role != "" {
+				role += " · "
+			}
+			role += fmt.Sprintf("Caos %d s", int(math.Ceil(float64(remaining))))
+		}
+	}
+	return role
+}
+
+func scoreLabelSize(name, role string) int32 {
+	size := int32(15)
+	for size > 12 && textWidth(name, size)+8+textWidth(role, size) > scoreRoleEdge {
+		size--
+	}
+	return size
+}
+
+// Return the order actually drawn so clicking a row follows the correct
+// fighter even when damage has just changed the rankings.
+func (a *arenaBattle) drawScores(x, y, step int32, series *battleSeries) []int {
 	order := make([]int, len(a.players))
 	for i := range order {
 		order[i] = i
@@ -176,9 +212,15 @@ func (a *arenaBattle) drawScores(x, y, step int32, series *battleSeries) {
 	if series != nil {
 		last = "VICT."
 	}
-	for i, title := range []string{"JUGADOR", "BAJAS", "MUERTES", "DAÑO", last} {
-		at := x + [...]int32{0, 228, 294, 382, 451}[i]
-		uiText(title, at, y, 12, hudMetal)
+	columns := [...]int32{262, 332, 389, 440, 490}
+	if a.mode == soloBattle {
+		columns = [...]int32{265, 348, 0, 419, 486}
+	}
+	uiText("JUGADOR", x, y, 12, hudMetal)
+	for i, title := range [...]string{"BAJAS", "MUERTES", "ASIST.", "DAÑO", last} {
+		if columns[i] > 0 {
+			uiText(title, x+columns[i]-textWidth(title, 12), y, 12, hudMetal)
+		}
 	}
 	rl.DrawRectangle(x, y+18, 497, 1, rl.Fade(hudMetal, .4))
 	for j, id := range order {
@@ -190,29 +232,108 @@ func (a *arenaBattle) drawScores(x, y, step int32, series *battleSeries) {
 		} else if p.team != 0 {
 			tint = rl.NewColor(248, 137, 108, 255)
 		}
-		if a.number(id) > 0 {
+		if a.number(id) > 0 || a.series.cpu && !a.field.finished && id == a.watching {
 			rl.DrawRectangle(x-7, yy-2, 511, step-1, rl.Fade(gold, .13))
 		}
-		title := p.name
-		if a.isLeader(id) {
-			title += "   ·   Líder"
+		size := int32(15)
+		if role := a.scoreRole(id, series == nil && !a.field.finished); role != "" {
+			size = scoreLabelSize(p.name, role)
+			uiText(role, x+scoreRoleEdge-textWidth(role, size), yy+(15-size)/2, size, gold)
 		}
-		if a.carrier == id {
-			title += "   ·   Espada"
-		}
-		if remaining := p.body.level.chaosTime(); series == nil && !a.field.finished && remaining > 0 {
-			title += fmt.Sprintf("   ·   Caos %.0f s", remaining)
-		}
-		uiText(fittedLabel(uiFont, title, 218, 15), x, yy, 15, tint)
-		stats := [...]int{p.kills, p.deaths, p.damage, p.body.level.duel.playerHP}
+		uiText(p.name, x, yy+(15-size)/2, size, tint)
+		stats := [...]int{p.kills, p.deaths, p.assists, p.damage, p.body.level.duel.playerHP}
 		if series != nil {
 			t := series.scores[id]
-			stats = [4]int{t.kills, t.deaths, t.damage, t.wins}
+			stats = [5]int{t.kills, t.deaths, t.assists, t.damage, t.wins}
 		}
 		for k, n := range stats {
+			if columns[k] == 0 {
+				continue
+			}
 			str := fmt.Sprint(n)
-			uiText(str, x+[...]int32{265, 348, 419, 486}[k]-textWidth(str, 15), yy, 15, ink)
+			uiText(str, x+columns[k]-textWidth(str, 15), yy, 15, ink)
 		}
+	}
+	return order
+}
+
+type battleResultText struct {
+	title, score, clock, detail, footer string
+	accent                              rl.Color
+}
+
+func (text battleResultText) headingSizes(space int32) (title, score int32) {
+	title, score = 33, 15
+	for textWidth(text.title, title)+textWidth(text.score, score) > space {
+		switch {
+		case title > 25:
+			title--
+		case score > 12:
+			score--
+		case title > 19:
+			title--
+		default:
+			return
+		}
+	}
+	return
+}
+
+// Switch the whole report at once. The last round and the series can have
+// opposite winners, and the final round clock excludes the earlier rounds.
+func (a *arenaBattle) resultText(total battleSeries) battleResultText {
+	title, accent := "Victoria", gold
+	if a.winner < 0 {
+		title = "Empate"
+	} else if a.series.cpu && a.mode == soloBattle {
+		title = "Gana " + a.players[a.winner].name
+	} else if len(a.guests) > 0 || a.series.cpu {
+		if a.mode == soloBattle {
+			if number := a.number(a.winner); number > 0 {
+				title = fmt.Sprintf("Gana J%d", number)
+			} else {
+				title = "Gana la IA"
+			}
+		} else if a.winner == 0 {
+			title = "Gana el equipo azul"
+		} else {
+			title = "Gana el equipo rojo"
+		}
+	} else if a.winner != 0 {
+		title, accent = "Derrota", rl.NewColor(247, 157, 118, 255)
+	}
+	elapsed := reportTime(a.field.elapsed)
+	if a.totalsView {
+		summary := "Serie en curso"
+		if a.finalRound() {
+			summary = a.seriesWinner(total)
+		}
+		return battleResultText{
+			title: summary, accent: gold, score: a.seriesText(total),
+			clock:  fmt.Sprintf("Serie %d/%d    ·    %s", total.played, a.rounds(), reportTime(total.elapsed)),
+			detail: "Victorias, bajas y daño por puesto",
+			footer: fmt.Sprintf("Ronda %d    ·    %s    ·    %s", a.roundNumber(), title, elapsed),
+		}
+	}
+
+	info := fmt.Sprintf("Criaturas derrotadas   %d", a.players[0].cellKills)
+	if a.rounds() > 1 {
+		info = a.seriesText(total)
+		if a.finalRound() {
+			info = a.seriesWinner(total) + "   ·   " + info
+		}
+	} else if a.series.cpu {
+		top := &a.players[0]
+		for i := range a.players {
+			if p := &a.players[i]; p.damage > top.damage {
+				top = p
+			}
+		}
+		info = fmt.Sprintf("Mayor daño   ·   %s    /    %d", top.name, top.damage)
+	}
+	return battleResultText{
+		title: title, accent: accent, score: a.scoreText(), detail: a.reason, footer: info,
+		clock: fmt.Sprintf("Ronda %d/%d    ·    %s", a.roundNumber(), a.rounds(), elapsed),
 	}
 }
 
@@ -232,41 +353,7 @@ func (a *arenaBattle) result(s *scene, display displaySettings, notice string) i
 	defer rl.EndMode2D()
 	fieldPlate(0, 0, width, height)
 	uiText(battleLabel(a.mode)+"   /   "+s.mapName, 28, 21, 16, hudMetal)
-	time := fmt.Sprintf("Ronda %d/%d    ·    %s", a.roundNumber(), a.rounds(), reportTime(a.field.elapsed))
-	uiText(time, width-textWidth(time, 16)-28, 21, 16, hudMetal)
 	rl.DrawRectangle(28, 49, width-56, 1, rl.Fade(hudMetal, .4))
-	title, accent := "Victoria", gold
-	if a.winner < 0 {
-		title = "Empate"
-	} else if len(a.guests) > 0 {
-		if a.mode == soloBattle {
-			if number := a.number(a.winner); number > 0 {
-				title = fmt.Sprintf("Gana J%d", number)
-			} else {
-				title = "Gana la IA"
-			}
-		} else if a.winner == 0 {
-			title = "Gana el equipo azul"
-		} else {
-			title = "Gana el equipo rojo"
-		}
-	} else if a.winner != 0 {
-		title, accent = "Derrota", rl.NewColor(247, 157, 118, 255)
-	}
-	score := a.scoreText()
-	scoreSize, titleSize := int32(15), int32(33)
-	for textWidth(title, titleSize)+textWidth(score, scoreSize) > width-74 {
-		if titleSize > 25 {
-			titleSize--
-		} else if scoreSize > 12 {
-			scoreSize--
-		} else {
-			break
-		}
-	}
-	uiText(title, 27, 63+(33-titleSize)/2, titleSize, accent)
-	uiText(a.reason, 28, 108, 17, ink)
-	uiText(score, width-28-textWidth(score, scoreSize), 74, scoreSize, gold)
 	total := a.standings()
 	action := reportWait
 	if a.rounds() > 1 {
@@ -281,6 +368,12 @@ func (a *arenaBattle) result(s *scene, display displaySettings, notice string) i
 			a.totalsView = !a.totalsView
 		}
 	}
+	text := a.resultText(total)
+	uiText(text.clock, width-textWidth(text.clock, 16)-28, 21, 16, hudMetal)
+	titleSize, scoreSize := text.headingSizes(width - 74)
+	uiText(text.title, 27, 63+(33-titleSize)/2, titleSize, text.accent)
+	uiText(text.detail, 28, 108, 17, ink)
+	uiText(text.score, width-28-textWidth(text.score, scoreSize), 74, scoreSize, gold)
 	if a.totalsView {
 		a.drawScores(62, 148, 25, &total)
 	} else {
@@ -301,7 +394,9 @@ func (a *arenaBattle) result(s *scene, display displaySettings, notice string) i
 			profiles++
 		}
 	}
-	if profiles > 1 || extra != 0 {
+	if a.series.cpu {
+		uiText("CPU vs CPU    ·    Sin premios", 28, height-129, 15, gold)
+	} else if profiles > 1 || extra != 0 {
 		for j := 0; j <= len(a.guests); j++ {
 			i := 0
 			if j > 0 {
@@ -323,15 +418,34 @@ func (a *arenaBattle) result(s *scene, display displaySettings, notice string) i
 	} else {
 		uiText(award, 28, height-131, 16, gold)
 	}
-	info := fmt.Sprintf("Criaturas derrotadas   %d", a.players[0].cellKills)
-	if a.rounds() > 1 {
-		info = a.seriesText(total)
-		if a.finalRound() {
-			info = a.seriesWinner(total) + "   ·   " + info
+	uiText(text.footer, 28, height-105, 15, ink)
+	if a.series.cpu {
+		label, record := "Copiar CSV   S", "Recorrido   T"
+		if prompts.row != 0 {
+			label, record = "Copiar CSV   L1", "Recorrido   R1"
 		}
-	}
-	uiText(info, 28, height-105, 15, ink)
-	if a.saveError != nil {
+		if a.recordingURL != "" && !a.csvCopied {
+			record = "Ruta copiada"
+			if notice == "" {
+				notice = "HTML guardado. Pega la ruta en el navegador con Ctrl + V."
+			}
+		}
+		if campaignControl(mouse, 269, height-135, 159, 30, record, false) || menuPress(rl.KeyT, rl.GamepadButtonRightTrigger1) {
+			action = reportCPUTrack
+		}
+		if a.csvCopied {
+			label = "CSV copiado"
+			if notice == "" {
+				notice = "Pega las rondas en el Registro de arena con Ctrl + V."
+			}
+		}
+		if campaignControl(mouse, 436, height-135, 156, 30, label, false) || menuPress(rl.KeyS, rl.GamepadButtonLeftTrigger1) {
+			action = reportCopyCPU
+		}
+		if notice == "" {
+			notice = "Recorrido guarda un mapa interactivo para abrir en el navegador."
+		}
+	} else if a.saveError != nil {
 		if campaignControl(mouse, 394, height-135, 198, 30, "Guardar de nuevo   S", false) || menuPress(rl.KeyS, rl.GamepadButtonLeftTrigger1) {
 			action = reportSave
 		}
@@ -353,10 +467,21 @@ func (a *arenaBattle) result(s *scene, display displaySettings, notice string) i
 	if notice != "" {
 		uiText(notice, 28, height-83, 13, gold)
 	}
-	if campaignControl(mouse, 28, height-61, 155, 39, "Modos   N / B", false) || menuPress(rl.KeyN, rl.GamepadButtonRightFaceRight) {
+	back := "Modos   N / B"
+	if a.series.cpu {
+		back = "Alineación   Esc"
+		if prompts.row != 0 {
+			back = "Alineación   B"
+		}
+	}
+	if campaignControl(mouse, 28, height-61, 155, 39, back, false) || menuPress(rl.KeyN, rl.GamepadButtonRightFaceRight) {
 		action = reportModes
 	}
-	if campaignControl(mouse, 193, height-61, 170, 39, "Arena libre   F2", false) || rl.IsKeyPressed(rl.KeyF2) {
+	if a.series.cpu {
+		if campaignControl(mouse, 193, height-61, 170, 39, "Modos    F2", false) || rl.IsKeyPressed(rl.KeyF2) {
+			action = reportArena
+		}
+	} else if campaignControl(mouse, 193, height-61, 170, 39, "Arena libre   F2", false) || rl.IsKeyPressed(rl.KeyF2) {
 		action = reportArena
 	}
 	next := "Revancha   Intro / A"

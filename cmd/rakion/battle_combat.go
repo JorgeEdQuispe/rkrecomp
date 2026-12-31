@@ -107,6 +107,9 @@ func (a *arenaBattle) hitFighter(attacker, victim, damage, direct int, fall bool
 		attacking := &a.players[attacker]
 		attacking.damage += dealt
 		attacking.creditHalf(dealt)
+		if dealt > 0 {
+			p.assistUntil[attacker] = a.field.elapsed + assistSeconds
+		}
 		if victim == a.carrier {
 			attacking.objectiveDamage += dealt
 		}
@@ -148,8 +151,10 @@ func (a *arenaBattle) resolveHit(m *waveRun, i, before, direct int, move movemen
 		// trips the target. A charged blade has two standing hits before
 		// the third cut. Holds release their victims on their own clock.
 		diff = a.hitFighter(m.seat, victim, diff, direct, c.knockedDown, p.body.pos)
+		a.recordImpact(m.seat, victim, diff, nil, nil)
 	} else {
 		diff = a.hitCreature(m.seat, i, diff)
+		a.recordImpact(m.seat, -1, diff, nil, &a.field.enemies[i])
 	}
 	if diff <= 0 {
 		return
@@ -187,6 +192,7 @@ func (a *arenaBattle) hitCreature(seat, index, damage int) int {
 			a.field.cellLight(c, c.pos, true)
 			a.announce(fmt.Sprintf("Espada dorada   /   %s", p.name))
 			c.clip, c.time, c.enemyHP = "Die", 0, 0
+			a.refreshGolemRoutes()
 		} else {
 			c.enemyHP = a.goldHP[0]
 		}
@@ -228,6 +234,7 @@ func (a *arenaBattle) checkClock() {
 	if a.mode == golemBattle && !a.openMasters && float32(m.data.Limit)-m.elapsed <= 30 {
 		a.openMasters, a.carrier, a.expires = true, -1, 0
 		m.enemies[a.gold].enemyHP = 0
+		a.refreshGolemRoutes()
 		a.announce("Últimos 30 s   ·   Todos tienen la espada")
 	} else if a.carrier >= 0 && m.elapsed >= a.expires {
 		a.restoreGold()
@@ -261,7 +268,10 @@ func (a *arenaBattle) tick(s *scene, dt float32, state *movementState, click, st
 		}
 	}
 	a.advancePushes(dt)
-	if s.level.duel.playerHP > 0 && a.human.hold == nil {
+	first := 1
+	if a.series.cpu {
+		first = 0
+	} else if s.level.duel.playerHP > 0 && a.human.hold == nil {
 		if s.enterArenaPortal() {
 			a.transportCells(0)
 		}
@@ -272,7 +282,7 @@ func (a *arenaBattle) tick(s *scene, dt float32, state *movementState, click, st
 	} else if a.mode == golemBattle {
 		a.watchTeammate(cycle)
 	}
-	for i := 1; i < len(a.players) && !m.finished; i++ {
+	for i := first; i < len(a.players) && !m.finished; i++ {
 		p := &a.players[i]
 		b := p.body
 		guest := b.level.waves.guest()
@@ -289,7 +299,9 @@ func (a *arenaBattle) tick(s *scene, dt float32, state *movementState, click, st
 		if b.level.duel.playerHP <= 0 {
 			b.updatePlayerPose(b.actor, defeated, rl.Vector3{}, dt, 1)
 		} else if c.hold != nil {
-			b.stepCombatFX(dt)
+			if i != 0 {
+				b.stepCombatFX(dt)
+			}
 		} else if c.heldStep(dt) {
 			motion := b.actor.motion
 			if motion.play.Name() != c.heldClip && motion.play.Select(c.heldClip) {
@@ -321,7 +333,7 @@ func (a *arenaBattle) tick(s *scene, dt float32, state *movementState, click, st
 	for _, g := range a.guests {
 		a.followGuest(g, dt)
 	}
-	if s.level.duel.playerHP <= 0 && a.mode == golemBattle && !m.finished {
+	if !a.series.cpu && s.level.duel.playerHP <= 0 && a.mode == golemBattle && !m.finished {
 		a.watchTeammate(false)
 	}
 	for i := range a.players {
@@ -401,6 +413,7 @@ func (a *arenaBattle) npcStep(index int, dt float32) {
 			other := &a.field.enemies[target.index]
 			clip = c.stepEnemy(s, other.pos, true, dt, other.bodyBoxes, func(damage int, part contactBox) {
 				if dealt := a.npcStrike(index, target.index, damage); dealt > 0 {
+					a.recordImpact(-1, -1, dealt, c, other)
 					s.emitContact(contactFlash{point: part.center, part: part})
 					if c.cellSlot != 0 && c.cellOwner == 0 {
 						s.level.combatFX.damage.record(part.center, dealt)
@@ -418,7 +431,8 @@ func (a *arenaBattle) npcStep(index int, dt float32) {
 						attacker = c.cellOwner
 					}
 					assassin := attacker >= 0 && seat == a.carrier
-					a.hitPlayer(attacker, seat, damage, false, c.pos)
+					dealt := a.hitPlayer(attacker, seat, damage, false, c.pos)
+					a.recordImpact(attacker, seat, dealt, c, nil)
 					if assassin && b.level.duel.playerHP == 0 {
 						a.players[attacker].goalXP++
 						owner.level.waves.addCP(200, owner.actor.class)

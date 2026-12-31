@@ -286,6 +286,14 @@ func (s *scene) drawRivalHUD(camera rl.Camera3D, scale float32, width, height in
 	}
 	if m := s.level.waves; m != nil {
 		if !m.finished && m.formation == nil {
+			if a := m.battle; a != nil && a.series.cpu {
+				labels.used[0] = labelBounds{0, 0, width, 87}
+				labels.used[1] = labelBounds{width/2 - 376, height - 176, width/2 + 376, height}
+				labels.n = 2
+				if a.watching != 0 {
+					draw(&a.human.encounter, a.mode != soloBattle, false, false)
+				}
+			}
 			if m.party != nil {
 				labels.used[0] = labelBounds{0, 0, width, 102}
 				labels.used[1] = labelBounds{width/2 - 12, height/2 - 12, width/2 + 12, height/2 + 12}
@@ -315,7 +323,7 @@ func (s *scene) drawRivalHUD(camera rl.Camera3D, scale float32, width, height in
 				draw(&c.encounter, c.friendly, true, false)
 			}
 			for i := range m.enemies {
-				if i == m.target {
+				if i == m.target || m.battle != nil && m.battle.series.cpu && i+1 == m.battle.watching {
 					continue
 				}
 				c := &m.enemies[i]
@@ -325,5 +333,7 @@ func (s *scene) drawRivalHUD(camera rl.Camera3D, scale float32, width, height in
 	} else if d := &s.level.duel; d.active {
 		draw(d, false, true, d.practice != nil)
 	}
-	s.drawDamageMarks(&s.level.combatFX.damage, camera, scale, width, height)
+	if m := s.level.waves; m == nil || m.battle == nil || !m.battle.series.cpu {
+		s.drawDamageMarks(&s.level.combatFX.damage, camera, scale, width, height)
+	}
 }

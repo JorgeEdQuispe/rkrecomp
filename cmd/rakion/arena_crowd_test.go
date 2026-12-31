@@ -3,7 +3,6 @@ package main
 import (
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"testing"
 
@@ -60,10 +59,7 @@ func TestV292MixedArenaPopulation(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original v292 packs")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(800, 480, "Población mixta v292")
-	defer rl.CloseWindow()
+	openTestWindow(t, 800, 480, "Población mixta v292")
 	sh := rl.LoadShaderFromMemory(crowdSceneVertex, crowdSceneFragment)
 	defer rl.UnloadShader(sh)
 	index, err := arenaIndex("Icefield")

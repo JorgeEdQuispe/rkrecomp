@@ -8,7 +8,7 @@ func (a *arenaBattle) tryBotChaos(i int, target *stageCreature, dist float32, vi
 	p := &a.players[i]
 	b := p.body
 	d, m := &b.level.duel, b.level.waves
-	if i == 0 || a.lineup[i].difficulty == trainingBot || p.chaosUnavailable ||
+	if i == 0 && !a.series.cpu || a.lineup[i].difficulty == trainingBot || p.chaosUnavailable ||
 		!m.chaosReady() || a.field.finished || !visible || target.friendly ||
 		target.enemyHP <= 0 || target.immortal || b.jumping || b.actor.changingWeapon() ||
 		p.brain.hold > 0 || d.playerWait > 0 || d.bowDrawn || b.level.cast.charging != noSpell {

@@ -4,7 +4,6 @@ import (
 	"image/color"
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"testing"
 
@@ -19,10 +18,7 @@ func TestIcefieldCobwebCoverage(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original cobweb mesh and texture")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(192, 192, "Icefield cobweb coverage")
-	defer rl.CloseWindow()
+	openTestWindow(t, 192, 192, "Icefield cobweb coverage")
 	sh := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(sh)
 	file, pack, err := openPack(filepath.Join(dir, "ModelsSV.xfs"))

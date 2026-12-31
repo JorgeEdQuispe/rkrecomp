@@ -178,6 +178,7 @@ func TestV292FourSeatArena(t *testing.T) {
 	for i, seat := range seats {
 		a.players[seat].damage = 100 + i
 		a.players[seat].kills = i
+		a.players[seat].assists = 3 - i
 	}
 	a.finish(0, "test")
 	blocked := filepath.Join(b3.progressDir, "arena")
@@ -212,7 +213,7 @@ func TestV292FourSeatArena(t *testing.T) {
 			t.Fatal("history", i, h.total, err)
 		}
 		r := h.recent[0]
-		if r.Kills != i || r.Damage != 100+i || r.Round != 1 || r.Total != 2 || (r.Result == "victoria") != (seat%2 == 0) || r.Class != b.actor.class.id {
+		if r.Kills != i || r.Assists == nil || *r.Assists != 3-i || r.Damage != 100+i || r.Round != 1 || r.Total != 2 || (r.Result == "victoria") != (seat%2 == 0) || r.Class != b.actor.class.id {
 			t.Fatal("wrong receipt", seat, r)
 		}
 	}

@@ -5,7 +5,6 @@ import (
 	"math"
 	"os"
 	"path/filepath"
-	"runtime"
 	"slices"
 	"testing"
 
@@ -42,10 +41,7 @@ func TestV292IcefieldSkyCycle(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires the original Icefield map")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(720, 432, "Icefield sky cycle")
-	defer rl.CloseWindow()
+	openTestWindow(t, 720, 432, "Icefield sky cycle")
 	sh := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(sh)
 	s := scene{level: &geometry{}, lights: newSceneLights(sh)}
@@ -151,10 +147,7 @@ func TestV292StageSkyLayers(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires the StageC sky brushes and prop")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(480, 270, "StageC sky")
-	defer rl.CloseWindow()
+	openTestWindow(t, 480, 270, "StageC sky")
 	sh := rl.LoadShaderFromMemory(vertexShader, fragmentShader)
 	defer rl.UnloadShader(sh)
 	s := scene{level: &geometry{}, lights: newSceneLights(sh)}

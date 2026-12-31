@@ -81,6 +81,18 @@ func TestV292Lineup(t *testing.T) {
 	s.facing = 180
 	a.syncPlayer(0)
 	a.refreshView(1)
+	// Veterans should wait through spawn protection. Measure their
+	// opening cadence against the same unshielded foe as the other bots.
+	a.lineup[1].difficulty = veteranBot
+	if pad, _, _ := a.botInput(1, 1./60); !a.human.immortal || pad.primary.pressed || pad.secondary.pressed {
+		t.Fatal("wasted an attack during spawn protection", pad)
+	}
+	a.field.elapsed = a.players[0].shield
+	a.syncPlayer(0)
+	a.refreshView(1)
+	if a.human.immortal {
+		t.Fatal("spawn protection did not expire")
+	}
 	delays := map[int]float32{}
 	for _, skill := range []int{trainingBot, regularBot, veteranBot} {
 		a.lineup[1].difficulty = skill

@@ -4,7 +4,6 @@ import (
 	"os"
 	"path"
 	"path/filepath"
-	"runtime"
 	"testing"
 
 	rl "github.com/gen2brain/raylib-go/raylib"
@@ -17,10 +16,7 @@ func TestV292StageDoorLight(t *testing.T) {
 	if dir == "" {
 		t.Skip("requires original stage geometry")
 	}
-	runtime.LockOSThread()
-	defer runtime.UnlockOSThread()
-	rl.InitWindow(64, 64, "Stage door light")
-	defer rl.CloseWindow()
+	openTestWindow(t, 64, 64, "Stage door light")
 	packPath := filepath.Join(dir, "LevelsSV.xfs")
 	f, pack, err := openPack(packPath)
 	if err != nil {

@@ -76,6 +76,80 @@ func (b movementBody) sweep(obstacle movementBody, delta rl.Vector3) (float32, r
 	return max(0, enter), n
 }
 
+// At normal speed the slide crosses two player diameters in under 0.2 s.
+const bodySlideDelay = .4
+
+// A creature can stop a fall but only terrain can land the player.
+// Move across the top using ordinary collision sweeps. The returned
+// direction also stops the player's input from cancelling the slide.
+func (s *scene) slideOffBody(obstacle *encounter, previous rl.Vector3, step float32) rl.Vector3 {
+	before := s.pos
+	if previous != (rl.Vector3{}) {
+		s.moveOnMap(previous, step)
+		if floorDistance(s.pos, before) >= .001 {
+			s.cornerSlide = previous
+			return previous
+		}
+	}
+	away := rl.NewVector3(before.X-obstacle.pos.X, 0, before.Z-obstacle.pos.Z)
+	if rl.Vector3Length(away) < .001 {
+		away = cameraDirection(float64(s.facing)*rl.Deg2rad, 0)
+	}
+	away = rl.Vector3Normalize(away)
+	side := rl.NewVector3(-away.Z, 0, away.X)
+	if s.timeOnBody >= bodySlideDelay {
+		dir := s.bodyExit(obstacle, away, side, step)
+		s.moveOnMap(dir, step)
+		if s.jumping && floorDistance(before, s.pos) >= .001 {
+			s.cornerSlide = dir
+		} else {
+			s.timeOnBody = 0
+		}
+		return dir
+	}
+	for _, dir := range [...]rl.Vector3{away, side, rl.Vector3Negate(side)} {
+		s.moveOnMap(dir, step)
+		if floorDistance(s.pos, before) >= .001 {
+			return away
+		}
+	}
+	// Two walls can block both sides. Cross the top in the opposite
+	// direction until the fall resumes, or the next step would undo it.
+	s.cornerSlide = rl.Vector3Negate(away)
+	s.moveOnMap(s.cornerSlide, step)
+	return s.cornerSlide
+}
+
+// At a slanted wall two consecutive slides can cancel each other out.
+// Probe a complete way off the supporting body, starting with the nearest
+// edge and widening by 15 degrees on either side. Only the probe moves
+// ahead. The real actor still sweeps one physics step at a time.
+func (s *scene) bodyExit(obstacle *encounter, away, side rl.Vector3, step float32) rl.Vector3 {
+	radius := s.heroBody().radius + obstacle.movementBody().radius
+	stride := max(step, radius/12)
+	probe := scene{level: s.level, jumping: true}
+	for k := 0; k < 24; k++ {
+		angle := float64((k+1)/2) * math.Pi / 12
+		if k%2 == 0 {
+			angle = -angle
+		}
+		sin, cos := math.Sincos(angle)
+		dir := rl.Vector3Add(rl.Vector3Scale(away, float32(cos)), rl.Vector3Scale(side, float32(sin)))
+		probe.pos = s.pos
+		for left := 3*radius + stride; left > 0; left -= stride {
+			before := probe.pos
+			probe.moveOnMap(dir, stride)
+			if !probe.jumping || floorDistance(probe.pos, obstacle.pos) >= radius+.0001 {
+				return dir
+			}
+			if floorDistance(before, probe.pos) < .001 {
+				break
+			}
+		}
+	}
+	return rl.Vector3Negate(away)
+}
+
 func (s *scene) sweepCreatures(delta rl.Vector3) (float32, rl.Vector3, *encounter) {
 	first := float32(1)
 	var normal rl.Vector3

@@ -62,11 +62,14 @@ func (a *arenaBattle) outcome(seat int) int {
 }
 
 type battleStanding struct {
-	cp, chaos, wins, kills, deaths, damage, cells, objective int
-	pay                                                      arenaPay
+	cp, chaos, wins, kills, deaths, assists, damage, cells, objective int
+	pay                                                               arenaPay
 }
 type battleSeries struct {
 	total, played int
+	elapsed       float32 // combat time in completed rounds
+	cpu           bool    // spectator match, including the first seat
+	reverse       bool    // swap starting bases from round one
 	scores        [10]battleStanding
 }
 
@@ -83,6 +86,7 @@ func (a *arenaBattle) standings() battleSeries {
 		p, score := &a.players[i], &next.scores[i]
 		score.kills += p.kills
 		score.deaths += p.deaths
+		score.assists += p.assists
 		score.cells += p.cellKills
 		score.damage += p.damage
 		score.objective += p.objectiveDamage
@@ -93,16 +97,19 @@ func (a *arenaBattle) standings() battleSeries {
 			score.wins++
 		}
 		scale := battlePrizes[a.mode][a.outcome(i)]
-		reward := scale.brackets[bracket]
-		score.pay.Gold += reward.Gold
-		score.pay.Exp += reward.Exp + p.kills + p.goalXP
+		if !next.cpu {
+			reward := scale.brackets[bracket]
+			score.pay.Gold += reward.Gold
+			score.pay.Exp += reward.Exp + p.kills + p.goalXP
+		}
 		w := p.body.level.waves
 		score.cp = min(p.body.actor.class.stats.cellCapacity, w.cp+scale.cp)
 		score.chaos = w.arenaBeads()
 	}
 	if a.field.finished {
 		next.played++
-		if a.finalRound() {
+		next.elapsed += a.field.elapsed
+		if !next.cpu && a.finalRound() {
 			next.awardLeaders(len(a.players), a.mode)
 		}
 	}
@@ -155,6 +162,12 @@ func (a *arenaBattle) seriesText(series battleSeries) string {
 	for i := range a.players {
 		best = max(best, series.scores[i].wins)
 	}
+	if a.series.cpu {
+		if best == 1 {
+			return "Máximo   1 victoria"
+		}
+		return fmt.Sprintf("Máximo   %d victorias", best)
+	}
 	return fmt.Sprintf("Victorias   %d    /    Máximo   %d", series.scores[0].wins, best)
 }
 
@@ -172,7 +185,7 @@ func (a *arenaBattle) seriesWinner(series battleSeries) string {
 		return "Serie empatada"
 	}
 	if a.mode == soloBattle {
-		if winner == 0 && len(a.guests) == 0 {
+		if winner == 0 && !a.series.cpu && len(a.guests) == 0 {
 			return "Ganaste la serie"
 		}
 		return "Gana la serie   ·   " + a.players[winner].name
